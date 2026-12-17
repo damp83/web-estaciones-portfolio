@@ -12,6 +12,13 @@ export const ThemeProvider = ({ children }) => {
     return false;
   });
 
+  // Texto grande: aumenta el tamaño base y, con él, todo lo medido en rem
+  const [textoGrande, setTextoGrande] = useState(() => typeof window !== 'undefined' && localStorage.getItem('textoGrande') === '1');
+  useEffect(() => {
+    document.documentElement.classList.toggle('texto-grande', textoGrande);
+    localStorage.setItem('textoGrande', textoGrande ? '1' : '0');
+  }, [textoGrande]);
+
   useEffect(() => {
     if (darkMode) {
       document.documentElement.classList.add('dark');
@@ -23,7 +30,7 @@ export const ThemeProvider = ({ children }) => {
   }, [darkMode]);
 
   return (
-    <ThemeContext.Provider value={{ darkMode, setDarkMode }}>
+    <ThemeContext.Provider value={{ darkMode, setDarkMode, textoGrande, setTextoGrande }}>
       {children}
     </ThemeContext.Provider>
   );

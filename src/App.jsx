@@ -90,9 +90,10 @@ function AppContent() {
 
   return (
     <div className={`min-h-screen font-sans transition-colors duration-500 antialiased selection:bg-indigo-500/30 overflow-x-hidden relative flex flex-col ${isPresenting ? 'bg-[#05070A]' : 'bg-mesh-light'}`}>
+      <a href="#contenido" className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[300] focus:px-4 focus:py-2 focus:rounded-xl focus:bg-indigo-600 focus:text-white focus:font-bold focus:shadow-lg">Saltar al contenido</a>
       <Navbar />
       
-      <main className={`flex-1 w-full transition-all duration-700 mx-auto px-4 sm:px-6 lg:px-8 flex flex-col ${isPresenting ? 'py-0 max-w-none' : 'py-8 md:py-16 max-w-7xl'}`}>
+      <main id="contenido" tabIndex={-1} className={`focus:outline-none flex-1 w-full transition-all duration-700 mx-auto px-4 sm:px-6 lg:px-8 flex flex-col ${isPresenting ? 'py-0 max-w-none' : 'py-8 md:py-16 max-w-7xl'}`}>
         <AnimatedRoutes />
       </main>
 

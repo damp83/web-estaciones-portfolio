@@ -8,6 +8,9 @@
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
   }
+  html.texto-grande {
+    font-size: 118.75%; /* 19 px en lugar de 16 px */
+  }
   
   h1, h2, h3, h4, h5, h6 {
     @apply font-heading tracking-tight;
@@ -20,8 +23,11 @@
     @apply bg-slate-50 text-slate-900;
   }
   
-  p {
-    @apply text-justify;
+  /* Justificado solo en pantallas medianas o mayores: en el móvil deja huecos grandes */
+  @media (min-width: 640px) {
+    p {
+      @apply text-justify;
+    }
   }
 }
 
@@ -95,7 +101,7 @@
 /* Aparición al hacer scroll (componente Reveal) */
 .reveal {
   opacity: 0;
-  transform: translateY(75px);
+  transform: translateY(24px);
   transition: opacity 0.5s ease-out, transform 0.5s ease-out;
 }
 .reveal[data-visible="true"] {
@@ -122,6 +128,10 @@
   25%, 75%      { opacity: 0.5; }
 }
 .animate-flash { animation: flash 2s ease-in-out both; }
+
+@media print {
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }

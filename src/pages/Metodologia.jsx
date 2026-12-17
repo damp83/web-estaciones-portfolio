@@ -1,6 +1,7 @@
 import React from 'react';
 import { Reveal } from '../components/Reveal';
 import { BookOpen, Sparkles, ExternalLink } from 'lucide-react';
+import { ESTACIONES } from '../lib/estaciones';
 
 // Relación entre la práctica del aula y las medidas del programa Centros de Promoción del Talento
 // (Resolución de 3 de junio de 2024 de la D. G. de Atención a la Diversidad, apartado tercero y anexo IV).
@@ -30,20 +31,18 @@ export default function Metodologia() {
         <Reveal delay={0.1}>
           <div className="bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm p-8 rounded-3xl shadow-sm border border-slate-200 dark:border-slate-800 transition-all hover:shadow-xl hover:-translate-y-1 h-full">
             <h3 className="text-xl font-bold text-indigo-600 dark:text-indigo-400 mb-4">¿En qué consiste?</h3>
-            <p className="text-slate-600 dark:text-slate-400 leading-relaxed text-justify mb-4">El proyecto consiste en la implementación de 'Estaciones de Aprendizaje' en Educación Infantil y en el 1º ciclo de Primaria como respuesta inclusiva a la diversidad del aula.</p>
-            <p className="text-slate-600 dark:text-slate-400 leading-relaxed text-justify">Esta práctica transforma el aula tradicional en un ecosistema flexible que respeta los diferentes ritmos madurativos, garantizando la participación y el éxito de todo el grupo.</p>
+            <p className="text-slate-600 dark:text-slate-400 leading-relaxed mb-4">El proyecto consiste en la implementación de 'Estaciones de Aprendizaje' en Educación Infantil y en el 1º ciclo de Primaria como respuesta inclusiva a la diversidad del aula.</p>
+            <p className="text-slate-600 dark:text-slate-400 leading-relaxed">Esta práctica transforma el aula tradicional en un ecosistema flexible que respeta los diferentes ritmos madurativos, garantizando la participación y el éxito de todo el grupo.</p>
           </div>
         </Reveal>
         <Reveal delay={0.2}>
           <div className="bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm p-8 rounded-3xl shadow-sm border border-slate-200 dark:border-slate-800 transition-all hover:shadow-xl hover:-translate-y-1 h-full">
             <h3 className="text-xl font-bold text-indigo-600 dark:text-indigo-400 mb-4">¿Cómo funciona?</h3>
-            <p className="text-slate-600 dark:text-slate-400 leading-relaxed text-justify mb-4">El aula se organiza dinámicamente en 5 estaciones simultáneas con propuestas multinivel, diseñadas bajo el DUA:</p>
+            <p className="text-slate-600 dark:text-slate-400 leading-relaxed mb-4">El aula se organiza dinámicamente en 5 estaciones simultáneas con propuestas multinivel, diseñadas bajo el DUA:</p>
             <ul className="space-y-3 mb-6">
-              <li className="flex items-start gap-2"><div className="w-2 h-2 rounded-full bg-indigo-500 mt-1.5 shrink-0"></div><span className="text-slate-700 dark:text-slate-300 text-sm"><strong className="text-indigo-900 dark:text-indigo-400 block sm:inline">Juego simbólico:</strong> Desarrollo social, roles y lenguaje oral.</span></li>
-              <li className="flex items-start gap-2"><div className="w-2 h-2 rounded-full bg-pink-500 mt-1.5 shrink-0"></div><span className="text-slate-700 dark:text-slate-300 text-sm"><strong className="text-pink-900 dark:text-pink-400 block sm:inline">Lecto-escritura:</strong> Conciencia fonológica, trazo, lectura y comprensión.</span></li>
-              <li className="flex items-start gap-2"><div className="w-2 h-2 rounded-full bg-blue-500 mt-1.5 shrink-0"></div><span className="text-slate-700 dark:text-slate-300 text-sm"><strong className="text-blue-900 dark:text-blue-400 block sm:inline">Lógica-matemática:</strong> Numeración, cálculo manipulativo y problemas.</span></li>
-              <li className="flex items-start gap-2"><div className="w-2 h-2 rounded-full bg-amber-500 mt-1.5 shrink-0"></div><span className="text-slate-700 dark:text-slate-300 text-sm"><strong className="text-amber-900 dark:text-amber-400 block sm:inline">Mentalandia:</strong> Funciones ejecutivas, atención, memoria y retos.</span></li>
-              <li className="flex items-start gap-2"><div className="w-2 h-2 rounded-full bg-emerald-500 mt-1.5 shrink-0"></div><span className="text-slate-700 dark:text-slate-300 text-sm"><strong className="text-emerald-900 dark:text-emerald-400 block sm:inline">Sabiómetro:</strong> Evaluación, refuerzo directo o ampliación.</span></li>
+              {ESTACIONES.map(est => (
+                <li key={est.nombre} className="flex items-start gap-2"><div className={`w-2 h-2 rounded-full ${est.punto} mt-1.5 shrink-0`}></div><span className="text-slate-700 dark:text-slate-300 text-sm"><strong className={`${est.texto} block sm:inline`}>{est.nombre}:</strong> {est.resumen}</span></li>
+              ))}
             </ul>
           </div>
         </Reveal>
@@ -66,7 +65,7 @@ export default function Metodologia() {
       </div>
       
       <Reveal delay={0.35}>
-        <section className="[&_p]:text-left sm:[&_p]:text-justify bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm p-6 sm:p-10 rounded-3xl shadow-sm border border-violet-200 dark:border-violet-900/50 mt-8">
+        <section className="bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm p-6 sm:p-10 rounded-3xl shadow-sm border border-violet-200 dark:border-violet-900/50 mt-8">
           <div className="flex items-start gap-4 mb-6">
             <div className="bg-violet-100 dark:bg-violet-900/40 p-3 rounded-2xl shrink-0"><Sparkles className="w-7 h-7 text-violet-600 dark:text-violet-400" /></div>
             <div>

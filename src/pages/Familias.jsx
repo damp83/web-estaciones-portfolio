@@ -7,6 +7,7 @@ import { COL_FAMILIAS } from '../lib/appwrite';
 import { useColeccion } from '../hooks/useColeccion';
 import { FormularioAdmin, Campo, BotonNuevo, BotonesAdmin, inputClass } from '../components/admin/Admin';
 import { SkeletonFamilia } from '../components/ui/Skeletons';
+import EstadoVacio from '../components/ui/EstadoVacio';
 
 export default function Familias() {
   const { isAdmin } = useAuth();
@@ -58,10 +59,7 @@ export default function Familias() {
           <SkeletonFamilia />
         </div>
       ) : comunicados.length === 0 && !col.showForm ? (
-        <div className="text-center py-16 bg-slate-100 dark:bg-slate-800/50 rounded-2xl border border-slate-200 dark:border-slate-700">
-          <MessageCircle className="w-12 h-12 text-slate-400 mx-auto mb-3" />
-          <p className="text-slate-500">No hay avisos recientes para las familias.</p>
-        </div>
+        <EstadoVacio icono={MessageCircle} texto="No hay avisos recientes para las familias." isAdmin={isAdmin} onNuevo={col.abrirNuevo} />
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {comunicados.map((com, idx) => (

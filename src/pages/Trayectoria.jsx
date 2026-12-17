@@ -7,6 +7,7 @@ import { COL_TRAYECTORIA } from '../lib/appwrite';
 import { useColeccion } from '../hooks/useColeccion';
 import { FormularioAdmin, Campo, BotonNuevo, BotonesAdmin, inputClass } from '../components/admin/Admin';
 import { SkeletonTrayectoria } from '../components/ui/Skeletons';
+import EstadoVacio from '../components/ui/EstadoVacio';
 
 const CATEGORIAS = ['Experiencia', 'Formación', 'Reconocimientos', 'Equipo Docente', 'Otro'];
 
@@ -65,7 +66,7 @@ export default function Trayectoria() {
             <SkeletonTrayectoria />
           </div>
         ) : trayectoria.length === 0 ? (
-          <p className="text-slate-500 dark:text-slate-400 italic text-center py-8">Aún no hay hitos ni equipo añadidos.</p>
+          <EstadoVacio icono={Briefcase} texto="Aún no hay hitos ni equipo añadidos." isAdmin={isAdmin} onNuevo={col.showForm ? null : col.abrirNuevo} />
         ) : (
           <div className="relative border-l-2 border-slate-100 dark:border-slate-800 ml-3 pl-6 space-y-10 py-2">
             {trayectoria.map(item => {

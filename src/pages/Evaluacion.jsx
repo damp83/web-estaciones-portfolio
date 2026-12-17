@@ -7,6 +7,7 @@ import { COL_EVALUACION } from '../lib/appwrite';
 import { useColeccion } from '../hooks/useColeccion';
 import { FormularioAdmin, Campo, CampoArchivo, BotonNuevo, BotonesAdmin, inputClass } from '../components/admin/Admin';
 import { SkeletonEvaluacion } from '../components/ui/Skeletons';
+import EstadoVacio from '../components/ui/EstadoVacio';
 
 export default function Evaluacion() {
   const { isAdmin } = useAuth();
@@ -76,7 +77,7 @@ export default function Evaluacion() {
             <SkeletonEvaluacion />
           </div>
         ) : evaluaciones.length === 0 ? (
-          <p className="text-slate-500 italic">No hay evidencias publicadas aún.</p>
+          <EstadoVacio icono={LineChart} texto="No hay evidencias publicadas aún." isAdmin={isAdmin} onNuevo={col.showForm ? null : col.abrirNuevo} />
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {evaluaciones.map((ev, idx) => (

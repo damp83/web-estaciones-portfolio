@@ -1,14 +1,15 @@
 import React, { useState } from 'react';
 import { Reveal } from '../components/Reveal';
-import { Search, Shapes, Users, Pencil, Calculator, Puzzle, LineChart, FileText, ChevronRight } from 'lucide-react';
+import { useSearchParams } from 'react-router-dom';
+import { Search, Shapes, FileText, ChevronRight } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useData } from '../context/DataContext';
 import { COL_MATERIALES } from '../lib/appwrite';
 import { useColeccion } from '../hooks/useColeccion';
 import { FormularioAdmin, Campo, CampoArchivo, BotonNuevo, BotonesAdmin, inputClass } from '../components/admin/Admin';
 import { SkeletonMaterial } from '../components/ui/Skeletons';
-
-const CATEGORIAS = ['Juego simbólico', 'Lecto-escritura', 'Lógico-matemática', 'Mentalandia', 'Sabiómetro'];
+import EstadoVacio from '../components/ui/EstadoVacio';
+import { NOMBRES_ESTACIONES as CATEGORIAS, getEstacion } from '../lib/estaciones';
 
 export default function Materiales() {
   const { isAdmin } = useAuth();
@@ -27,29 +28,19 @@ export default function Materiales() {
   });
 
   const [searchTermMaterial, setSearchTermMaterial] = useState('');
-  const [filterCategoriaMaterial, setFilterCategoriaMaterial] = useState('Todas');
+  // La estación elegida va en la dirección (?estacion=…) para poder enlazarla desde la portada
+  const [searchParams, setSearchParams] = useSearchParams();
+  const estacionUrl = searchParams.get('estacion');
+  const filterCategoriaMaterial = CATEGORIAS.includes(estacionUrl) ? estacionUrl : 'Todas';
+  const setFilterCategoriaMaterial = (cat) => setSearchParams(cat === 'Todas' ? {} : { estacion: cat }, { replace: true });
   const [visibleMateriales, setVisibleMateriales] = useState(6);
 
   const getCategoryIcon = (cat) => {
-    switch(cat) {
-      case 'Juego simbólico':   return <Users className="w-6 h-6 text-indigo-500" />;
-      case 'Lecto-escritura':   return <Pencil className="w-6 h-6 text-pink-500" />;
-      case 'Lógico-matemática': return <Calculator className="w-6 h-6 text-blue-500" />;
-      case 'Mentalandia':       return <Puzzle className="w-6 h-6 text-amber-500" />;
-      case 'Sabiómetro':        return <LineChart className="w-6 h-6 text-emerald-500" />;
-      default:                  return <Shapes className="w-6 h-6 text-slate-500" />;
-    }
+    const est = getEstacion(cat);
+    const Icono = est ? est.icono : Shapes;
+    return <Icono className={`w-6 h-6 ${est ? est.texto : 'text-slate-500'}`} />;
   };
-  const getCategoryColor = (cat) => {
-    switch(cat) {
-      case 'Juego simbólico':   return 'bg-indigo-100 border-indigo-200';
-      case 'Lecto-escritura':   return 'bg-pink-100 border-pink-200';
-      case 'Lógico-matemática': return 'bg-blue-100 border-blue-200';
-      case 'Mentalandia':       return 'bg-amber-100 border-amber-200';
-      case 'Sabiómetro':        return 'bg-emerald-100 border-emerald-200';
-      default:                  return 'bg-slate-100 border-slate-200';
-    }
-  };
+  const getCategoryColor = (cat) => getEstacion(cat)?.fondo || 'bg-slate-100 border-slate-200 dark:bg-slate-800 dark:border-slate-700';
 
   const filteredMateriales = materiales.filter(m => {
     const q = searchTermMaterial.toLowerCase();
@@ -64,7 +55,7 @@ export default function Materiales() {
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
           <div>
             <h2 className="text-3xl font-extrabold text-slate-900 dark:text-white">Banco de Materiales</h2>
-            <p className="text-slate-600 dark:text-slate-400 mt-2">Recursos organizados por categorías.</p>
+            <p className="text-slate-600 dark:text-slate-400 mt-2">Recursos organizados por estaciones.</p>
           </div>
           {isAdmin && <BotonNuevo onClick={col.abrirNuevo}>Subir Recurso</BotonNuevo>}
         </div>
@@ -78,7 +69,10 @@ export default function Materiales() {
           </div>
           <div className="flex gap-2 overflow-x-auto pb-2 lg:pb-0 scrollbar-hide">
             {['Todas', ...CATEGORIAS].map(cat => (
-              <button key={cat} onClick={() => setFilterCategoriaMaterial(cat)} className={`px-4 py-2.5 rounded-xl whitespace-nowrap text-sm font-semibold transition-all ${filterCategoriaMaterial === cat ? 'bg-indigo-600 text-white shadow-md' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700'}`}>{cat}</button>
+              <button key={cat} type="button" aria-pressed={filterCategoriaMaterial === cat} onClick={() => setFilterCategoriaMaterial(cat)} className={`flex items-center gap-2 px-4 py-2.5 rounded-xl whitespace-nowrap text-sm font-semibold transition-all ${filterCategoriaMaterial === cat ? 'bg-indigo-600 text-white shadow-md' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700'}`}>
+                {getEstacion(cat) && <span className={`w-2.5 h-2.5 rounded-full ${getEstacion(cat).punto}`}></span>}
+                {cat}
+              </button>
             ))}
           </div>
         </div>
@@ -109,14 +103,11 @@ export default function Materiales() {
           <SkeletonMaterial />
         </div>
       ) : materiales.length === 0 && !col.showForm ? (
-        <div className="text-center py-16 bg-slate-100 dark:bg-slate-800/50 rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700">
-          <Shapes className="w-12 h-12 text-slate-400 mx-auto mb-3" />
-          <p className="text-slate-500">Aún no hay materiales subidos.</p>
-        </div>
+        <EstadoVacio icono={Shapes} texto="Aún no hay materiales subidos." isAdmin={isAdmin} onNuevo={col.abrirNuevo} textoBoton="Subir el primer recurso" />
       ) : filteredMateriales.length === 0 && !col.showForm ? (
         <div className="text-center py-12 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
           <Search className="w-10 h-10 text-slate-300 mx-auto mb-3" />
-          <p className="text-slate-500 font-medium">No se encontraron materiales.</p>
+          <p className="text-center text-slate-500 font-medium">No se encontraron materiales.</p>
           <button onClick={() => { setSearchTermMaterial(''); setFilterCategoriaMaterial('Todas'); }} className="mt-4 text-indigo-600 font-bold text-sm hover:underline">Limpiar filtros</button>
         </div>
       ) : (
@@ -125,11 +116,11 @@ export default function Materiales() {
             <Reveal key={mat.$id} delay={0.1 * (idx % 6)}>
               <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col sm:flex-row transition-all hover:shadow-xl hover:shadow-indigo-500/10 hover:border-indigo-500/30 hover:-translate-y-1 relative group h-full">
                 {isAdmin && <BotonesAdmin onEdit={() => col.editar(mat)} onDelete={() => col.eliminar(mat)} className="top-2 right-2" />}
-                <div className={`sm:w-32 flex-shrink-0 flex items-center justify-center p-6 ${getCategoryColor(mat.categoria)} dark:opacity-90 border-b sm:border-b-0 sm:border-r dark:border-slate-800 transition-colors`}>{getCategoryIcon(mat.categoria)}</div>
+                <div className={`sm:w-32 flex-shrink-0 flex items-center justify-center p-6 ${getCategoryColor(mat.categoria)} border-b sm:border-b-0 sm:border-r dark:border-slate-800 transition-colors`}>{getCategoryIcon(mat.categoria)}</div>
                 <div className="p-6 flex-1 flex flex-col justify-center">
                   <div className="flex justify-between items-start gap-4 mb-1">
-                    <span className="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">{mat.categoria}</span>
-                    {mat.$createdAt && <span className="text-xs font-bold text-slate-400 dark:text-slate-500 shrink-0">{new Date(mat.$createdAt).toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' })}</span>}
+                    <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">{mat.categoria}</span>
+                    {mat.$createdAt && <span className="text-xs font-bold text-slate-500 dark:text-slate-400 shrink-0">{new Date(mat.$createdAt).toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' })}</span>}
                   </div>
                   <h3 className="text-xl font-bold text-slate-800 dark:text-white mb-2 pr-12 lg:pr-0">{mat.titulo}</h3>
                   <p className="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-3">{mat.descripcion}</p>
