@@ -3,7 +3,6 @@ import { Reveal } from '../components/Reveal';
 import { Users, Heart, Puzzle, ArrowRight, Sparkles } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
 
 export default function Inicio() {
   const { isAdmin } = useAuth();
@@ -33,7 +32,7 @@ export default function Inicio() {
                 Aprender a través de <br className="hidden sm:block"/>
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-purple-500 dark:from-indigo-400 dark:to-purple-400 relative inline-block group">
                   Estaciones
-                  <motion.span className="absolute -bottom-2 left-0 w-full h-2 bg-amber-400/80 rounded-full" layoutId="underline" initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ delay: 0.5, duration: 0.8 }} style={{ transformOrigin: "left" }}></motion.span>
+                  <span className="absolute -bottom-2 left-0 w-full h-2 bg-amber-400/80 rounded-full animate-grow-x"></span>
                 </span>
               </h1>
               
@@ -53,11 +52,11 @@ export default function Inicio() {
 
             {/* Imagen Hero 3D Generada */}
             <div className="relative order-1 lg:order-2 flex justify-center perspective-1000">
-               <motion.div animate={{ y: [-10, 10, -10], rotate: [-1, 1, -1] }} transition={{ repeat: Infinity, duration: 6, ease: "easeInOut" }} className="relative w-full max-w-lg lg:max-w-xl xl:max-w-2xl px-4">
+               <div className="animate-hero-float relative w-full max-w-lg lg:max-w-xl xl:max-w-2xl px-4">
                  {/* Decorative elements behind image */}
                  <div className="absolute inset-0 bg-gradient-to-tr from-amber-400/20 to-purple-500/20 rounded-full blur-[80px] -z-10"></div>
                  <img src="/hero_3d.png" alt="Educación Dinámica 3D" className="w-full h-auto object-contain drop-shadow-2xl relative z-10 [filter:drop-shadow(0_30px_30px_rgba(0,0,0,0.15))]" />
-               </motion.div>
+               </div>
             </div>
           </div>
         </div>

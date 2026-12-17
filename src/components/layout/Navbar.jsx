@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
 import { 
   Home, BookOpen, Shapes, LineChart, Calendar, MessageCircle, Camera, Briefcase,
   Star, Sun, Moon, Lock, Unlock, Menu, X, Monitor
@@ -42,15 +41,8 @@ export default function Navbar() {
   }, []);
 
   return (
-    <AnimatePresence>
-      {!isPresenting && (
-        <motion.div
-          initial={{ y: -100, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          exit={{ y: -100, opacity: 0 }}
-          transition={{ duration: 0.5, ease: 'easeInOut' }}
-          className="relative z-50 w-full"
-        >
+    !isPresenting && (
+        <div className="relative z-50 w-full animate-in fade-in slide-in-from-top-8 duration-500">
           {/* Top Header Layer (Brand + Settings) */}
           <header className="px-4 sm:px-6 lg:px-8 pt-6 pb-2">
             <div className="max-w-7xl mx-auto flex justify-between items-center">
@@ -124,8 +116,7 @@ export default function Navbar() {
               </div>
             </div>
           )}
-        </motion.div>
-      )}
-    </AnimatePresence>
+        </div>
+      )
   );
 }

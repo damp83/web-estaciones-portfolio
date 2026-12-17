@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { X, Play, Square, RotateCcw, Clock, Timer, Hourglass, Plus, Minus } from 'lucide-react';
 import { usePresentation } from '../../context/PresentationContext';
 
@@ -35,20 +34,12 @@ export default function PresentationOverlay() {
   };
 
   return (
-    <div className={`fixed inset-0 z-[9999] pointer-events-none overflow-hidden font-sans transition-colors duration-1000 ${isPresenting ? 'bg-slate-950/98' : ''} backdrop-blur-3xl`}>
+    <div className={`fixed inset-0 z-[9999] pointer-events-none overflow-hidden font-sans transition-colors duration-1000 ${isPresenting ? 'bg-slate-950/[0.98]' : ''} backdrop-blur-3xl`}>
       
       {/* Visual Alert Flash (More intense) */}
-      <AnimatePresence>
-        {isFinished && (
-          <motion.div 
-            initial={{ opacity: 0 }}
-            animate={{ opacity: [0, 0.5, 0, 0.5, 0] }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 2 }}
-            className={`absolute inset-0 z-0 ${timerType === 'cambio' ? 'bg-amber-500/30' : 'bg-emerald-500/30'}`}
-          />
-        )}
-      </AnimatePresence>
+      {isFinished && (
+        <div className={`animate-flash absolute inset-0 z-0 ${timerType === 'cambio' ? 'bg-amber-500/30' : 'bg-emerald-500/30'}`} />
+      )}
 
       <div className="absolute inset-0 flex flex-col p-8 sm:p-12 pointer-events-none">
         
@@ -71,15 +62,8 @@ export default function PresentationOverlay() {
 
         {/* Center: Main Timer area */}
         <div className="flex-1 flex flex-col items-center justify-center gap-8 relative">
-           <AnimatePresence mode="wait">
-             {timerType ? (
-               <motion.div 
-                 key="active-timer"
-                 initial={{ scale: 0.8, opacity: 0 }}
-                 animate={{ scale: 1, opacity: 1 }}
-                 exit={{ scale: 0.8, opacity: 0 }}
-                 className="flex flex-col items-center gap-4 text-center"
-               >
+           {timerType ? (
+               <div key="active-timer" className="animate-in fade-in zoom-in-75 duration-300 flex flex-col items-center gap-4 text-center">
                  <span className={`text-base font-black uppercase tracking-[1em] mb-6 ${timerType === 'cambio' ? 'text-amber-400' : 'text-emerald-400'}`}>
                    {timerType === 'cambio' ? '¡Tiempo de Cambio!' : 'Actividad en Curso'}
                  </span>
@@ -92,14 +76,9 @@ export default function PresentationOverlay() {
                  >
                    <Square className="w-8 h-8 fill-white" /> FINALIZAR AHORA
                  </button>
-               </motion.div>
+               </div>
              ) : (
-               <motion.div 
-                 key="controls"
-                 initial={{ y: 20, opacity: 0 }}
-                 animate={{ y: 0, opacity: 1 }}
-                 exit={{ y: -20, opacity: 0 }}
-                 className="flex flex-col items-center gap-12 pointer-events-auto w-full max-w-4xl"
+               <div key="controls" className="animate-in fade-in slide-in-from-bottom-5 duration-300 flex flex-col items-center gap-12 pointer-events-auto w-full max-w-4xl"
                >
                   <div className="text-center space-y-4">
                     <h2 className="text-6xl sm:text-7xl font-black text-white tracking-tight">Gestión de Tiempos</h2>
@@ -148,9 +127,8 @@ export default function PresentationOverlay() {
                     </div>
 
                   </div>
-               </motion.div>
+               </div>
              )}
-           </AnimatePresence>
         </div>
 
         {/* Bottom Bar: High Contrast Label */}
