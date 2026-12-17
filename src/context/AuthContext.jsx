@@ -1,5 +1,18 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import { account, ADMIN_USER_ID } from '../lib/appwrite';
+import { account, teams, ADMIN_USER_ID, TEAM_DOCENTES } from '../lib/appwrite';
+
+// Puede editar quien sea el usuario propietario o pertenezca al equipo «Docentes».
+// La seguridad real la ponen los permisos de las colecciones y del bucket en Appwrite.
+const esDocente = async (cuenta) => {
+  if (cuenta.$id === ADMIN_USER_ID) return true;
+  if (!TEAM_DOCENTES) return false;
+  try {
+    const { teams: equipos } = await teams.list();
+    return equipos.some(t => t.$id === TEAM_DOCENTES);
+  } catch {
+    return false;
+  }
+};
 
 const AuthContext = createContext();
 
@@ -12,7 +25,7 @@ export const AuthProvider = ({ children }) => {
     const initAuth = async () => {
       try {
         const currentAccount = await account.get();
-        if (currentAccount.$id === ADMIN_USER_ID) {
+        if (await esDocente(currentAccount)) {
           setUser(currentAccount);
           setIsAdmin(true);
         }
@@ -24,9 +37,9 @@ export const AuthProvider = ({ children }) => {
   const login = async (email, password) => {
     await account.createEmailPasswordSession(email, password);
     const cu = await account.get();
-    if (cu.$id !== ADMIN_USER_ID) {
+    if (!(await esDocente(cu))) {
       await account.deleteSession('current');
-      throw new Error('Este usuario no tiene permisos de administrador.');
+      throw new Error('Este usuario no tiene permisos de docente.');
     }
     setUser(cu); 
     setIsAdmin(true);

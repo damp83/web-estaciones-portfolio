@@ -17,7 +17,7 @@ const fechaCorta = (iso) => {
 };
 
 export default function Inicio() {
-  const { isAdmin } = useAuth();
+  const { isAdmin, user } = useAuth();
   const { eventos, fotos } = useData();
   const navigate = useNavigate();
   const hoy = hoyLocal();
@@ -36,7 +36,7 @@ export default function Inicio() {
               {isAdmin ? (
                 <div className="inline-flex py-1.5 px-4 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-xs sm:text-sm font-bold tracking-widest uppercase border border-emerald-500/20 shadow-sm items-center w-fit gap-2 mx-auto lg:mx-0 backdrop-blur-md">
                   <span className="relative flex h-2 w-2 shadow-[0_0_8px_#10b981]"><span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span><span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span></span>
-                  Modo Administrador
+                  Modo docente{user?.name ? ` · ${user.name}` : ''}
                 </div>
               ) : null}
               

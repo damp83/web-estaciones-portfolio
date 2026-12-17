@@ -1,4 +1,4 @@
-import { Client, Account, Databases, Storage, Query } from 'appwrite';
+import { Client, Account, Databases, Storage, Teams, Query } from 'appwrite';
 
 export const APPWRITE_ENDPOINT = import.meta.env.VITE_APPWRITE_ENDPOINT;
 export const APPWRITE_PROJECT  = import.meta.env.VITE_APPWRITE_PROJECT;
@@ -11,6 +11,8 @@ export const COL_TRAYECTORIA   = import.meta.env.VITE_COL_TRAYECTORIA;
 export const COL_EVENTOS       = import.meta.env.VITE_COL_EVENTOS;
 export const APPWRITE_BUCKET   = import.meta.env.VITE_APPWRITE_BUCKET;
 export const ADMIN_USER_ID     = import.meta.env.VITE_ADMIN_USER_ID;
+// Equipo de Appwrite con el profesorado que puede editar (opcional)
+export const TEAM_DOCENTES     = import.meta.env.VITE_TEAM_DOCENTES;
 
 export const client = new Client()
     .setEndpoint(APPWRITE_ENDPOINT)
@@ -19,6 +21,7 @@ export const client = new Client()
 export const account   = new Account(client);
 export const databases = new Databases(client);
 export const storage   = new Storage(client);
+export const teams     = new Teams(client);
 
 export const deleteFileFromUrl = async (url) => {
   if (!url) return;
