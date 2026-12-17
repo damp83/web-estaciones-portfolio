@@ -1,4 +1,4 @@
-import { Client, Account, Databases, Storage } from 'appwrite';
+import { Client, Account, Databases, Storage, Query } from 'appwrite';
 
 export const APPWRITE_ENDPOINT = import.meta.env.VITE_APPWRITE_ENDPOINT;
 export const APPWRITE_PROJECT  = import.meta.env.VITE_APPWRITE_PROJECT;
@@ -33,8 +33,14 @@ export const deleteFileFromUrl = async (url) => {
   }
 };
 
+// URL pública de un archivo, construida con el endpoint configurado (sirve para cualquier región).
+export const buildFileViewUrl = (fileId) =>
+  `${APPWRITE_ENDPOINT}/storage/buckets/${APPWRITE_BUCKET}/files/${fileId}/view?project=${APPWRITE_PROJECT}`;
+
+// Appwrite solo redimensiona imágenes en el endpoint /preview: /view devuelve el original.
 export const getOptimizedUrl = (url, w, h, q = 80) => {
   if (!url || !url.includes('storage/buckets')) return url;
+  url = url.replace(/\/files\/([^/]+)\/view/, '/files/$1/preview');
   const params = [];
   if (w) params.push(`width=${w}`);
   if (h) params.push(`height=${h}`);
@@ -42,4 +48,23 @@ export const getOptimizedUrl = (url, w, h, q = 80) => {
   if (w && h) { params.push('gravity=center'); params.push('crop=fill'); }
   const sep = url.includes('?') ? '&' : '?';
   return `${url}${sep}${params.join('&')}`;
+};
+
+// Descarga todos los documentos de una colección, página a página
+// (Appwrite devuelve solo 25 por defecto).
+export const listAllDocuments = async (collectionId, queries = []) => {
+  const PAGE = 100;
+  const all = [];
+  let cursor = null;
+  while (true) {
+    const res = await databases.listDocuments(APPWRITE_DB, collectionId, [
+      ...queries,
+      Query.limit(PAGE),
+      ...(cursor ? [Query.cursorAfter(cursor)] : []),
+    ]);
+    all.push(...res.documents);
+    if (res.documents.length < PAGE) break;
+    cursor = res.documents[res.documents.length - 1].$id;
+  }
+  return all;
 };

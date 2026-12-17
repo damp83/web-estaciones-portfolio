@@ -18,6 +18,8 @@ import PresentationOverlay from './components/ui/PresentationOverlay';
 import { Loader2 } from 'lucide-react';
 import OneSignal from 'react-onesignal';
 
+let oneSignalStarted = false;
+
 // Lazy Loaded Pages (Code Splitting)
 const Inicio = lazy(() => import('./pages/Inicio'));
 const Trayectoria = lazy(() => import('./pages/Trayectoria'));
@@ -76,22 +78,24 @@ function AppContent() {
   const { isPresenting } = usePresentation();
 
   useEffect(() => {
-    const initOneSignal = async () => {
-      try {
-        await OneSignal.init({
-          appId: "9a560765-cebf-4a18-a541-005169a8e213",
-          allowLocalhostAsSecureOrigin: true,
-          notifyButton: {
-            enable: true,
-            displayPredicate: () => OneSignal.isPushNotificationsSupported(),
-          },
-        });
-        OneSignal.Slidedown.promptPush();
-      } catch (error) {
-        console.error('OneSignal initialization failed:', error);
-      }
-    };
-    initOneSignal();
+    // StrictMode monta los efectos dos veces en desarrollo: inicializar solo una vez
+    if (oneSignalStarted) return;
+    oneSignalStarted = true;
+    OneSignal.init({
+      appId: "9a560765-cebf-4a18-a541-005169a8e213",
+      allowLocalhostAsSecureOrigin: true,
+      notifyButton: {
+        enable: true,
+        displayPredicate: () => OneSignal.Notifications.isPushSupported(),
+      },
+      // Pedir permiso tras unos segundos y a partir de la 2ª página vista,
+      // en lugar de nada más entrar en cada visita
+      promptOptions: {
+        slidedown: {
+          prompts: [{ type: 'push', autoPrompt: true, delay: { pageViews: 2, timeDelay: 15 } }],
+        },
+      },
+    }).catch((error) => console.error('OneSignal initialization failed:', error));
   }, []);
 
   return (

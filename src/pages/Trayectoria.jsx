@@ -141,7 +141,7 @@ export default function Trayectoria() {
                       <Icono className={`w-4 h-4 ${textColor}`} />
                     </div>
                     {isAdmin && (
-                      <div className="absolute top-0 right-0 flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity bg-white/90 dark:bg-slate-800/90 p-1 rounded-lg">
+                      <div className="absolute top-0 right-0 flex gap-1 can-hover:opacity-0 can-hover:group-hover:opacity-100 focus-within:opacity-100 transition-opacity bg-white/90 dark:bg-slate-800/90 p-1 rounded-lg">
                         <button onClick={() => triggerEdit(item)} className="p-1.5 text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"><Edit className="w-4 h-4" /></button>
                         <button onClick={() => handleDelete(item.$id)} className="p-1.5 text-slate-400 hover:text-red-600 dark:hover:text-red-400 transition-colors"><Trash2 className="w-4 h-4" /></button>
                       </div>
