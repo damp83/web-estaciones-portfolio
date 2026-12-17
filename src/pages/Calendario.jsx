@@ -90,8 +90,8 @@ export default function Calendario() {
 
   const getTipoStyles = (tipo) => {
     switch(tipo) {
-      case 'Examen':    return 'bg-red-500 text-white';
-      case 'Excursión': return 'bg-emerald-500 text-white';
+      case 'Examen':    return 'bg-red-600 text-white';
+      case 'Excursión': return 'bg-emerald-700 text-white';
       case 'Reunión':  return 'bg-indigo-600 text-white';
       case 'Festivo':   return 'bg-amber-500 text-slate-900';
       default:          return 'bg-slate-500 text-white';
@@ -135,7 +135,7 @@ export default function Calendario() {
             <div role="group" aria-label="Vista del calendario" className="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-slate-800">
               {[['lista', 'Lista', List], ['mes', 'Mes', LayoutGrid]].map(([valor, texto, Icono]) => (
                 <button key={valor} type="button" onClick={() => setVista(valor)} aria-pressed={vista === valor}
-                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-bold transition-colors ${vista === valor ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm' : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'}`}>
+                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-bold transition-colors ${vista === valor ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm' : 'text-slate-600 dark:text-slate-300 hover:text-slate-800 dark:hover:text-white'}`}>
                   <Icono className="w-4 h-4" /> {texto}
                 </button>
               ))}

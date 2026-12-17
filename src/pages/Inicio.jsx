@@ -1,12 +1,28 @@
 import React from 'react';
 import { Reveal } from '../components/Reveal';
-import { Users, Heart, Puzzle, ArrowRight, Sparkles } from 'lucide-react';
+import { Users, Heart, Puzzle, ArrowRight, Sparkles, CalendarDays, Camera } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
-import { useNavigate } from 'react-router-dom';
+import { useData } from '../context/DataContext';
+import { useNavigate, Link } from 'react-router-dom';
+import { ESTACIONES } from '../lib/estaciones';
+import { getOptimizedUrl } from '../lib/appwrite';
+
+const hoyLocal = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+};
+const fechaCorta = (iso) => {
+  const [y, m, d] = iso.split('-').map(Number);
+  return new Intl.DateTimeFormat('es-ES', { weekday: 'short', day: 'numeric', month: 'short' }).format(new Date(y, m - 1, d));
+};
 
 export default function Inicio() {
   const { isAdmin } = useAuth();
+  const { eventos, fotos } = useData();
   const navigate = useNavigate();
+  const hoy = hoyLocal();
+  const proximos = eventos.filter(e => e.fecha && e.fecha >= hoy).slice(0, 3);
+  const ultimasFotos = fotos.slice(0, 4);
 
   return (
     <div className="space-y-16 lg:space-y-24 mb-16">
@@ -37,7 +53,7 @@ export default function Inicio() {
               </p>
               
               <div className="flex flex-col sm:flex-row items-center gap-4 pt-4 mx-auto lg:mx-0">
-                <button onClick={() => navigate('/metodologia')} className="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-600 text-white font-bold py-4 px-8 rounded-2xl transition-all shadow-xl shadow-indigo-600/30 hover:shadow-indigo-600/50 flex items-center justify-center gap-3 group transform hover:-translate-y-1 text-lg">
+                <button onClick={() => navigate('/metodologia')} className="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-600 dark:hover:bg-indigo-700 text-white font-bold py-4 px-8 rounded-2xl transition-all shadow-xl shadow-indigo-600/30 hover:shadow-indigo-600/50 flex items-center justify-center gap-3 group transform hover:-translate-y-1 text-lg">
                   <Sparkles className="w-5 h-5 text-indigo-200 group-hover:animate-pulse" /> Descubrir Proyecto
                 </button>
                 <button onClick={() => window.scrollTo({ top: document.getElementById('pilares').offsetTop - 100, behavior: 'smooth' })} className="w-full sm:w-auto bg-white/50 dark:bg-slate-800/50 hover:bg-white dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold py-4 px-8 rounded-2xl transition-all border border-slate-200 dark:border-slate-700 shadow-sm flex items-center justify-center gap-2 group hover:-translate-y-1 text-lg backdrop-blur-md">
@@ -95,6 +111,74 @@ export default function Inicio() {
       </Reveal>
 
       {/* SEO Content Section: Nuestra Misión en el CEIP La Arboleda */}
+      {/* Las 5 estaciones: cada tarjeta abre sus materiales */}
+      <Reveal delay={0.2}>
+        <section aria-labelledby="titulo-estaciones">
+          <div className="text-center mb-10">
+            <h3 id="titulo-estaciones" className="text-3xl font-black text-slate-800 dark:text-white mb-4">Las 5 Estaciones</h3>
+            <p className="text-center text-slate-500 dark:text-slate-400 text-lg font-medium mx-auto max-w-2xl">Cada grupo rota por todas ellas. Toca una para ver sus materiales.</p>
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+            {ESTACIONES.map(est => {
+              const Icono = est.icono;
+              return (
+                <Link key={est.nombre} to={`/materiales?estacion=${encodeURIComponent(est.nombre)}`}
+                  className={`group flex flex-col items-center text-center gap-3 p-5 rounded-3xl bg-white/80 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg ${est.tarjeta} last:col-span-2 md:last:col-span-1`}>
+                  <span className={`p-4 rounded-2xl border ${est.fondo} group-hover:scale-110 transition-transform`}><Icono className={`w-7 h-7 ${est.texto}`} /></span>
+                  <span className="font-extrabold text-slate-800 dark:text-white leading-tight">{est.nombre}</span>
+                  <span className="text-sm text-slate-500 dark:text-slate-400 leading-snug">{est.resumen}</span>
+                </Link>
+              );
+            })}
+          </div>
+        </section>
+      </Reveal>
+
+      {/* Novedades: solo aparece si hay próximos eventos o fotos */}
+      {(proximos.length > 0 || ultimasFotos.length > 0) && (
+        <Reveal delay={0.2}>
+          <section aria-labelledby="titulo-novedades">
+            <h3 id="titulo-novedades" className="text-3xl font-black text-slate-800 dark:text-white mb-8 text-center">Novedades del Aula</h3>
+            <div className={`grid grid-cols-1 gap-6 ${proximos.length > 0 && ultimasFotos.length > 0 ? 'lg:grid-cols-2' : 'max-w-3xl mx-auto'}`}>
+              {proximos.length > 0 && (
+                <div className="glass-panel p-6 rounded-3xl">
+                  <div className="flex items-center justify-between mb-4">
+                    <h4 className="flex items-center gap-2 font-extrabold text-lg text-slate-800 dark:text-white"><CalendarDays className="w-5 h-5 text-indigo-500" /> Próximos eventos</h4>
+                    <Link to="/calendario" className="text-sm font-bold text-indigo-600 dark:text-indigo-400 hover:underline">Ver calendario</Link>
+                  </div>
+                  <ul className="space-y-3">
+                    {proximos.map(ev => (
+                      <li key={ev.$id} className="flex items-center gap-3 p-3 rounded-2xl bg-white/70 dark:bg-slate-800/50">
+                        <span className="shrink-0 text-xs font-bold uppercase tracking-wide text-indigo-600 dark:text-indigo-400 w-24">{ev.fecha === hoy ? 'Hoy' : fechaCorta(ev.fecha)}</span>
+                        <span className="min-w-0">
+                          <span className="block font-bold text-slate-800 dark:text-white truncate">{ev.titulo}</span>
+                          <span className="block text-xs text-slate-500 dark:text-slate-400">{ev.tipo}</span>
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              {ultimasFotos.length > 0 && (
+                <div className="glass-panel p-6 rounded-3xl">
+                  <div className="flex items-center justify-between mb-4">
+                    <h4 className="flex items-center gap-2 font-extrabold text-lg text-slate-800 dark:text-white"><Camera className="w-5 h-5 text-indigo-500" /> Últimas fotos</h4>
+                    <Link to="/galeria" className="text-sm font-bold text-indigo-600 dark:text-indigo-400 hover:underline">Ver galería</Link>
+                  </div>
+                  <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4 gap-3">
+                    {ultimasFotos.map(foto => (
+                      <Link key={foto.$id} to="/galeria" className="block aspect-square rounded-2xl overflow-hidden bg-slate-200 dark:bg-slate-800">
+                        <img loading="lazy" src={getOptimizedUrl(foto.imagenUrl, 300)} onError={(e) => { if (e.currentTarget.src !== foto.imagenUrl) e.currentTarget.src = foto.imagenUrl; }} alt={foto.titulo || 'Foto del aula'} className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          </section>
+        </Reveal>
+      )}
+
       <Reveal delay={0.3}>
         <section className="pt-16 lg:pt-24 border-t border-slate-200 dark:border-slate-800">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">

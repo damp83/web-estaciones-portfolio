@@ -1,6 +1,7 @@
 import React from 'react';
 import { Reveal } from '../components/Reveal';
 import { BookOpen, Sparkles, ExternalLink } from 'lucide-react';
+import { ESTACIONES } from '../lib/estaciones';
 
 // Relación entre la práctica del aula y las medidas del programa Centros de Promoción del Talento
 // (Resolución de 3 de junio de 2024 de la D. G. de Atención a la Diversidad, apartado tercero y anexo IV).
@@ -39,11 +40,9 @@ export default function Metodologia() {
             <h3 className="text-xl font-bold text-indigo-600 dark:text-indigo-400 mb-4">¿Cómo funciona?</h3>
             <p className="text-slate-600 dark:text-slate-400 leading-relaxed mb-4">El aula se organiza dinámicamente en 5 estaciones simultáneas con propuestas multinivel, diseñadas bajo el DUA:</p>
             <ul className="space-y-3 mb-6">
-              <li className="flex items-start gap-2"><div className="w-2 h-2 rounded-full bg-indigo-500 mt-1.5 shrink-0"></div><span className="text-slate-700 dark:text-slate-300 text-sm"><strong className="text-indigo-900 dark:text-indigo-400 block sm:inline">Juego simbólico:</strong> Desarrollo social, roles y lenguaje oral.</span></li>
-              <li className="flex items-start gap-2"><div className="w-2 h-2 rounded-full bg-pink-500 mt-1.5 shrink-0"></div><span className="text-slate-700 dark:text-slate-300 text-sm"><strong className="text-pink-900 dark:text-pink-400 block sm:inline">Lecto-escritura:</strong> Conciencia fonológica, trazo, lectura y comprensión.</span></li>
-              <li className="flex items-start gap-2"><div className="w-2 h-2 rounded-full bg-blue-500 mt-1.5 shrink-0"></div><span className="text-slate-700 dark:text-slate-300 text-sm"><strong className="text-blue-900 dark:text-blue-400 block sm:inline">Lógica-matemática:</strong> Numeración, cálculo manipulativo y problemas.</span></li>
-              <li className="flex items-start gap-2"><div className="w-2 h-2 rounded-full bg-amber-500 mt-1.5 shrink-0"></div><span className="text-slate-700 dark:text-slate-300 text-sm"><strong className="text-amber-900 dark:text-amber-400 block sm:inline">Mentalandia:</strong> Funciones ejecutivas, atención, memoria y retos.</span></li>
-              <li className="flex items-start gap-2"><div className="w-2 h-2 rounded-full bg-emerald-500 mt-1.5 shrink-0"></div><span className="text-slate-700 dark:text-slate-300 text-sm"><strong className="text-emerald-900 dark:text-emerald-400 block sm:inline">Sabiómetro:</strong> Evaluación, refuerzo directo o ampliación.</span></li>
+              {ESTACIONES.map(est => (
+                <li key={est.nombre} className="flex items-start gap-2"><div className={`w-2 h-2 rounded-full ${est.punto} mt-1.5 shrink-0`}></div><span className="text-slate-700 dark:text-slate-300 text-sm"><strong className={`${est.texto} block sm:inline`}>{est.nombre}:</strong> {est.resumen}</span></li>
+              ))}
             </ul>
           </div>
         </Reveal>
