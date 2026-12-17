@@ -15,7 +15,7 @@ export default function Metodologia() {
         <Reveal delay={0.1}>
           <div className="bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm p-8 rounded-3xl shadow-sm border border-slate-200 dark:border-slate-800 transition-all hover:shadow-xl hover:-translate-y-1 h-full">
             <h3 className="text-xl font-bold text-indigo-600 dark:text-indigo-400 mb-4">¿En qué consiste?</h3>
-            <p className="text-slate-600 dark:text-slate-400 leading-relaxed text-justify mb-4">El proyecto consiste en la implementación de 'Estaciones de Aprendizaje' en el 1º ciclo de Primaria como respuesta inclusiva a la diversidad del aula.</p>
+            <p className="text-slate-600 dark:text-slate-400 leading-relaxed text-justify mb-4">El proyecto consiste en la implementación de 'Estaciones de Aprendizaje' en Educación Infantil y en el 1º ciclo de Primaria como respuesta inclusiva a la diversidad del aula.</p>
             <p className="text-slate-600 dark:text-slate-400 leading-relaxed text-justify">Esta práctica transforma el aula tradicional en un ecosistema flexible que respeta los diferentes ritmos madurativos, garantizando la participación y el éxito de todo el grupo.</p>
           </div>
         </Reveal>

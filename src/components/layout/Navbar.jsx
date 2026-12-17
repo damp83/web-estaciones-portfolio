@@ -52,8 +52,10 @@ export default function Navbar() {
                  </div>
                  <div>
                    <span className="text-xl block font-black text-slate-800 dark:text-white tracking-tight leading-none mb-0.5">Mi Aula Dinámica</span>
-                   <p className="text-[10px] font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-widest flex items-center gap-1.5">
-                     1º Ciclo <span className="w-1 h-1 rounded-full bg-slate-300 dark:bg-slate-600"></span> La Arboleda
+                   <p className="text-[10px] font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-widest flex items-center gap-1.5 whitespace-nowrap text-left">
+                     Infantil y 1º Ciclo
+                     <span className="hidden sm:inline-block w-1 h-1 rounded-full bg-slate-300 dark:bg-slate-600"></span>
+                     <span className="hidden sm:inline">La Arboleda</span>
                    </p>
                  </div>
               </Link>
