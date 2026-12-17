@@ -1,30 +1,29 @@
-import React, { useEffect, useRef } from 'react';
-import { motion, useInView, useAnimation } from 'framer-motion';
+import React, { useEffect, useRef, useState } from 'react';
 
+// Muestra su contenido con un deslizamiento suave la primera vez que entra en pantalla.
 export const Reveal = ({ children, width = '100%', delay = 0.25 }) => {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-10% 0px" });
-  const mainControls = useAnimation();
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    if (isInView) {
-      mainControls.start("visible");
-    }
-  }, [isInView, mainControls]);
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === 'undefined') { setVisible(true); return; }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) { setVisible(true); observer.disconnect(); }
+    }, { rootMargin: '0px 0px -10% 0px' });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <div ref={ref} style={{ position: 'relative', width }}>
-      <motion.div
-        variants={{
-          hidden: { opacity: 0, y: 75 },
-          visible: { opacity: 1, y: 0 },
-        }}
-        initial="hidden"
-        animate={mainControls}
-        transition={{ duration: 0.5, delay: delay }}
+      <div
+        className="reveal"
+        data-visible={visible}
+        style={{ transitionDelay: visible ? `${delay}s` : '0s' }}
       >
         {children}
-      </motion.div>
+      </div>
     </div>
   );
 };

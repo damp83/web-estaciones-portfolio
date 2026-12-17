@@ -1,23 +1,28 @@
 import React, { useState, useEffect } from 'react';
 import { Reveal } from '../components/Reveal';
-import { Plus, X, Loader2, Camera, Trash2, Edit, Minimize2, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Camera, Minimize2, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useData } from '../context/DataContext';
-import { useToast } from '../context/ToastContext';
-import { databases, storage, APPWRITE_DB, COL_GALERIA, APPWRITE_BUCKET, buildFileViewUrl, getOptimizedUrl, deleteFileFromUrl } from '../lib/appwrite';
-import { ID } from 'appwrite';
+import { COL_GALERIA, getOptimizedUrl } from '../lib/appwrite';
+import { useColeccion } from '../hooks/useColeccion';
+import { FormularioAdmin, Campo, CampoArchivo, BotonNuevo, BotonesAdmin, inputClass } from '../components/admin/Admin';
 import { SkeletonGaleria } from '../components/ui/Skeletons';
 
 export default function Galeria() {
   const { isAdmin } = useAuth();
   const { fotos, setFotos, isLoading } = useData();
-  const { addToast, setConfirmDialog } = useToast();
-
-  const [showForm, setShowForm] = useState(false);
-  const [editId, setEditId] = useState(null);
-  const [isSaving, setIsSaving] = useState(false);
-  const [formData, setFormData] = useState({ titulo: '' });
-  const [archivoFoto, setArchivoFoto] = useState(null);
+  const col = useColeccion({
+    coleccion: COL_GALERIA,
+    setItems: setFotos,
+    vacio: { titulo: '' },
+    archivo: { url: 'imagenUrl', obligatorio: true },
+    textos: {
+      guardado: 'Foto guardada correctamente',
+      eliminado: 'Foto eliminada',
+      confirmar: '¿Eliminar esta foto?',
+      error: 'Error al subir foto',
+    },
+  });
 
   const [lightboxIndex, setLightboxIndex] = useState(null);
 
@@ -37,69 +42,6 @@ export default function Galeria() {
     return () => window.removeEventListener('keydown', onKey);
   }, [lightboxIndex, fotos.length]);
 
-  const triggerEdit = (f) => {
-    setFormData({ titulo: f.titulo });
-    setEditId(f.$id); setShowForm(true);
-  };
-
-  const handleDelete = async (id) => {
-    setConfirmDialog({
-      message: '¿Eliminar esta foto?',
-      onConfirm: async () => {
-        try {
-          const doc = fotos.find(f => f.$id === id);
-          if (doc && doc.imagenUrl) await deleteFileFromUrl(doc.imagenUrl);
-          await databases.deleteDocument(APPWRITE_DB, COL_GALERIA, id);
-          setFotos(fotos.filter(f => f.$id !== id));
-          addToast('Foto eliminada', 'success');
-        } catch (e) { addToast('Error al eliminar la foto: ' + e.message, 'error'); }
-        setConfirmDialog(null);
-      }
-    });
-  };
-
-  const handleSave = async (e) => {
-    e.preventDefault();
-    if (!formData.titulo) return;
-    setIsSaving(true);
-    let fileUrl = null;
-    try {
-      if (archivoFoto) {
-        const uf = await storage.createFile(APPWRITE_BUCKET, ID.unique(), archivoFoto);
-        fileUrl = buildFileViewUrl(uf.$id);
-      }
-      
-      const data = {
-        titulo: formData.titulo,
-        ...(fileUrl && { imagenUrl: fileUrl })
-      };
-      
-      if (editId) {
-        if (!fileUrl) {
-           const current = fotos.find(f => f.$id === editId);
-           if(current) data.imagenUrl = current.imagenUrl;
-        }
-        const upd = await databases.updateDocument(APPWRITE_DB, COL_GALERIA, editId, data);
-        // Si se ha subido un archivo nuevo, borra el anterior para no dejarlo huérfano
-        const previo = fotos.find(x => x.$id === editId);
-        if (fileUrl && previo?.imagenUrl && previo.imagenUrl !== fileUrl) await deleteFileFromUrl(previo.imagenUrl);
-        setFotos(fotos.map(f => f.$id === editId ? upd : f));
-      } else {
-        if(!fileUrl) throw new Error("Debe seleccionar una foto para crear un nuevo registro.");
-        const cre = await databases.createDocument(APPWRITE_DB, COL_GALERIA, ID.unique(), data);
-        setFotos([cre, ...fotos]);
-      }
-      cerrarFormulario();
-      addToast('Foto guardada correctamente');
-    } catch (e) { addToast('Error al subir foto: ' + e.message, 'error'); }
-    finally { setIsSaving(false); }
-  };
-
-  const cerrarFormulario = () => {
-    setShowForm(false); setEditId(null);
-    setFormData({ titulo: '' }); setArchivoFoto(null);
-  };
-
   return (
     <div className="space-y-8 animate-in fade-in duration-500">
       <Reveal>
@@ -108,45 +50,24 @@ export default function Galeria() {
             <h2 className="text-3xl font-extrabold text-slate-900 dark:text-white">Galería de Imágenes</h2>
             <p className="text-slate-600 dark:text-slate-400 mt-2 text-lg">Para que podáis ver un pedacito de nuestro día a día.</p>
           </div>
-          {isAdmin && (
-            <button onClick={() => setShowForm(true)} className="bg-indigo-600 text-white px-5 py-2.5 rounded-xl font-bold hover:bg-indigo-700 transition-colors flex items-center gap-2 shadow-md">
-              <Plus className="w-5 h-5" /> Subir Foto
-            </button>
-          )}
+          {isAdmin && <BotonNuevo onClick={col.abrirNuevo}>Subir Foto</BotonNuevo>}
         </div>
       </Reveal>
 
-      {isAdmin && showForm && (
-        <form onSubmit={handleSave} className="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-lg border border-indigo-100 dark:border-slate-800 relative animate-in slide-in-from-top-4 mb-8">
-          <button type="button" onClick={cerrarFormulario} className="absolute top-4 right-4 text-slate-400 hover:text-slate-600 dark:text-slate-300"><X className="w-6 h-6" /></button>
-          <h3 className="text-xl font-bold text-slate-800 dark:text-white mb-4">{editId ? 'Editar Foto' : 'Subir Nueva Foto'}</h3>
-          <div className="space-y-4 mb-4">
-            <div>
-              <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1">Título / Pie de foto</label>
-              <input type="text" required value={formData.titulo} onChange={e => setFormData({...formData, titulo: e.target.value})} className="w-full border border-slate-300 dark:border-slate-700 dark:bg-slate-800 dark:text-white rounded-lg p-2.5 focus:ring-2 focus:ring-indigo-500" />
-            </div>
-            <div>
-              <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1">Seleccionar Imagen (JPG, PNG)</label>
-              <div className="flex items-center gap-3">
-                <label className="flex items-center gap-2 px-4 py-2 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-lg border border-slate-300 dark:border-slate-700 cursor-pointer hover:bg-slate-200">
-                  <Camera className="w-4 h-4" /><span className="text-sm font-medium">{archivoFoto ? 'Cambiar imagen' : 'Seleccionar archivo'}</span>
-                  <input type="file" accept="image/*" className="hidden" onChange={e => setArchivoFoto(e.target.files[0])} />
-                </label>
-                {archivoFoto && <span className="text-sm text-emerald-600 font-medium truncate max-w-[200px]">{archivoFoto.name}</span>}
-              </div>
-            </div>
-          </div>
-          <button type="submit" disabled={isSaving} className="w-full bg-indigo-600 text-white font-bold py-3 rounded-xl hover:bg-indigo-700 disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-2">
-            {isSaving ? <><Loader2 className="w-5 h-5 animate-spin" /> Subiendo...</> : editId ? 'Actualizar Foto' : 'Publicar Foto'}
-          </button>
-        </form>
+      {isAdmin && col.showForm && (
+        <FormularioAdmin col={col} titulo={col.editando ? 'Editar Foto' : 'Subir Nueva Foto'} textoGuardar={col.editando ? 'Actualizar Foto' : 'Publicar Foto'} textoGuardando="Subiendo...">
+          <Campo label="Título / Pie de foto">
+            <input type="text" required value={col.formData.titulo} onChange={e => col.setCampo('titulo', e.target.value)} className={inputClass} />
+          </Campo>
+          <CampoArchivo col={col} label="Seleccionar Imagen (JPG, PNG)" accept="image/*" icono={Camera} />
+        </FormularioAdmin>
       )}
 
       {isLoading ? (
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
           <SkeletonGaleria/><SkeletonGaleria/><SkeletonGaleria/><SkeletonGaleria/>
         </div>
-      ) : fotos.length === 0 && !showForm ? (
+      ) : fotos.length === 0 && !col.showForm ? (
         <div className="text-center py-16 bg-slate-100 dark:bg-slate-800/50 rounded-2xl border border-slate-200 dark:border-slate-700">
           <Camera className="w-12 h-12 text-slate-400 mx-auto mb-3" />
           <p className="text-slate-500">Aún no hay fotos en la galería.</p>
@@ -163,12 +84,7 @@ export default function Galeria() {
                     {foto.$createdAt && <p className="text-white/70 text-xs mt-1">{new Date(foto.$createdAt).toLocaleDateString()}</p>}
                   </div>
                 </div>
-                {isAdmin && (
-                  <div className="absolute top-2 right-2 flex gap-1 can-hover:opacity-0 can-hover:group-hover:opacity-100 focus-within:opacity-100 transition-opacity z-10">
-                    <button onClick={(e) => { e.stopPropagation(); triggerEdit(foto); }} className="p-1.5 bg-white/90 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 hover:text-indigo-600 rounded-md shadow-sm"><Edit className="w-4 h-4" /></button>
-                    <button onClick={(e) => { e.stopPropagation(); handleDelete(foto.$id); }} className="p-1.5 bg-white/90 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 hover:text-red-600 rounded-md shadow-sm"><Trash2 className="w-4 h-4" /></button>
-                  </div>
-                )}
+                {isAdmin && <BotonesAdmin onEdit={() => col.editar(foto)} onDelete={() => col.eliminar(foto)} className="top-2 right-2" />}
               </div>
             </Reveal>
           ))}

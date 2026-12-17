@@ -1,5 +1,4 @@
 import React from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { DownloadCloud, X } from 'lucide-react';
 import { usePWAInstall } from '../../hooks/usePWAInstall';
 
@@ -12,13 +11,9 @@ export default function InstallWebAppBanner() {
   }
 
   return (
-    <AnimatePresence>
-      <motion.div
-        initial={{ y: 150, autoAlpha: 0 }}
-        animate={{ y: 0, autoAlpha: 1 }}
-        exit={{ y: 150, autoAlpha: 0 }}
-        transition={{ type: 'spring', damping: 20, stiffness: 100, delay: 2 }} // Esperamos 2s antes de que salte
-        className="fixed bottom-6 left-4 right-4 sm:left-auto sm:right-6 sm:w-96 z-[999] pointer-events-none"
+    // Aparece desde abajo tras esperar 2 s
+    <div
+        className="animate-in fade-in slide-in-from-bottom-[150px] duration-700 delay-[2000ms] fill-mode-both ease-out fixed bottom-6 left-4 right-4 sm:left-auto sm:right-6 sm:w-96 z-[999] pointer-events-none"
       >
         <div className="glass-panel p-4 rounded-3xl pointer-events-auto border border-indigo-500/20 shadow-2xl flex items-center gap-4 bg-white/80 dark:bg-slate-900/80">
           
@@ -47,7 +42,6 @@ export default function InstallWebAppBanner() {
           </div>
           
         </div>
-      </motion.div>
-    </AnimatePresence>
+    </div>
   );
 }

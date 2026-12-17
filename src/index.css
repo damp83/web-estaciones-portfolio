@@ -92,36 +92,40 @@
   animation-delay: 4s;
 }
 
-/* QUILL EDITOR STYLES RE-IMPLEMENTED FOR DARK MODE AND NO BORDERS */
-.quill-editor .ql-container {
-  min-height: 200px; max-height: 400px; overflow-y: auto; font-family: inherit; font-size: 0.875rem;
+/* Aparición al hacer scroll (componente Reveal) */
+.reveal {
+  opacity: 0;
+  transform: translateY(75px);
+  transition: opacity 0.5s ease-out, transform 0.5s ease-out;
 }
-.quill-editor .ql-toolbar {
-  border-top: none !important; border-left: none !important; border-right: none !important;
-  border-bottom: 1px solid #e2e8f0 !important; background: #f8fafc; border-top-left-radius: 0.5rem; border-top-right-radius: 0.5rem;
+.reveal[data-visible="true"] {
+  opacity: 1;
+  transform: none;
 }
-.quill-editor .ql-container.ql-snow { border: none !important; }
 
-/* Dark mode Quill */
-.dark .quill-editor .ql-toolbar {
-  background: #1e293b; border-bottom: 1px solid #334155 !important;
+/* Portada: imagen flotante y subrayado que crece */
+@keyframes hero-float {
+  0%, 100% { transform: translateY(-10px) rotate(-1deg); }
+  50%      { transform: translateY(10px) rotate(1deg); }
 }
-.dark .quill-editor .ql-toolbar .ql-stroke { stroke: #cbd5e1; }
-.dark .quill-editor .ql-toolbar .ql-fill { fill: #cbd5e1; }
-.dark .quill-editor .ql-toolbar .ql-picker { color: #cbd5e1; }
-.dark .quill-editor .ql-container { background: transparent; color: #f1f5f9; }
-.dark .ql-snow.ql-toolbar button:hover, .dark .ql-snow .ql-toolbar button:hover, 
-.dark .ql-snow.ql-toolbar button:focus, .dark .ql-snow .ql-toolbar button:focus, 
-.dark .ql-snow.ql-toolbar button.ql-active, .dark .ql-snow .ql-toolbar button.ql-active, 
-.dark .ql-snow.ql-toolbar .ql-picker-label:hover, .dark .ql-snow .ql-toolbar .ql-picker-label:hover, 
-.dark .ql-snow.ql-toolbar .ql-picker-label.ql-active, .dark .ql-snow .ql-toolbar .ql-picker-label.ql-active, 
-.dark .ql-snow.ql-toolbar .ql-picker-item:hover, .dark .ql-snow .ql-toolbar .ql-picker-item:hover, 
-.dark .ql-snow.ql-toolbar .ql-picker-item.ql-selected, .dark .ql-snow .ql-toolbar .ql-picker-item.ql-selected {
-  color: #818cf8;
+.animate-hero-float { animation: hero-float 6s ease-in-out infinite; }
+
+@keyframes grow-x {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
 }
-.dark .ql-snow.ql-toolbar button:hover .ql-stroke, .dark .ql-snow .ql-toolbar button:hover .ql-stroke, 
-.dark .ql-snow.ql-toolbar button.ql-active .ql-stroke, .dark .ql-snow .ql-toolbar button.ql-active .ql-stroke {
-  stroke: #818cf8;
+.animate-grow-x { transform-origin: left; animation: grow-x 0.8s ease-out 0.5s both; }
+
+/* Modo presentación: destello al terminar el temporizador */
+@keyframes flash {
+  0%, 50%, 100% { opacity: 0; }
+  25%, 75%      { opacity: 0.5; }
+}
+.animate-flash { animation: flash 2s ease-in-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .animate-hero-float, .animate-grow-x, .animate-flash { animation: none; }
 }
 
 /* Custom Scrollbar Premium */

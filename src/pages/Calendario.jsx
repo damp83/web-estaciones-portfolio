@@ -1,72 +1,32 @@
 import React, { useState } from 'react';
-import { Plus, X, Loader2, Calendar as CalendarIcon, ChevronLeft, ChevronRight, Edit, Trash2 } from 'lucide-react';
+import { X, Calendar as CalendarIcon, ChevronLeft, ChevronRight, Edit, Trash2 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
-import { useData } from '../context/DataContext';
-import { useToast } from '../context/ToastContext';
-import { databases, APPWRITE_DB, COL_EVENTOS } from '../lib/appwrite';
-import { ID } from 'appwrite';
+import { useData, porFecha } from '../context/DataContext';
+import { COL_EVENTOS } from '../lib/appwrite';
+import { useColeccion } from '../hooks/useColeccion';
+import { FormularioAdmin, Campo, BotonNuevo, inputClass } from '../components/admin/Admin';
 import { SkeletonCalendario } from '../components/ui/Skeletons';
+
+const TIPOS = ['Examen', 'Excursión', 'Reunión', 'Festivo', 'Otro'];
 
 export default function Calendario() {
   const { isAdmin } = useAuth();
   const { eventos, setEventos, isLoading } = useData();
-  const { addToast, setConfirmDialog } = useToast();
+  const col = useColeccion({
+    coleccion: COL_EVENTOS,
+    setItems: setEventos,
+    vacio: { titulo: '', descripcion: '', fecha: '', tipo: 'Reunión' },
+    ordenar: porFecha,
+    textos: {
+      guardado: 'Evento guardado correctamente',
+      eliminado: 'Evento eliminado',
+      confirmar: '¿Estás seguro de que quieres eliminar este evento?',
+      error: 'Error al guardar evento',
+    },
+  });
 
   const [currentMonth, setCurrentMonth] = useState(new Date());
   const [viewEvento, setViewEvento] = useState(null);
-  
-  const [showForm, setShowForm] = useState(false);
-  const [editId, setEditId] = useState(null);
-  const [isSaving, setIsSaving] = useState(false);
-  const [formData, setFormData] = useState({ titulo: '', descripcion: '', fecha: '', tipo: 'Reunión' });
-
-  const triggerEdit = (ev) => {
-    setFormData({ titulo: ev.titulo, descripcion: ev.descripcion, fecha: ev.fecha, tipo: ev.tipo });
-    setEditId(ev.$id); setShowForm(true);
-  };
-
-  const handleDelete = async (id) => {
-    setConfirmDialog({
-      message: '¿Estás seguro de que quieres eliminar este evento?',
-      onConfirm: async () => {
-        try {
-          await databases.deleteDocument(APPWRITE_DB, COL_EVENTOS, id);
-          setEventos(eventos.filter(e => e.$id !== id));
-          addToast('Evento eliminado', 'success');
-        } catch (e) { addToast('Error al eliminar el evento: ' + e.message, 'error'); }
-        setConfirmDialog(null);
-      }
-    });
-  };
-
-  const handleSave = async (e) => {
-    e.preventDefault();
-    if (!formData.titulo || !formData.fecha) return;
-    setIsSaving(true);
-    try {
-      const data = {
-        titulo: formData.titulo,
-        descripcion: formData.descripcion || '',
-        fecha: formData.fecha,
-        tipo: formData.tipo
-      };
-      if (editId) {
-        const upd = await databases.updateDocument(APPWRITE_DB, COL_EVENTOS, editId, data);
-        setEventos(eventos.map(e => e.$id === editId ? upd : e).sort((a,b) => a.fecha.localeCompare(b.fecha)));
-      } else {
-        const cre = await databases.createDocument(APPWRITE_DB, COL_EVENTOS, ID.unique(), data);
-        setEventos([...eventos, cre].sort((a,b) => a.fecha.localeCompare(b.fecha)));
-      }
-      cerrarFormulario();
-      addToast('Evento guardado correctamente');
-    } catch (e) { addToast('Error al guardar evento: ' + e.message, 'error'); }
-    finally { setIsSaving(false); }
-  };
-
-  const cerrarFormulario = () => {
-    setShowForm(false); setEditId(null);
-    setFormData({ titulo: '', descripcion: '', fecha: '', tipo: 'Reunión' });
-  };
 
   const daysInMonth = (y, m) => new Date(y, m + 1, 0).getDate();
   const firstDayOfMonth = (y, m) => {
@@ -104,41 +64,26 @@ export default function Calendario() {
           <h2 className="text-3xl font-extrabold text-slate-900 dark:text-white">Calendario de Aula</h2>
           <p className="text-slate-600 dark:text-slate-400 mt-2">Próximos eventos, exámenes y actividades.</p>
         </div>
-        {isAdmin && (
-          <button onClick={() => setShowForm(true)} className="bg-indigo-600 dark:bg-indigo-500 text-white px-5 py-2.5 rounded-xl font-bold hover:bg-indigo-700 dark:hover:bg-indigo-600 transition-all flex items-center gap-2 shadow-md">
-            <Plus className="w-5 h-5" /> Nuevo Evento
-          </button>
-        )}
+        {isAdmin && <BotonNuevo onClick={col.abrirNuevo}>Nuevo Evento</BotonNuevo>}
       </div>
 
-      {isAdmin && showForm && (
-        <form onSubmit={handleSave} className="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-lg border border-indigo-100 dark:border-slate-800 mb-8 relative animate-in slide-in-from-top-4 transition-colors">
-          <button type="button" onClick={cerrarFormulario} className="absolute top-4 right-4 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"><X className="w-6 h-6" /></button>
-          <h3 className="text-xl font-bold text-slate-800 dark:text-white mb-4">{editId ? 'Editar Evento' : 'Añadir Evento'}</h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-            <div>
-              <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1">Título</label>
-              <input type="text" required value={formData.titulo} onChange={e => setFormData({...formData, titulo: e.target.value})} className="w-full border border-slate-300 dark:border-slate-700 dark:bg-slate-800 dark:text-white rounded-lg p-2.5 focus:ring-2 focus:ring-indigo-500 transition-colors" placeholder="Ej: Examen del Tema 3" />
-            </div>
-            <div>
-              <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1">Tipo de evento</label>
-              <select value={formData.tipo} onChange={e => setFormData({...formData, tipo: e.target.value})} className="w-full border border-slate-300 dark:border-slate-700 dark:bg-slate-800 dark:text-white rounded-lg p-2.5 focus:ring-2 focus:ring-indigo-500 transition-colors">
-                <option>Examen</option><option>Excursión</option><option>Reunión</option><option>Festivo</option><option>Otro</option>
-              </select>
-            </div>
-            <div>
-              <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1">Fecha</label>
-              <input type="date" required value={formData.fecha} onChange={e => setFormData({...formData, fecha: e.target.value})} className="w-full border border-slate-300 dark:border-slate-700 dark:bg-slate-800 dark:text-white rounded-lg p-2.5 focus:ring-2 focus:ring-indigo-500 transition-colors" />
-            </div>
-            <div>
-              <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1">Descripción (opcional)</label>
-              <input type="text" value={formData.descripcion} onChange={e => setFormData({...formData, descripcion: e.target.value})} className="w-full border border-slate-300 dark:border-slate-700 dark:bg-slate-800 dark:text-white rounded-lg p-2.5 focus:ring-2 focus:ring-indigo-500 transition-colors" placeholder="Ej: Traer estuche y regla" />
-            </div>
-          </div>
-          <button type="submit" disabled={isSaving} className="w-full bg-indigo-600 dark:bg-indigo-500 text-white font-bold py-3 rounded-xl hover:bg-indigo-700 dark:hover:bg-indigo-600 disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-2 transition-all">
-            {isSaving ? <><Loader2 className="w-5 h-5 animate-spin" /> Guardando...</> : editId ? 'Actualizar Evento' : 'Guardar Evento'}
-          </button>
-        </form>
+      {isAdmin && col.showForm && (
+        <FormularioAdmin col={col} grid titulo={col.editando ? 'Editar Evento' : 'Añadir Evento'} textoGuardar={col.editando ? 'Actualizar Evento' : 'Guardar Evento'}>
+          <Campo label="Título">
+            <input type="text" required value={col.formData.titulo} onChange={e => col.setCampo('titulo', e.target.value)} className={inputClass} />
+          </Campo>
+          <Campo label="Tipo de evento">
+            <select value={col.formData.tipo} onChange={e => col.setCampo('tipo', e.target.value)} className={inputClass}>
+              {TIPOS.map(t => <option key={t}>{t}</option>)}
+            </select>
+          </Campo>
+          <Campo label="Fecha">
+            <input type="date" required value={col.formData.fecha} onChange={e => col.setCampo('fecha', e.target.value)} className={inputClass} />
+          </Campo>
+          <Campo label="Descripción (opcional)">
+            <input type="text" value={col.formData.descripcion} onChange={e => col.setCampo('descripcion', e.target.value)} className={inputClass} />
+          </Campo>
+        </FormularioAdmin>
       )}
 
       {isLoading ? (
@@ -175,7 +120,7 @@ export default function Calendario() {
                       <div key={ev.$id} onClick={() => setViewEvento(ev)} className={`text-[10px] sm:text-xs p-1.5 rounded-lg font-bold cursor-pointer ${getTipoStyles(ev.tipo)} hover:scale-105 transition-all truncate shadow-sm relative group`}>
                         {ev.titulo}
                         {isAdmin && (
-                          <button onClick={(e) => { e.stopPropagation(); handleDelete(ev.$id); }} className="absolute -top-1 -right-1 bg-white dark:bg-slate-800 text-red-600 dark:text-red-400 rounded-full shadow-md p-1 opacity-0 group-hover:opacity-100 transition-opacity border border-slate-200 dark:border-slate-700"><X className="w-3 h-3" /></button>
+                          <button onClick={(e) => { e.stopPropagation(); col.eliminar(ev); }} className="absolute -top-1 -right-1 bg-white dark:bg-slate-800 text-red-600 dark:text-red-400 rounded-full shadow-md p-1 opacity-0 group-hover:opacity-100 transition-opacity border border-slate-200 dark:border-slate-700"><X className="w-3 h-3" /></button>
                         )}
                       </div>
                     ))}
@@ -186,7 +131,7 @@ export default function Calendario() {
           </div>
           
           <div className="mt-8 grid grid-cols-2 sm:grid-cols-5 gap-4">
-             {['Examen', 'Excursión', 'Reunión', 'Festivo', 'Otro'].map(type => (
+             {TIPOS.map(type => (
                <div key={type} className="flex items-center gap-2 py-2 px-3 bg-slate-50 dark:bg-slate-800/50 rounded-lg transition-colors">
                  <div className={`w-3 h-3 rounded-full ${getTipoStyles(type)} shadow-sm`}></div>
                  <span className="text-[10px] sm:text-xs font-bold text-slate-500 dark:text-slate-400 tracking-wide uppercase">{type}</span>
@@ -215,10 +160,10 @@ export default function Calendario() {
                 )}
                 {isAdmin && (
                   <div className="mt-6 flex gap-3">
-                  <button onClick={() => { setViewEvento(null); triggerEdit(viewEvento); }} className="flex-1 py-3 bg-indigo-50 text-indigo-600 dark:bg-indigo-900/40 dark:text-indigo-400 font-bold rounded-xl hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition-colors flex items-center justify-center gap-2">
+                  <button onClick={() => { setViewEvento(null); col.editar(viewEvento); }} className="flex-1 py-3 bg-indigo-50 text-indigo-600 dark:bg-indigo-900/40 dark:text-indigo-400 font-bold rounded-xl hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition-colors flex items-center justify-center gap-2">
                     <Edit className="w-4 h-4" /> Editar Evento
                   </button>
-                  <button onClick={() => { const id = viewEvento.$id; setViewEvento(null); handleDelete(id); }} className="flex-1 py-3 bg-red-50 text-red-600 dark:bg-red-900/30 dark:text-red-400 font-bold rounded-xl hover:bg-red-100 dark:hover:bg-red-900/50 transition-colors flex items-center justify-center gap-2">
+                  <button onClick={() => { const ev = viewEvento; setViewEvento(null); col.eliminar(ev); }} className="flex-1 py-3 bg-red-50 text-red-600 dark:bg-red-900/30 dark:text-red-400 font-bold rounded-xl hover:bg-red-100 dark:hover:bg-red-900/50 transition-colors flex items-center justify-center gap-2">
                     <Trash2 className="w-4 h-4" /> Eliminar
                   </button>
                   </div>

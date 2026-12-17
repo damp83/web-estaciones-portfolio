@@ -1,6 +1,5 @@
 import React, { Suspense, lazy, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
 
 // Providers
 import { ThemeProvider } from './context/ThemeContext';
@@ -47,30 +46,21 @@ const AnimatedRoutes = () => {
   const location = useLocation();
   
   return (
-    <AnimatePresence mode="wait">
-      <motion.div
-        key={location.pathname}
-        initial={{ opacity: 0, y: 15 }}
-        animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0, y: -15 }}
-        transition={{ duration: 0.3, ease: 'easeOut' }}
-        className="w-full relative z-10"
-      >
-        <Suspense fallback={<LoadingFallback />}>
-          <Routes location={location} key={location.pathname}>
-            <Route path="/" element={<Inicio />} />
-            <Route path="/trayectoria" element={<Trayectoria />} />
-            <Route path="/metodologia" element={<Metodologia />} />
-            <Route path="/materiales" element={<Materiales />} />
-            <Route path="/evaluacion" element={<Evaluacion />} />
-            <Route path="/calendario" element={<Calendario />} />
-            <Route path="/familias" element={<Familias />} />
-            <Route path="/galeria" element={<Galeria />} />
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
-        </Suspense>
-      </motion.div>
-    </AnimatePresence>
+    <div key={location.pathname} className="w-full relative z-10 animate-in fade-in slide-in-from-bottom-4 duration-300 ease-out">
+      <Suspense fallback={<LoadingFallback />}>
+        <Routes location={location} key={location.pathname}>
+          <Route path="/" element={<Inicio />} />
+          <Route path="/trayectoria" element={<Trayectoria />} />
+          <Route path="/metodologia" element={<Metodologia />} />
+          <Route path="/materiales" element={<Materiales />} />
+          <Route path="/evaluacion" element={<Evaluacion />} />
+          <Route path="/calendario" element={<Calendario />} />
+          <Route path="/familias" element={<Familias />} />
+          <Route path="/galeria" element={<Galeria />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </Suspense>
+    </div>
   );
 };
 

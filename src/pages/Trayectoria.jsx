@@ -1,72 +1,29 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Reveal } from '../components/Reveal';
-import { Plus, X, Loader2, Briefcase, GraduationCap, Award, Users, Star, Edit, Trash2 } from 'lucide-react';
+import { Briefcase, GraduationCap, Award, Users, Star } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useData } from '../context/DataContext';
-import { useToast } from '../context/ToastContext';
-import { databases, APPWRITE_DB, COL_TRAYECTORIA } from '../lib/appwrite';
-import { ID } from 'appwrite';
+import { COL_TRAYECTORIA } from '../lib/appwrite';
+import { useColeccion } from '../hooks/useColeccion';
+import { FormularioAdmin, Campo, BotonNuevo, BotonesAdmin, inputClass } from '../components/admin/Admin';
 import { SkeletonTrayectoria } from '../components/ui/Skeletons';
+
+const CATEGORIAS = ['Experiencia', 'Formación', 'Reconocimientos', 'Equipo Docente', 'Otro'];
 
 export default function Trayectoria() {
   const { isAdmin } = useAuth();
   const { trayectoria, setTrayectoria, isLoading } = useData();
-  const { addToast, setConfirmDialog } = useToast();
-
-  const [showForm, setShowForm] = useState(false);
-  const [editId, setEditId] = useState(null);
-  const [isSaving, setIsSaving] = useState(false);
-  const [formData, setFormData] = useState({ categoria: 'Experiencia', titulo: '', subtitulo: '', fecha: '', descripcion: '' });
-
-  const triggerEdit = (item) => {
-    setFormData({ categoria: item.categoria, titulo: item.titulo, subtitulo: item.subtitulo, fecha: item.fecha, descripcion: item.descripcion });
-    setEditId(item.$id); setShowForm(true);
-  };
-
-  const handleDelete = async (id) => {
-    setConfirmDialog({
-      message: '¿Estás seguro de que quieres eliminar este hito de la trayectoria?',
-      onConfirm: async () => {
-        try {
-          await databases.deleteDocument(APPWRITE_DB, COL_TRAYECTORIA, id);
-          setTrayectoria(trayectoria.filter(t => t.$id !== id));
-          addToast('Elemento eliminado', 'success');
-        } catch (e) { addToast('Error al eliminar el elemento: ' + e.message, 'error'); }
-        setConfirmDialog(null);
-      }
-    });
-  };
-
-  const handleSave = async (e) => {
-    e.preventDefault();
-    if (!formData.titulo) return;
-    setIsSaving(true);
-    try {
-      const data = { 
-        categoria: formData.categoria,
-        fecha: formData.fecha,
-        titulo: formData.titulo,
-        subtitulo: formData.subtitulo,
-        descripcion: formData.descripcion
-      };
-
-      if (editId) {
-        const upd = await databases.updateDocument(APPWRITE_DB, COL_TRAYECTORIA, editId, data);
-        setTrayectoria(trayectoria.map(t => t.$id === editId ? upd : t));
-      } else {
-        const cre = await databases.createDocument(APPWRITE_DB, COL_TRAYECTORIA, ID.unique(), data);
-        setTrayectoria([cre, ...trayectoria]);
-      }
-      cerrarFormulario();
-      addToast('Trayectoria guardada correctamente');
-    } catch (e) { addToast('Error al guardar trayectoria: ' + e.message, 'error'); }
-    finally { setIsSaving(false); }
-  };
-
-  const cerrarFormulario = () => {
-    setShowForm(false); setEditId(null);
-    setFormData({ categoria: 'Experiencia', titulo: '', subtitulo: '', fecha: '', descripcion: '' });
-  };
+  const col = useColeccion({
+    coleccion: COL_TRAYECTORIA,
+    setItems: setTrayectoria,
+    vacio: { categoria: CATEGORIAS[0], titulo: '', subtitulo: '', fecha: '', descripcion: '' },
+    textos: {
+      guardado: 'Trayectoria guardada correctamente',
+      eliminado: 'Elemento eliminado',
+      confirmar: '¿Estás seguro de que quieres eliminar este hito de la trayectoria?',
+      error: 'Error al guardar trayectoria',
+    },
+  });
 
   return (
     <div className="space-y-8 animate-in fade-in duration-500">
@@ -75,45 +32,29 @@ export default function Trayectoria() {
           <h2 className="text-3xl font-extrabold text-slate-900 dark:text-white">Trayectoria y Equipo</h2>
           <p className="text-slate-600 dark:text-slate-400 mt-2">Mi experiencia, formación y los docentes que hacen posible este proyecto.</p>
         </div>
-        {isAdmin && (
-          <button onClick={() => setShowForm(true)} className="bg-indigo-600 dark:bg-indigo-500 text-white px-5 py-2.5 rounded-xl font-bold hover:bg-indigo-700 dark:hover:bg-indigo-600 transition-all flex items-center gap-2 shadow-md shrink-0">
-            <Plus className="w-5 h-5" /> Añadir Hito / Miembro
-          </button>
-        )}
+        {isAdmin && <BotonNuevo onClick={col.abrirNuevo}>Añadir Hito / Miembro</BotonNuevo>}
       </div>
 
-      {isAdmin && showForm && (
-        <form onSubmit={handleSave} className="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-lg border border-indigo-100 dark:border-slate-800 mb-8 relative animate-in slide-in-from-top-4">
-          <button type="button" onClick={cerrarFormulario} className="absolute top-4 right-4 text-slate-400 hover:text-slate-600"><X className="w-6 h-6" /></button>
-          <h3 className="text-xl font-bold text-slate-800 dark:text-white mb-4">{editId ? 'Editar Elemento' : 'Añadir a Trayectoria / Equipo'}</h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-            <div>
-              <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1">Categoría</label>
-              <select value={formData.categoria} onChange={e => setFormData({...formData, categoria: e.target.value})} className="w-full border border-slate-300 dark:border-slate-700 dark:bg-slate-800 dark:text-white rounded-lg p-2.5 focus:ring-2 focus:ring-indigo-500">
-                <option>Experiencia</option><option>Formación</option><option>Reconocimientos</option><option>Equipo Docente</option><option>Otro</option>
-              </select>
-            </div>
-            <div>
-              <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1">Periodo / Fecha / Curso</label>
-              <input type="text" required value={formData.fecha} onChange={e => setFormData({...formData, fecha: e.target.value})} className="w-full border border-slate-300 dark:border-slate-700 dark:bg-slate-800 dark:text-white rounded-lg p-2.5 focus:ring-2 focus:ring-indigo-500" placeholder="Ej: 2020 - Actualidad" />
-            </div>
-            <div className="md:col-span-2">
-              <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1">Título / Nombre</label>
-              <input type="text" required value={formData.titulo} onChange={e => setFormData({...formData, titulo: e.target.value})} className="w-full border border-slate-300 dark:border-slate-700 dark:bg-slate-800 dark:text-white rounded-lg p-2.5 focus:ring-2 focus:ring-indigo-500" />
-            </div>
-            <div className="md:col-span-2">
-              <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1">Institución / Centro / Rol</label>
-              <input type="text" required value={formData.subtitulo} onChange={e => setFormData({...formData, subtitulo: e.target.value})} className="w-full border border-slate-300 dark:border-slate-700 dark:bg-slate-800 dark:text-white rounded-lg p-2.5 focus:ring-2 focus:ring-indigo-500" />
-            </div>
-            <div className="md:col-span-2">
-              <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1">Descripción</label>
-              <textarea value={formData.descripcion} onChange={e => setFormData({...formData, descripcion: e.target.value})} rows="3" className="w-full border border-slate-300 dark:border-slate-700 dark:bg-slate-800 dark:text-white rounded-lg p-2.5 focus:ring-2 focus:ring-indigo-500"></textarea>
-            </div>
-          </div>
-          <button type="submit" disabled={isSaving} className="w-full bg-indigo-600 text-white font-bold py-3 rounded-xl hover:bg-indigo-700 disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-2">
-            {isSaving ? <><Loader2 className="w-5 h-5 animate-spin" /> Guardando...</> : editId ? 'Actualizar Elemento' : 'Guardar Elemento'}
-          </button>
-        </form>
+      {isAdmin && col.showForm && (
+        <FormularioAdmin col={col} grid titulo={col.editando ? 'Editar Elemento' : 'Añadir a Trayectoria / Equipo'} textoGuardar={col.editando ? 'Actualizar Elemento' : 'Guardar Elemento'}>
+          <Campo label="Categoría">
+            <select value={col.formData.categoria} onChange={e => col.setCampo('categoria', e.target.value)} className={inputClass}>
+              {CATEGORIAS.map(c => <option key={c}>{c}</option>)}
+            </select>
+          </Campo>
+          <Campo label="Periodo / Fecha / Curso">
+            <input type="text" required value={col.formData.fecha} onChange={e => col.setCampo('fecha', e.target.value)} className={inputClass} placeholder="Ej: 2020 - Actualidad" />
+          </Campo>
+          <Campo label="Título / Nombre" className="md:col-span-2">
+            <input type="text" required value={col.formData.titulo} onChange={e => col.setCampo('titulo', e.target.value)} className={inputClass} />
+          </Campo>
+          <Campo label="Institución / Centro / Rol" className="md:col-span-2">
+            <input type="text" required value={col.formData.subtitulo} onChange={e => col.setCampo('subtitulo', e.target.value)} className={inputClass} />
+          </Campo>
+          <Campo label="Descripción" className="md:col-span-2">
+            <textarea rows="3" value={col.formData.descripcion} onChange={e => col.setCampo('descripcion', e.target.value)} className={inputClass}></textarea>
+          </Campo>
+        </FormularioAdmin>
       )}
 
       <div className="bg-white dark:bg-slate-900 p-8 rounded-3xl shadow-sm border border-slate-200 dark:border-slate-800 transition-colors">
@@ -140,12 +81,7 @@ export default function Trayectoria() {
                     <div className={`absolute -left-[2.1rem] top-1 w-8 h-8 rounded-full ring-4 ring-white dark:ring-slate-900 flex items-center justify-center shadow-sm ${bgColor} ${ringColor} transition-colors`}>
                       <Icono className={`w-4 h-4 ${textColor}`} />
                     </div>
-                    {isAdmin && (
-                      <div className="absolute top-0 right-0 flex gap-1 can-hover:opacity-0 can-hover:group-hover:opacity-100 focus-within:opacity-100 transition-opacity bg-white/90 dark:bg-slate-800/90 p-1 rounded-lg">
-                        <button onClick={() => triggerEdit(item)} className="p-1.5 text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"><Edit className="w-4 h-4" /></button>
-                        <button onClick={() => handleDelete(item.$id)} className="p-1.5 text-slate-400 hover:text-red-600 dark:hover:text-red-400 transition-colors"><Trash2 className="w-4 h-4" /></button>
-                      </div>
-                    )}
+                    {isAdmin && <BotonesAdmin onEdit={() => col.editar(item)} onDelete={() => col.eliminar(item)} className="top-0 right-0" />}
                     <div className="pr-16">
                       <span className="text-sm font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">{item.fecha}</span>
                       <h3 className="text-xl font-bold text-slate-800 dark:text-white mt-1">{item.titulo}</h3>
