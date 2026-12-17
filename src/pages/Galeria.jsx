@@ -70,7 +70,7 @@ export default function Galeria() {
       ) : fotos.length === 0 && !col.showForm ? (
         <div className="text-center py-16 bg-slate-100 dark:bg-slate-800/50 rounded-2xl border border-slate-200 dark:border-slate-700">
           <Camera className="w-12 h-12 text-slate-400 mx-auto mb-3" />
-          <p className="text-slate-500">Aún no hay fotos en la galería.</p>
+          <p className="text-center text-slate-500">Aún no hay fotos en la galería.</p>
         </div>
       ) : (
         <div className="columns-2 md:columns-3 lg:columns-4 gap-4 space-y-4">

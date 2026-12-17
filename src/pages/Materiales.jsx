@@ -111,7 +111,7 @@ export default function Materiales() {
       ) : materiales.length === 0 && !col.showForm ? (
         <div className="text-center py-16 bg-slate-100 dark:bg-slate-800/50 rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700">
           <Shapes className="w-12 h-12 text-slate-400 mx-auto mb-3" />
-          <p className="text-slate-500">Aún no hay materiales subidos.</p>
+          <p className="text-center text-slate-500">Aún no hay materiales subidos.</p>
         </div>
       ) : filteredMateriales.length === 0 && !col.showForm ? (
         <div className="text-center py-12 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">

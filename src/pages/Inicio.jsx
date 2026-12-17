@@ -22,21 +22,17 @@ export default function Inicio() {
                   <span className="relative flex h-2 w-2 shadow-[0_0_8px_#10b981]"><span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span><span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span></span>
                   Modo Administrador
                 </div>
-              ) : (
-                <div className="inline-flex py-1.5 px-4 rounded-full bg-slate-900/5 dark:bg-white/5 text-slate-600 dark:text-slate-300 text-xs sm:text-sm font-bold tracking-widest uppercase border border-slate-900/10 dark:border-white/10 shadow-sm items-center w-fit gap-2 mx-auto lg:mx-0 backdrop-blur-md">
-                  <Users className="w-4 h-4"/> Vista Pública
-                </div>
-              )}
+              ) : null}
               
               <h1 className="text-5xl sm:text-6xl xl:text-7xl font-black text-slate-800 dark:text-white leading-[1.1] tracking-tight">
-                Aprender a través de <br className="hidden sm:block"/>
+                Aprender a través <br className="hidden sm:block"/>de{' '}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-purple-500 dark:from-indigo-400 dark:to-purple-400 relative inline-block group">
                   Estaciones
                   <span className="absolute -bottom-2 left-0 w-full h-2 bg-amber-400/80 rounded-full animate-grow-x"></span>
                 </span>
               </h1>
               
-              <p className="text-lg sm:text-xl text-slate-600 dark:text-slate-400 max-w-2xl leading-relaxed mx-auto lg:mx-0 font-medium">
+              <p className="text-center lg:text-left text-lg sm:text-xl text-slate-600 dark:text-slate-400 max-w-2xl leading-relaxed mx-auto lg:mx-0 font-medium">
                 Bienvenidos al cuaderno de bitácora de mi aula. Un espacio donde transformamos el aprendizaje para que ningún niño se quede atrás y cada uno encuentre su camino al éxito en Educación Infantil y en el Primer Ciclo de Primaria.
               </p>
               
@@ -67,7 +63,7 @@ export default function Inicio() {
         <div id="pilares" className="pt-8">
           <div className="text-center mb-12">
             <h3 className="text-3xl font-black text-slate-800 dark:text-white mb-4">La Base de Nuestra Aula</h3>
-            <p className="text-slate-500 text-lg font-medium mx-auto max-w-2xl">Tres pilares fundamentales sobre los que construimos la experiencia de aprendizaje diaria.</p>
+            <p className="text-center text-slate-500 text-lg font-medium mx-auto max-w-2xl">Tres pilares fundamentales sobre los que construimos la experiencia de aprendizaje diaria.</p>
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 relative z-20">
@@ -76,7 +72,7 @@ export default function Inicio() {
                 <Users className="w-8 h-8" />
               </div>
               <h3 className="font-extrabold text-slate-800 dark:text-white text-xl">Inclusión Real</h3>
-              <p className="text-slate-600 dark:text-slate-400">Materiales multinivel totalmente adaptados al Diseño Universal para el Aprendizaje (DUA) para acoger toda la diversidad.</p>
+              <p className="text-center text-slate-600 dark:text-slate-400">Materiales multinivel totalmente adaptados al Diseño Universal para el Aprendizaje (DUA) para acoger toda la diversidad.</p>
             </div>
             
             <div className="glass-panel p-8 rounded-3xl flex flex-col items-center text-center gap-4 transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-emerald-500/10 hover:border-emerald-500/30 group">
@@ -84,7 +80,7 @@ export default function Inicio() {
                 <Heart className="w-8 h-8" />
               </div>
               <h3 className="font-extrabold text-slate-800 dark:text-white text-xl">Autonomía Total</h3>
-              <p className="text-slate-600 dark:text-slate-400">El alumnado es el protagonista absoluto, fomentando la responsabilidad, la gestión del tiempo y la ayuda entre iguales.</p>
+              <p className="text-center text-slate-600 dark:text-slate-400">El alumnado es el protagonista absoluto, fomentando la responsabilidad, la gestión del tiempo y la ayuda entre iguales.</p>
             </div>
             
             <div className="glass-panel p-8 rounded-3xl flex flex-col items-center text-center gap-4 transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-amber-500/10 hover:border-amber-500/30 group">
@@ -92,7 +88,7 @@ export default function Inicio() {
                 <Puzzle className="w-8 h-8" />
               </div>
               <h3 className="font-extrabold text-slate-800 dark:text-white text-xl">Naturaleza Manipulativa</h3>
-              <p className="text-slate-600 dark:text-slate-400">Aprender tocando y experimentando de forma práctica, respetando una etapa evolutiva tan crucial como la de Infantil y el primer ciclo de Primaria.</p>
+              <p className="text-center text-slate-600 dark:text-slate-400">Aprender tocando y experimentando de forma práctica, respetando una etapa evolutiva tan crucial como la de Infantil y el primer ciclo de Primaria.</p>
             </div>
           </div>
         </div>

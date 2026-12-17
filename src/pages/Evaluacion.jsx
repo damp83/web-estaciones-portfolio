@@ -76,7 +76,7 @@ export default function Evaluacion() {
             <SkeletonEvaluacion />
           </div>
         ) : evaluaciones.length === 0 ? (
-          <p className="text-slate-500 italic">No hay evidencias publicadas aún.</p>
+          <p className="text-center text-slate-500 italic">No hay evidencias publicadas aún.</p>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {evaluaciones.map((ev, idx) => (
