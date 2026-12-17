@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Plus, X, Loader2, Calendar as CalendarIcon, ChevronLeft, ChevronRight, Edit } from 'lucide-react';
+import { Plus, X, Loader2, Calendar as CalendarIcon, ChevronLeft, ChevronRight, Edit, Trash2 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useData } from '../context/DataContext';
 import { useToast } from '../context/ToastContext';
@@ -79,6 +79,10 @@ export default function Calendario() {
   const totalDays = daysInMonth(year, month);
   const startOffset = firstDayOfMonth(year, month);
   const monthName = new Intl.DateTimeFormat('es-ES', { month: 'long', year: 'numeric' }).format(currentMonth);
+
+  // Fecha de hoy en hora local (toISOString usa UTC y falla de madrugada en España)
+  const now = new Date();
+  const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
 
   const prevMonth = () => setCurrentMonth(new Date(year, month - 1, 1));
   const nextMonth = () => setCurrentMonth(new Date(year, month + 1, 1));
@@ -161,7 +165,7 @@ export default function Calendario() {
               const d = i + 1;
               const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
               const dayEvents = eventos.filter(e => e.fecha === dateStr);
-              const isToday = new Date().toISOString().split('T')[0] === dateStr;
+              const isToday = todayStr === dateStr;
 
               return (
                 <div key={d} className={`bg-white dark:bg-slate-900 min-h-[100px] sm:min-h-[140px] p-2 sm:p-3 relative transition-colors ${isToday ? 'ring-2 ring-indigo-500 ring-inset' : ''}`}>
@@ -210,9 +214,14 @@ export default function Calendario() {
                   <p className="text-slate-400 italic font-medium">No hay detalles adicionales para este evento.</p>
                 )}
                 {isAdmin && (
-                  <button onClick={() => { setViewEvento(null); triggerEdit(viewEvento); }} className="mt-6 w-full py-3 bg-indigo-50 text-indigo-600 dark:bg-indigo-900/40 dark:text-indigo-400 font-bold rounded-xl hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition-colors flex items-center justify-center gap-2">
+                  <div className="mt-6 flex gap-3">
+                  <button onClick={() => { setViewEvento(null); triggerEdit(viewEvento); }} className="flex-1 py-3 bg-indigo-50 text-indigo-600 dark:bg-indigo-900/40 dark:text-indigo-400 font-bold rounded-xl hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition-colors flex items-center justify-center gap-2">
                     <Edit className="w-4 h-4" /> Editar Evento
                   </button>
+                  <button onClick={() => { const id = viewEvento.$id; setViewEvento(null); handleDelete(id); }} className="flex-1 py-3 bg-red-50 text-red-600 dark:bg-red-900/30 dark:text-red-400 font-bold rounded-xl hover:bg-red-100 dark:hover:bg-red-900/50 transition-colors flex items-center justify-center gap-2">
+                    <Trash2 className="w-4 h-4" /> Eliminar
+                  </button>
+                  </div>
                 )}
               </div>
             </div>

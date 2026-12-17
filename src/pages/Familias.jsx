@@ -121,7 +121,7 @@ export default function Familias() {
             <Reveal key={com.$id} delay={0.1 * (idx % 4)}>
               <div className={`p-6 rounded-2xl shadow-sm border flex flex-col relative group hover:-translate-y-1 transition-all h-full ${(com.tipo === 'Importante') ? 'bg-amber-50 dark:bg-amber-900/20 border-amber-200 dark:border-amber-800 hover:shadow-amber-500/10' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:shadow-indigo-500/5'}`}>
               {isAdmin && (
-                <div className="absolute top-3 right-3 flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                <div className="absolute top-3 right-3 flex gap-1 can-hover:opacity-0 can-hover:group-hover:opacity-100 focus-within:opacity-100 transition-opacity">
                   <button onClick={() => triggerEdit(com)} className="p-1.5 text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-900 rounded-md transition-colors"><Edit className="w-4 h-4" /></button>
                   <button onClick={() => handleDelete(com.$id)} className="p-1.5 text-slate-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900 rounded-md transition-colors"><Trash2 className="w-4 h-4" /></button>
                 </div>

@@ -1,5 +1,5 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
-import { databases, client, APPWRITE_DB, COL_MATERIALES, COL_EVALUACION, COL_FAMILIAS, COL_GALERIA, COL_TRAYECTORIA, COL_EVENTOS } from '../lib/appwrite';
+import React, { createContext, useContext, useState, useEffect, useRef } from 'react';
+import { listAllDocuments, client, APPWRITE_DB, COL_MATERIALES, COL_EVALUACION, COL_FAMILIAS, COL_GALERIA, COL_TRAYECTORIA, COL_EVENTOS } from '../lib/appwrite';
 import { Query } from 'appwrite';
 import { useToast } from './ToastContext';
 import { useAuth } from './AuthContext';
@@ -9,6 +9,9 @@ const DataContext = createContext();
 export const DataProvider = ({ children }) => {
   const { addToast } = useToast();
   const { isAdmin } = useAuth();
+  // Ref para leer isAdmin dentro de la suscripción sin recargar todo al iniciar/cerrar sesión
+  const isAdminRef = useRef(isAdmin);
+  useEffect(() => { isAdminRef.current = isAdmin; }, [isAdmin]);
   
   const [materiales, setMateriales] = useState([]);
   const [evaluaciones, setEvaluaciones] = useState([]);
@@ -30,20 +33,21 @@ export const DataProvider = ({ children }) => {
     setIsLoading(true);
     const fetchData = async () => {
       try {
-        const [resMat, resEval, resFam, resGal, resTray, resEv] = await Promise.all([
-          databases.listDocuments(APPWRITE_DB, COL_MATERIALES),
-          databases.listDocuments(APPWRITE_DB, COL_EVALUACION),
-          databases.listDocuments(APPWRITE_DB, COL_FAMILIAS),
-          databases.listDocuments(APPWRITE_DB, COL_GALERIA),
-          databases.listDocuments(APPWRITE_DB, COL_TRAYECTORIA),
-          databases.listDocuments(APPWRITE_DB, COL_EVENTOS, [Query.orderAsc('fecha')]),
+        const recientes = [Query.orderDesc('$createdAt')];
+        const [mat, evals, fam, gal, tray, ev] = await Promise.all([
+          listAllDocuments(COL_MATERIALES, recientes),
+          listAllDocuments(COL_EVALUACION, recientes),
+          listAllDocuments(COL_FAMILIAS, recientes),
+          listAllDocuments(COL_GALERIA, recientes),
+          listAllDocuments(COL_TRAYECTORIA, recientes),
+          listAllDocuments(COL_EVENTOS, [Query.orderAsc('fecha')]),
         ]);
-        setMateriales(resMat.documents.reverse());
-        setEvaluaciones(resEval.documents.reverse());
-        setComunicados(resFam.documents.reverse());
-        setFotos(resGal.documents.reverse());
-        setTrayectoria(resTray.documents.reverse());
-        setEventos(resEv.documents);
+        setMateriales(mat);
+        setEvaluaciones(evals);
+        setComunicados(fam);
+        setFotos(gal);
+        setTrayectoria(tray);
+        setEventos(ev);
       } catch (e) {
         console.error('Error cargando datos:', e);
         if (e.message) addToast('Error listando documentos: ' + e.message, 'error');
@@ -69,7 +73,7 @@ export const DataProvider = ({ children }) => {
       if (collId === COL_MATERIALES) {
         if (type === 'create') {
           setMateriales(prev => prev.some(x => x.$id === payload.$id) ? prev : [payload, ...prev]);
-          if (!isAdmin) addToast('Nuevo recurso disponible');
+          if (!isAdminRef.current) addToast('Nuevo recurso disponible');
         } else if (type === 'update') {
           setMateriales(prev => prev.map(x => x.$id === payload.$id ? payload : x));
         } else if (type === 'delete') {
@@ -95,7 +99,7 @@ export const DataProvider = ({ children }) => {
       } else if (collId === COL_GALERIA) {
         if (type === 'create') {
           setFotos(prev => prev.some(x => x.$id === payload.$id) ? prev : [payload, ...prev]);
-          if (!isAdmin) addToast('Nueva foto en la galería');
+          if (!isAdminRef.current) addToast('Nueva foto en la galería');
         } else if (type === 'update') {
           setFotos(prev => prev.map(x => x.$id === payload.$id ? payload : x));
         } else if (type === 'delete') {
@@ -112,7 +116,7 @@ export const DataProvider = ({ children }) => {
       } else if (collId === COL_EVENTOS) {
         if (type === 'create') {
           setEventos(prev => [...prev, payload].sort((a,b) => a.fecha.localeCompare(b.fecha)));
-          if (!isAdmin) addToast('Nuevo evento en el calendario');
+          if (!isAdminRef.current) addToast('Nuevo evento en el calendario');
         } else if (type === 'update') {
           setEventos(prev => prev.map(x => x.$id === payload.$id ? payload : x).sort((a,b) => a.fecha.localeCompare(b.fecha)));
         } else if (type === 'delete') {
@@ -121,7 +125,7 @@ export const DataProvider = ({ children }) => {
       }
     });
     return () => unsub();
-  }, [isAdmin]); 
+  }, []); 
 
   const value = {
     materiales, setMateriales: refreshMateriales,

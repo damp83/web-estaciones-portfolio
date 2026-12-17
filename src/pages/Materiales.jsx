@@ -4,7 +4,7 @@ import { Plus, X, Loader2, Search, Shapes, Users, Pencil, Calculator, Puzzle, Li
 import { useAuth } from '../context/AuthContext';
 import { useData } from '../context/DataContext';
 import { useToast } from '../context/ToastContext';
-import { databases, storage, APPWRITE_DB, COL_MATERIALES, APPWRITE_BUCKET, APPWRITE_PROJECT, deleteFileFromUrl } from '../lib/appwrite';
+import { databases, storage, APPWRITE_DB, COL_MATERIALES, APPWRITE_BUCKET, buildFileViewUrl, deleteFileFromUrl } from '../lib/appwrite';
 import { ID } from 'appwrite';
 import { SkeletonMaterial } from '../components/ui/Skeletons';
 
@@ -45,7 +45,8 @@ export default function Materiales() {
   };
 
   const filteredMateriales = materiales.filter(m => {
-    const s = m.titulo.toLowerCase().includes(searchTermMaterial.toLowerCase()) || m.descripcion.toLowerCase().includes(searchTermMaterial.toLowerCase());
+    const q = searchTermMaterial.toLowerCase();
+    const s = (m.titulo || '').toLowerCase().includes(q) || (m.descripcion || '').toLowerCase().includes(q);
     const c = filterCategoriaMaterial === 'Todas' || m.categoria === filterCategoriaMaterial;
     return s && c;
   });
@@ -79,7 +80,7 @@ export default function Materiales() {
     try {
       if (archivoPdf) {
         const uf = await storage.createFile(APPWRITE_BUCKET, ID.unique(), archivoPdf);
-        fileUrl = `https://cloud.appwrite.io/v1/storage/buckets/${APPWRITE_BUCKET}/files/${uf.$id}/view?project=${APPWRITE_PROJECT}`;
+        fileUrl = buildFileViewUrl(uf.$id);
         fileName = archivoPdf.name;
       }
       
@@ -98,6 +99,9 @@ export default function Materiales() {
            data.archivoNombre = current.archivoNombre;
         }
         const upd = await databases.updateDocument(APPWRITE_DB, COL_MATERIALES, editId, data);
+        // Si se ha subido un archivo nuevo, borra el anterior para no dejarlo huérfano
+        const previo = materiales.find(x => x.$id === editId);
+        if (fileUrl && previo?.archivoUrl && previo.archivoUrl !== fileUrl) await deleteFileFromUrl(previo.archivoUrl);
         setMateriales(materiales.map(m => m.$id === editId ? upd : m));
       } else {
         const cre = await databases.createDocument(APPWRITE_DB, COL_MATERIALES, ID.unique(), data);
@@ -204,7 +208,7 @@ export default function Materiales() {
             <Reveal key={mat.$id} delay={0.1 * (idx % 6)}>
               <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col sm:flex-row transition-all hover:shadow-xl hover:shadow-indigo-500/10 hover:border-indigo-500/30 hover:-translate-y-1 relative group h-full">
                 {isAdmin && (
-                  <div className="absolute top-2 right-2 flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity bg-white/90 dark:bg-slate-800/90 p-1 rounded-lg shadow-sm">
+                  <div className="absolute top-2 right-2 flex gap-1 can-hover:opacity-0 can-hover:group-hover:opacity-100 focus-within:opacity-100 transition-opacity bg-white/90 dark:bg-slate-800/90 p-1 rounded-lg shadow-sm">
                     <button onClick={() => triggerEdit(mat)} className="p-1.5 text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-900 rounded-md transition-colors"><Edit className="w-4 h-4" /></button>
                     <button onClick={() => handleDelete(mat.$id)} className="p-1.5 text-slate-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900 rounded-md transition-colors"><Trash2 className="w-4 h-4" /></button>
                   </div>
