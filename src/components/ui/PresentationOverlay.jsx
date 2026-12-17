@@ -34,7 +34,7 @@ export default function PresentationOverlay() {
   };
 
   return (
-    <div className={`fixed inset-0 z-[9999] pointer-events-none overflow-hidden font-sans transition-colors duration-1000 ${isPresenting ? 'bg-slate-950/98' : ''} backdrop-blur-3xl`}>
+    <div className={`fixed inset-0 z-[9999] pointer-events-none overflow-hidden font-sans transition-colors duration-1000 ${isPresenting ? 'bg-slate-950/[0.98]' : ''} backdrop-blur-3xl`}>
       
       {/* Visual Alert Flash (More intense) */}
       {isFinished && (
