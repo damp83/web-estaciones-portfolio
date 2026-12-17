@@ -37,7 +37,7 @@ export default function Inicio() {
               </h1>
               
               <p className="text-lg sm:text-xl text-slate-600 dark:text-slate-400 max-w-2xl leading-relaxed mx-auto lg:mx-0 font-medium">
-                Bienvenidos al cuaderno de bitácora de mi aula. Un espacio donde transformamos el aprendizaje para que ningún niño se quede atrás y cada uno encuentre su camino al éxito en el Primer Ciclo.
+                Bienvenidos al cuaderno de bitácora de mi aula. Un espacio donde transformamos el aprendizaje para que ningún niño se quede atrás y cada uno encuentre su camino al éxito en Educación Infantil y en el Primer Ciclo de Primaria.
               </p>
               
               <div className="flex flex-col sm:flex-row items-center gap-4 pt-4 mx-auto lg:mx-0">
@@ -92,7 +92,7 @@ export default function Inicio() {
                 <Puzzle className="w-8 h-8" />
               </div>
               <h3 className="font-extrabold text-slate-800 dark:text-white text-xl">Naturaleza Manipulativa</h3>
-              <p className="text-slate-600 dark:text-slate-400">Aprender tocando y experimentando de forma práctica, respetando la etapa evolutiva tan crucial del primer ciclo.</p>
+              <p className="text-slate-600 dark:text-slate-400">Aprender tocando y experimentando de forma práctica, respetando una etapa evolutiva tan crucial como la de Infantil y el primer ciclo de Primaria.</p>
             </div>
           </div>
         </div>
@@ -106,7 +106,7 @@ export default function Inicio() {
               <h2 className="text-3xl sm:text-4xl font-black text-slate-800 dark:text-white">Nuestro Compromiso Educativo</h2>
               <div className="h-1.5 w-20 bg-indigo-600 rounded-full"></div>
               <p className="text-lg text-slate-600 dark:text-slate-400 font-medium leading-relaxed">
-                En el <strong className="text-indigo-600 dark:text-indigo-400">CEIP La Arboleda</strong>, entendemos que cada niño y niña es único, con ritmos de aprendizaje y curiosidades propias. Por eso, nace <strong className="text-indigo-600 dark:text-indigo-400">Mi Aula Dinámica</strong>, una iniciativa diseñada específicamente para el <strong className="text-indigo-600 dark:text-indigo-400">Primer Ciclo de Primaria</strong> que busca romper con la educación tradicional y lineal. 
+                En el <strong className="text-indigo-600 dark:text-indigo-400">CEIP La Arboleda</strong>, entendemos que cada niño y niña es único, con ritmos de aprendizaje y curiosidades propias. Por eso, nace <strong className="text-indigo-600 dark:text-indigo-400">Mi Aula Dinámica</strong>, una iniciativa diseñada específicamente para <strong className="text-indigo-600 dark:text-indigo-400">Educación Infantil y el Primer Ciclo de Primaria</strong> que busca romper con la educación tradicional y lineal. 
               </p>
               <p className="text-lg text-slate-600 dark:text-slate-400 font-medium leading-relaxed">
                 Nuestra metodología se sustenta en el aprendizaje por estaciones, una forma de organizar el aula que permite el trabajo simultáneo en diferentes áreas del conocimiento mediante materiales manipulativos, experimentación directa y retos adaptados.
