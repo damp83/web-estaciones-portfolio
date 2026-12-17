@@ -68,7 +68,11 @@ export default function Metodologia() {
                   <h4 className="text-xl font-bold text-emerald-300 mb-4 border-b border-emerald-800/50 pb-2">Marco Curricular (LOMLOE)</h4>
                   <ul className="space-y-4 text-slate-300 text-base leading-relaxed">
                     <li><strong className="text-white block mb-1">Enfoque Competencial</strong> Las estaciones plantean retos que movilizan <em>saberes básicos</em> en situaciones reales. En Infantil se vinculan a sus tres áreas (Crecimiento en Armonía; Descubrimiento y Exploración del Entorno; Comunicación y Representación de la Realidad) y al desarrollo inicial de las competencias clave; en Primaria contribuyen al Perfil de Salida.</li>
-                    <li><strong className="text-white block mb-1">Normativa de Referencia</strong> Real Decreto 95/2022 (enseñanzas mínimas de Educación Infantil) y Real Decreto 157/2022 (enseñanzas mínimas de Educación Primaria).</li>
+                    <li>
+                      <strong className="text-white block mb-1">Normativa de Referencia</strong>
+                      <span className="block"><em>Educación Infantil:</em> Real Decreto 95/2022, de 1 de febrero (BOE 2/2/2022), y Decreto n.º 196/2022, de 3 de noviembre, por el que se establece el currículo de la etapa en la Región de Murcia (BORM 4/11/2022).</span>
+                      <span className="block mt-1"><em>Educación Primaria:</em> Real Decreto 157/2022, de 1 de marzo (BOE 2/3/2022), y Decreto n.º 209/2022, de 17 de noviembre, por el que se establecen la ordenación y el currículo de la etapa en la Región de Murcia (BORM 18/11/2022).</span>
+                    </li>
                     <li><strong className="text-white block mb-1">Inclusión y Equidad (Art. 4)</strong> Medida ordinaria de atención a la diversidad que evita la segregación y enriquece el entorno del aula.</li>
                     <li><strong className="text-white block mb-1">Evaluación Formativa</strong> La estación "Sabiómetro" permite una evaluación continua, observacional y reguladora del proceso.</li>
                   </ul>
