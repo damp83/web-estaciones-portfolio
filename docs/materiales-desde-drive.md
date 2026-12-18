@@ -1,0 +1,87 @@
+# Materiales desde una carpeta de Google Drive
+
+Con esta opción, el profesorado deja los archivos en una carpeta de Drive y aparecen solos en la página **Materiales** de la web, en la estación que corresponda. No hace falta entrar en la web para subirlos.
+
+Los materiales subidos desde la web (Appwrite) siguen funcionando igual; los de Drive se muestran junto a ellos con la etiqueta **Drive**.
+
+La configuración se hace **una sola vez** y la debe hacer la persona propietaria de la carpeta.
+
+---
+
+## 1. Preparar la carpeta en Drive
+
+1. En Google Drive, crea una carpeta, por ejemplo `Materiales – Mi Aula Dinámica`.
+2. Dentro, crea una subcarpeta por estación. El nombre debe contener el de la estación (da igual mayúsculas, tildes o un número delante, como `1. Juego simbólico`):
+   - `Juego simbólico`
+   - `Lecto-escritura`
+   - `Lógico-matemática`
+   - `Mentalandia`
+   - `Sabiómetro`
+
+   Los archivos que estén sueltos en la carpeta principal, o en una subcarpeta con otro nombre, aparecen como **General** (se ven en el filtro «Todas»). Dentro de cada estación se pueden crear más subcarpetas: sus archivos cuentan para esa estación.
+3. Comparte la **carpeta principal**:
+   - Con los maestros que participan, como **Editor**, para que puedan añadir archivos.
+   - En «Acceso general», elige **Cualquier persona con el enlace → Lector**. Así los archivos que se añadan dentro serán visibles para las familias.
+
+> **Importante:** la web solo muestra archivos que cualquiera con el enlace puede abrir. Si un archivo no aparece, revisa cómo está compartido. Si vuestras cuentas son del centro o de la Consejería y no permiten compartir con «Cualquier persona con el enlace», esta opción no funcionará para las familias: comprobadlo antes abriendo un archivo en una ventana de incógnito.
+
+4. Abre la carpeta principal y copia su **ID**: es lo que aparece en la dirección del navegador después de `/folders/`.
+   Ejemplo: en `https://drive.google.com/drive/folders/1AbCdEfGhIjK` el ID es `1AbCdEfGhIjK`.
+
+## 2. Crear el script de Google
+
+1. Entra en <https://script.google.com> con la misma cuenta de Google y pulsa **Nuevo proyecto**.
+2. Ponle un nombre, por ejemplo `Materiales Mi Aula Dinámica`.
+3. Borra el contenido del archivo `Código.gs` y pega el contenido de [`drive/materiales-drive.gs`](../drive/materiales-drive.gs).
+4. En la línea `const CARPETA_ID = 'PEGA_AQUI_EL_ID_DE_LA_CARPETA';` sustituye el texto por el ID del paso 1.4 (dentro de las comillas).
+5. Recomendado, para que el script solo pueda **leer** tu Drive:
+   1. En **Configuración del proyecto** (rueda dentada), activa **Mostrar el archivo de manifiesto «appsscript.json» en el editor**.
+   2. Abre `appsscript.json` y añade la línea `oauthScopes`, de modo que quede así (respeta la zona horaria que ya tenga):
+
+      ```json
+      {
+        "timeZone": "Europe/Madrid",
+        "dependencies": {},
+        "exceptionLogging": "STACKDRIVER",
+        "runtimeVersion": "V8",
+        "oauthScopes": ["https://www.googleapis.com/auth/drive.readonly"]
+      }
+      ```
+6. Pulsa **Guardar**.
+7. Arriba, elige la función **probar** y pulsa **Ejecutar**. Google pedirá permiso para leer tus archivos de Drive: acéptalo. Si sale el aviso «Google no ha verificado esta aplicación», pulsa **Configuración avanzada → Ir a … (no seguro)**: es tu propio script.
+8. En el **Registro de ejecución** verás la lista de archivos que se publicarán y cuántos se quedan fuera por no estar compartidos.
+
+## 3. Publicarlo
+
+1. Pulsa **Implementar → Nueva implementación**.
+2. En «Seleccionar tipo» (rueda dentada), elige **Aplicación web**.
+3. Configura:
+   - **Ejecutar como:** Yo.
+   - **Quién tiene acceso:** Cualquier usuario.
+4. Pulsa **Implementar** y copia la **URL de la aplicación web** (termina en `/exec`).
+
+El script solo devuelve la lista de archivos ya compartidos con «Cualquier persona con el enlace» (título, descripción, estación, tipo, fecha y enlace). No da acceso a nada más de tu Drive.
+
+## 4. Conectarlo con la web (Vercel)
+
+1. En Vercel, abre el proyecto y ve a **Settings → Environment Variables**.
+2. Añade la variable `VITE_DRIVE_MATERIALES_URL` con la URL del paso 3.4.
+3. Ve a **Deployments**, abre el último despliegue y pulsa **Redeploy**: las variables solo se aplican al construir la web.
+
+## Uso diario
+
+- **Añadir un material:** arrástralo a la subcarpeta de su estación. Aparece en la web en unos **5 minutos** (la lista se guarda en caché ese tiempo).
+- **Título:** es el nombre del archivo, sin la extensión. Ponle un nombre claro, por ejemplo `Regletas – sumas hasta 10.pdf`.
+- **Descripción (opcional):** en Drive, selecciona el archivo, abre **Información del archivo → Detalles** y escribe la descripción.
+- **Cambiar o retirar un material:** edítalo, muévelo o bórralo en Drive. Desde la web no se pueden editar ni borrar los materiales de Drive.
+- Sirven PDF, Documentos, Presentaciones, Hojas de cálculo, archivos de Word o PowerPoint, imágenes, vídeos y accesos directos.
+
+## Si cambias el script más adelante
+
+Después de modificar el código, publica una versión nueva sin cambiar la dirección: **Implementar → Gestionar implementaciones → editar (lápiz) → Versión: Nueva versión → Implementar**. Si creas una implementación nueva, cambiará la URL y habrá que actualizarla en Vercel.
+
+## Si algo no funciona
+
+- **No aparece un archivo:** comprueba que se puede abrir en una ventana de incógnito y espera 5 minutos. Ejecuta **probar** en el editor del script para ver qué detecta.
+- **Aparece en «General» y no en su estación:** revisa el nombre de la subcarpeta.
+- **El docente ve el aviso «No se han podido cargar los materiales de la carpeta de Drive»:** revisa que la implementación esté en «Cualquier usuario» y que la URL de Vercel termine en `/exec`.

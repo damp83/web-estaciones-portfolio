@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Reveal } from '../components/Reveal';
 import { useSearchParams } from 'react-router-dom';
-import { Search, Shapes, FileText, ChevronRight } from 'lucide-react';
+import { Search, Shapes, FileText, ChevronRight, HardDrive } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useData } from '../context/DataContext';
 import { COL_MATERIALES } from '../lib/appwrite';
@@ -10,6 +10,7 @@ import { FormularioAdmin, Campo, CampoArchivo, BotonNuevo, BotonesAdmin, inputCl
 import { SkeletonMaterial } from '../components/ui/Skeletons';
 import EstadoVacio from '../components/ui/EstadoVacio';
 import { NOMBRES_ESTACIONES as CATEGORIAS, getEstacion } from '../lib/estaciones';
+import { cargarMaterialesDrive, DRIVE_MATERIALES_URL } from '../lib/materialesDrive';
 
 export default function Materiales() {
   const { isAdmin } = useAuth();
@@ -35,6 +36,18 @@ export default function Materiales() {
   const setFilterCategoriaMaterial = (cat) => setSearchParams(cat === 'Todas' ? {} : { estacion: cat }, { replace: true });
   const [visibleMateriales, setVisibleMateriales] = useState(6);
 
+  // Materiales de la carpeta de Drive (si está configurada), junto a los subidos a la web
+  const [materialesDrive, setMaterialesDrive] = useState([]);
+  const [errorDrive, setErrorDrive] = useState(false);
+  useEffect(() => {
+    let activo = true;
+    cargarMaterialesDrive()
+      .then(lista => { if (activo) setMaterialesDrive(lista); })
+      .catch(e => { console.warn('No se pudieron cargar los materiales de Drive:', e); if (activo) setErrorDrive(true); });
+    return () => { activo = false; };
+  }, []);
+  const todos = [...materiales, ...materialesDrive].sort((a, b) => (b.$createdAt || '').localeCompare(a.$createdAt || ''));
+
   const getCategoryIcon = (cat) => {
     const est = getEstacion(cat);
     const Icono = est ? est.icono : Shapes;
@@ -42,7 +55,7 @@ export default function Materiales() {
   };
   const getCategoryColor = (cat) => getEstacion(cat)?.fondo || 'bg-slate-100 border-slate-200 dark:bg-slate-800 dark:border-slate-700';
 
-  const filteredMateriales = materiales.filter(m => {
+  const filteredMateriales = todos.filter(m => {
     const q = searchTermMaterial.toLowerCase();
     const s = (m.titulo || '').toLowerCase().includes(q) || (m.descripcion || '').toLowerCase().includes(q);
     const c = filterCategoriaMaterial === 'Todas' || m.categoria === filterCategoriaMaterial;
@@ -61,7 +74,7 @@ export default function Materiales() {
         </div>
       </Reveal>
 
-      {!col.showForm && materiales.length > 0 && (
+      {!col.showForm && todos.length > 0 && (
         <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 mb-6 flex flex-col lg:flex-row gap-4 transition-colors">
           <div className="relative flex-1">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 w-5 h-5" />
@@ -95,6 +108,10 @@ export default function Materiales() {
         </FormularioAdmin>
       )}
 
+      {isAdmin && errorDrive && DRIVE_MATERIALES_URL && (
+        <p role="status" className="text-left text-sm font-medium text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-900/30 border border-amber-200 dark:border-amber-800 rounded-xl px-4 py-3">No se han podido cargar los materiales de la carpeta de Drive. Se muestran solo los subidos a la web.</p>
+      )}
+
       {isLoading ? (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <SkeletonMaterial />
@@ -102,7 +119,7 @@ export default function Materiales() {
           <SkeletonMaterial />
           <SkeletonMaterial />
         </div>
-      ) : materiales.length === 0 && !col.showForm ? (
+      ) : todos.length === 0 && !col.showForm ? (
         <EstadoVacio icono={Shapes} texto="Aún no hay materiales subidos." isAdmin={isAdmin} onNuevo={col.abrirNuevo} textoBoton="Subir el primer recurso" />
       ) : filteredMateriales.length === 0 && !col.showForm ? (
         <div className="text-center py-12 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
@@ -115,18 +132,21 @@ export default function Materiales() {
           {filteredMateriales.slice(0, visibleMateriales).map((mat, idx) => (
             <Reveal key={mat.$id} delay={0.1 * (idx % 6)}>
               <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col sm:flex-row transition-all hover:shadow-xl hover:shadow-indigo-500/10 hover:border-indigo-500/30 hover:-translate-y-1 relative group h-full">
-                {isAdmin && <BotonesAdmin onEdit={() => col.editar(mat)} onDelete={() => col.eliminar(mat)} className="top-2 right-2" />}
+                {isAdmin && mat.origen !== 'drive' && <BotonesAdmin onEdit={() => col.editar(mat)} onDelete={() => col.eliminar(mat)} className="top-2 right-2" />}
                 <div className={`sm:w-32 flex-shrink-0 flex items-center justify-center p-6 ${getCategoryColor(mat.categoria)} border-b sm:border-b-0 sm:border-r dark:border-slate-800 transition-colors`}>{getCategoryIcon(mat.categoria)}</div>
                 <div className="p-6 flex-1 flex flex-col justify-center">
                   <div className="flex justify-between items-start gap-4 mb-1">
-                    <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">{mat.categoria}</span>
+                    <span className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                      {mat.categoria}
+                      {mat.origen === 'drive' && <span title={isAdmin ? 'Se edita o elimina desde la carpeta de Drive' : 'Material de la carpeta de Drive'} className="inline-flex items-center gap-1 normal-case tracking-normal px-1.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300"><HardDrive className="w-3 h-3" /> Drive</span>}
+                    </span>
                     {mat.$createdAt && <span className="text-xs font-bold text-slate-500 dark:text-slate-400 shrink-0">{new Date(mat.$createdAt).toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' })}</span>}
                   </div>
                   <h3 className="text-xl font-bold text-slate-800 dark:text-white mb-2 pr-12 lg:pr-0">{mat.titulo}</h3>
                   <p className="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-3">{mat.descripcion}</p>
                   {mat.archivoUrl && (
                     <a href={mat.archivoUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm font-bold text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-300 w-fit bg-indigo-50 dark:bg-indigo-900/40 px-3 py-1.5 rounded-lg transition-colors mt-auto">
-                      <FileText className="w-4 h-4" /> Ver {mat.archivoNombre || 'PDF'}
+                      <FileText className="w-4 h-4" /> {mat.origen === 'drive' ? 'Abrir' : 'Ver'} {mat.archivoNombre || 'PDF'}
                     </a>
                   )}
                 </div>
