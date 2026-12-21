@@ -71,6 +71,7 @@ El script solo devuelve la lista de archivos ya compartidos con «Cualquier pers
 ## Uso diario
 
 - **Añadir un material:** arrástralo a la subcarpeta de su estación. Aparece en la web en unos **5 minutos** (la lista se guarda en caché ese tiempo).
+- **Subcarpetas:** dentro de cada estación se pueden crear subcarpetas (hasta 3 niveles), por ejemplo `Lecto-escritura / Fichas de trazo / Vocales`. En la web, cada tarjeta muestra su carpeta y, al elegir una estación, aparece una segunda fila de botones para ver solo una subcarpeta. Se puede enlazar directamente: `/materiales?estacion=Lecto-escritura&carpeta=Fichas de trazo`.
 - **Título:** es el nombre del archivo, sin la extensión. Ponle un nombre claro, por ejemplo `Regletas – sumas hasta 10.pdf`.
 - **Descripción (opcional):** en Drive, selecciona el archivo, abre **Información del archivo → Detalles** y escribe la descripción.
 - **Cambiar o retirar un material:** edítalo, muévelo o bórralo en Drive. Desde la web no se pueden editar ni borrar los materiales de Drive.

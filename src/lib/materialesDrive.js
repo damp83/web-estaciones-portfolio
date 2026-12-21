@@ -20,6 +20,8 @@ const aMaterial = (a) => ({
   titulo: texto(a.titulo, 200),
   descripcion: texto(a.descripcion, 1000),
   categoria: NOMBRES_ESTACIONES.includes(a.categoria) ? a.categoria : 'General',
+  subcarpeta: texto(a.subcarpeta, 100),
+  ruta: texto(a.ruta, 300),
   archivoUrl: a.url,
   archivoNombre: texto(a.tipo, 40) || 'archivo',
   origen: 'drive',

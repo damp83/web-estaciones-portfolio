@@ -89,16 +89,17 @@ function leerMateriales_(conRevision) {
   const raiz = DriveApp.getFolderById(CARPETA_ID);
   const salida = { actualizado: new Date().toISOString(), materiales: [], privados: 0, errores: 0 };
   if (conRevision) salida.revision = [];
-  recorrer_(raiz, '', salida, 0);
+  recorrer_(raiz, '', [], salida, 0);
   salida.materiales.sort(function (a, b) { return a.fecha < b.fecha ? 1 : -1; });
   // La revisión (con nombres de archivos no publicados) solo se ve en el editor, nunca en la web
   return salida;
 }
 
-function recorrer_(carpeta, categoria, salida, nivel) {
+// ruta: subcarpetas por debajo de la estación (p. ej. ['Fichas de trazo', 'Vocales'])
+function recorrer_(carpeta, categoria, ruta, salida, nivel) {
   const archivos = carpeta.getFiles();
   while (archivos.hasNext() && salida.materiales.length < MAX_ARCHIVOS) {
-    añadir_(archivos.next(), categoria, salida);
+    añadir_(archivos.next(), categoria, ruta, salida);
   }
   if (nivel > 3) return; // evita recorrer árboles demasiado profundos
   const subcarpetas = carpeta.getFolders();
@@ -107,11 +108,13 @@ function recorrer_(carpeta, categoria, salida, nivel) {
     // En la carpeta principal, cada subcarpeta es una estación; más abajo se hereda
     const cat = nivel === 0 ? estacion_(sub.getName()) : categoria;
     if (salida.revision && nivel === 0) salida.revision.push('📁 «' + sub.getName() + '» → ' + (cat || 'General (el nombre no coincide con ninguna estación)'));
-    recorrer_(sub, cat, salida, nivel + 1);
+    // Una subcarpeta de la raíz que no es una estación cuenta como subcarpeta de «General»
+    const subruta = nivel === 0 && cat ? [] : ruta.concat(sub.getName());
+    recorrer_(sub, cat, subruta, salida, nivel + 1);
   }
 }
 
-function añadir_(archivo, categoria, salida) {
+function añadir_(archivo, categoria, ruta, salida) {
   const nombre = archivo.getName();
   const anotar = function (texto) { if (salida.revision) salida.revision.push('   ' + texto + ' «' + nombre + '»'); };
   try {
@@ -133,11 +136,13 @@ function añadir_(archivo, categoria, salida) {
       titulo: archivo.getName().replace(/\.[a-z0-9]{2,5}$/i, ''),
       descripcion: archivo.getDescription() || '',
       categoria: categoria,
+      subcarpeta: ruta[0] || '',           // primer nivel: se usa para filtrar
+      ruta: ruta.join(' / '),               // ruta completa: se muestra en la tarjeta
       url: archivo.getUrl(),
       tipo: TIPOS[tipo] || (tipo.indexOf('image/') === 0 ? 'imagen' : tipo.indexOf('video/') === 0 ? 'vídeo' : 'archivo'),
       fecha: archivo.getLastUpdated().toISOString(),
     });
-    anotar('✅ Publicado [' + (categoria || 'General') + ']:');
+    anotar('✅ Publicado [' + (categoria || 'General') + (ruta.length ? ' › ' + ruta.join(' / ') : '') + ']:');
   } catch (e) {
     // Un archivo sin acceso (por ejemplo, el destino de un acceso directo) no detiene el resto
     salida.errores++;
