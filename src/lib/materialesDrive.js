@@ -27,17 +27,42 @@ const aMaterial = (a) => ({
   origen: 'drive',
 });
 
+const procesar = (lista) => (Array.isArray(lista) ? lista : [])
+  .filter(a => a && typeof a.id === 'string' && esEnlaceDrive(a.url))
+  .map(aMaterial);
+
+// Última lista recibida, guardada en el navegador para mostrarla al instante en la próxima visita
+const CLAVE = 'materialesDrive:v1';
+const MAX_DIAS_GUARDADA = 30;
+
+export const materialesDriveGuardados = () => {
+  if (!DRIVE_MATERIALES_URL) return [];
+  try {
+    const guardado = JSON.parse(localStorage.getItem(CLAVE));
+    if (!guardado || guardado.url !== DRIVE_MATERIALES_URL) return [];
+    if (Date.now() - guardado.t > MAX_DIAS_GUARDADA * 864e5) return [];
+    return procesar(guardado.lista);
+  } catch { return []; }
+};
+
+const guardar = (lista) => {
+  try { localStorage.setItem(CLAVE, JSON.stringify({ url: DRIVE_MATERIALES_URL, t: Date.now(), lista })); } catch { /* sin espacio o modo privado */ }
+};
+
 let peticion = null;
 
-// Se pide una vez por visita; si falla, se vuelve a intentar en la siguiente carga de la página Materiales
+// Se pide una vez por visita (la web la lanza nada más abrirse, sin esperar a entrar en Materiales);
+// si falla, se vuelve a intentar en la siguiente llamada
 export const cargarMaterialesDrive = () => {
   if (!DRIVE_MATERIALES_URL) return Promise.resolve([]);
   if (!peticion) {
     peticion = fetch(DRIVE_MATERIALES_URL)
       .then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
-      .then(datos => (Array.isArray(datos?.materiales) ? datos.materiales : [])
-        .filter(a => a && typeof a.id === 'string' && esEnlaceDrive(a.url))
-        .map(aMaterial))
+      .then(datos => {
+        const lista = Array.isArray(datos?.materiales) ? datos.materiales : [];
+        guardar(lista);
+        return procesar(lista);
+      })
       .catch(e => { peticion = null; throw e; });
   }
   return peticion;

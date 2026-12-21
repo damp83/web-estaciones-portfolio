@@ -16,6 +16,10 @@ import InstallWebAppBanner from './components/ui/InstallWebAppBanner';
 import PresentationOverlay from './components/ui/PresentationOverlay';
 import { Loader2 } from 'lucide-react';
 import OneSignal from 'react-onesignal';
+import { cargarMaterialesDrive } from './lib/materialesDrive';
+
+// Los materiales de Drive se piden nada más abrir la web, para que estén listos al entrar en Materiales
+cargarMaterialesDrive().catch(() => {});
 
 let oneSignalStarted = false;
 

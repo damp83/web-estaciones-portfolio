@@ -17,6 +17,10 @@ const CARPETA_ID = 'PEGA_AQUI_EL_ID_DE_LA_CARPETA';
 
 // Minutos que se guarda la lista antes de volver a leer Drive
 const MINUTOS_CACHE = 5;
+// Con la actualización automática instalada, la lista se renueva cada 5 minutos en segundo plano
+// y se guarda durante más tiempo, así nadie espera a que se recorra Drive al abrir la web
+const MINUTOS_CACHE_AUTOMATICA = 20;
+const CLAVE_CACHE = 'materiales';
 const MAX_ARCHIVOS = 500;
 
 const ESTACIONES = [
@@ -41,15 +45,40 @@ const TIPOS = {
 };
 
 function doGet() {
-  const cache = CacheService.getScriptCache();
-  let json = cache.get('materiales');
-  if (!json) {
-    const datos = leerMateriales_(false);
-    json = JSON.stringify({ actualizado: datos.actualizado, materiales: datos.materiales });
-    // La caché admite hasta 100 KB por clave; si la lista es mayor, no se guarda
-    if (json.length < 100000) cache.put('materiales', json, MINUTOS_CACHE * 60);
-  }
+  const json = CacheService.getScriptCache().get(CLAVE_CACHE) || generarLista_(MINUTOS_CACHE);
   return ContentService.createTextOutput(json).setMimeType(ContentService.MimeType.JSON);
+}
+
+// Recorre Drive y guarda la lista en la caché durante los minutos indicados
+function generarLista_(minutos) {
+  const datos = leerMateriales_(false);
+  const json = JSON.stringify({ actualizado: datos.actualizado, materiales: datos.materiales });
+  // La caché admite hasta 100 KB por clave; si la lista es mayor, no se guarda
+  if (json.length < 100000) CacheService.getScriptCache().put(CLAVE_CACHE, json, minutos * 60);
+  return json;
+}
+
+// La ejecuta el activador cada 5 minutos (ver instalarActualizacionAutomatica)
+function actualizarCache() {
+  generarLista_(MINUTOS_CACHE_AUTOMATICA);
+}
+
+// Ejecútala UNA vez desde el editor: crea un activador que renueva la lista cada 5 minutos
+function instalarActualizacionAutomatica() {
+  ScriptApp.getProjectTriggers()
+    .filter(function (t) { return t.getHandlerFunction() === 'actualizarCache'; })
+    .forEach(function (t) { ScriptApp.deleteTrigger(t); });
+  ScriptApp.newTrigger('actualizarCache').timeBased().everyMinutes(5).create();
+  actualizarCache();
+  Logger.log('Actualización automática instalada: la lista se renueva cada 5 minutos.');
+}
+
+// Por si se quiere volver al funcionamiento anterior
+function quitarActualizacionAutomatica() {
+  ScriptApp.getProjectTriggers()
+    .filter(function (t) { return t.getHandlerFunction() === 'actualizarCache'; })
+    .forEach(function (t) { ScriptApp.deleteTrigger(t); });
+  Logger.log('Actualización automática desactivada.');
 }
 
 const NOMBRES_ACCESO = {
@@ -81,7 +110,7 @@ function probar() {
 
 // Borra la lista guardada para que la web vea los cambios al momento
 function vaciarCache() {
-  CacheService.getScriptCache().remove('materiales');
+  CacheService.getScriptCache().remove(CLAVE_CACHE);
   Logger.log('Caché vaciada.');
 }
 

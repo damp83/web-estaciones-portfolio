@@ -44,7 +44,10 @@ La configuración se hace **una sola vez** y la debe hacer la persona propietari
         "dependencies": {},
         "exceptionLogging": "STACKDRIVER",
         "runtimeVersion": "V8",
-        "oauthScopes": ["https://www.googleapis.com/auth/drive.readonly"]
+        "oauthScopes": [
+          "https://www.googleapis.com/auth/drive.readonly",
+          "https://www.googleapis.com/auth/script.scriptapp"
+        ]
       }
       ```
 6. Pulsa **Guardar**.
@@ -67,6 +70,17 @@ El script solo devuelve la lista de archivos ya compartidos con «Cualquier pers
 1. En Vercel, abre el proyecto y ve a **Settings → Environment Variables**.
 2. Añade la variable `VITE_DRIVE_MATERIALES_URL` con la URL del paso 3.4.
 3. Ve a **Deployments**, abre el último despliegue y pulsa **Redeploy**: las variables solo se aplican al construir la web.
+
+## 5. Carga más rápida (recomendado)
+
+Para que nadie tenga que esperar a que el script recorra Drive al abrir la web:
+
+1. En el editor del script, elige la función **instalarActualizacionAutomatica** y pulsa **Ejecutar** (solo una vez). Si pide un permiso nuevo («ejecutar cuando no estés presente»), acéptalo.
+2. Desde ese momento, Google renueva la lista cada 5 minutos en segundo plano.
+
+Para desactivarlo, ejecuta **quitarActualizacionAutomatica**. Si en el paso 2.5 restringiste los permisos con `oauthScopes`, asegúrate de que incluye también `https://www.googleapis.com/auth/script.scriptapp`; sin él, el activador no se puede crear.
+
+Además, cada navegador guarda la última lista recibida: a partir de la segunda visita los materiales aparecen al instante y se actualizan solos unos segundos después.
 
 ## Uso diario
 
