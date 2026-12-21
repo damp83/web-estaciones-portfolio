@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Reveal } from '../components/Reveal';
 import { useSearchParams } from 'react-router-dom';
-import { Search, Shapes, FileText, ChevronRight, HardDrive, FolderOpen } from 'lucide-react';
+import { Search, Shapes, FileText, ChevronRight, HardDrive, FolderOpen, Loader2 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useData } from '../context/DataContext';
 import { COL_MATERIALES } from '../lib/appwrite';
@@ -10,7 +10,7 @@ import { FormularioAdmin, Campo, CampoArchivo, BotonNuevo, BotonesAdmin, inputCl
 import { SkeletonMaterial } from '../components/ui/Skeletons';
 import EstadoVacio from '../components/ui/EstadoVacio';
 import { NOMBRES_ESTACIONES as CATEGORIAS, getEstacion } from '../lib/estaciones';
-import { cargarMaterialesDrive, DRIVE_MATERIALES_URL } from '../lib/materialesDrive';
+import { cargarMaterialesDrive, materialesDriveGuardados, DRIVE_MATERIALES_URL } from '../lib/materialesDrive';
 
 export default function Materiales() {
   const { isAdmin } = useAuth();
@@ -41,13 +41,16 @@ export default function Materiales() {
   const [visibleMateriales, setVisibleMateriales] = useState(6);
 
   // Materiales de la carpeta de Drive (si está configurada), junto a los subidos a la web
-  const [materialesDrive, setMaterialesDrive] = useState([]);
+  // Se muestra al instante la última lista guardada y se sustituye cuando llega la actual
+  const [materialesDrive, setMaterialesDrive] = useState(materialesDriveGuardados);
+  const [cargandoDrive, setCargandoDrive] = useState(!!DRIVE_MATERIALES_URL);
   const [errorDrive, setErrorDrive] = useState(false);
   useEffect(() => {
     let activo = true;
     cargarMaterialesDrive()
       .then(lista => { if (activo) setMaterialesDrive(lista); })
-      .catch(e => { console.warn('No se pudieron cargar los materiales de Drive:', e); if (activo) setErrorDrive(true); });
+      .catch(e => { console.warn('No se pudieron cargar los materiales de Drive:', e); if (activo) setErrorDrive(true); })
+      .finally(() => { if (activo) setCargandoDrive(false); });
     return () => { activo = false; };
   }, []);
   const todos = [...materiales, ...materialesDrive].sort((a, b) => (b.$createdAt || '').localeCompare(a.$createdAt || ''));
@@ -131,6 +134,13 @@ export default function Materiales() {
         </FormularioAdmin>
       )}
 
+      {cargandoDrive && !isLoading && (
+        <p role="status" className="flex items-center gap-2 text-sm font-medium text-slate-500 dark:text-slate-400">
+          <Loader2 className="w-4 h-4 animate-spin" />
+          {materialesDrive.length ? 'Actualizando los materiales de Drive…' : 'Cargando los materiales de Drive…'}
+        </p>
+      )}
+
       {isAdmin && errorDrive && DRIVE_MATERIALES_URL && (
         <p role="status" className="text-left text-sm font-medium text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-900/30 border border-amber-200 dark:border-amber-800 rounded-xl px-4 py-3">No se han podido cargar los materiales de la carpeta de Drive. Se muestran solo los subidos a la web.</p>
       )}
@@ -142,9 +152,9 @@ export default function Materiales() {
           <SkeletonMaterial />
           <SkeletonMaterial />
         </div>
-      ) : todos.length === 0 && !col.showForm ? (
+      ) : todos.length === 0 && !col.showForm && !cargandoDrive ? (
         <EstadoVacio icono={Shapes} texto="Aún no hay materiales subidos." isAdmin={isAdmin} onNuevo={col.abrirNuevo} textoBoton="Subir el primer recurso" />
-      ) : filteredMateriales.length === 0 && !col.showForm ? (
+      ) : filteredMateriales.length === 0 && !col.showForm && !(cargandoDrive && todos.length === 0) ? (
         <div className="text-center py-12 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
           <Search className="w-10 h-10 text-slate-300 mx-auto mb-3" />
           <p className="text-center text-slate-500 font-medium">No se encontraron materiales.</p>
