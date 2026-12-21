@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Reveal } from '../components/Reveal';
 import { useSearchParams } from 'react-router-dom';
-import { Search, Shapes, FileText, ChevronRight, HardDrive } from 'lucide-react';
+import { Search, Shapes, FileText, ChevronRight, HardDrive, FolderOpen } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useData } from '../context/DataContext';
 import { COL_MATERIALES } from '../lib/appwrite';
@@ -33,7 +33,11 @@ export default function Materiales() {
   const [searchParams, setSearchParams] = useSearchParams();
   const estacionUrl = searchParams.get('estacion');
   const filterCategoriaMaterial = CATEGORIAS.includes(estacionUrl) ? estacionUrl : 'Todas';
+  // Al cambiar de estación se quita el filtro de subcarpeta
   const setFilterCategoriaMaterial = (cat) => setSearchParams(cat === 'Todas' ? {} : { estacion: cat }, { replace: true });
+  // Subcarpeta de Drive dentro de la estación elegida (?carpeta=…)
+  const carpetaUrl = searchParams.get('carpeta') || '';
+  const setFiltroCarpeta = (carpeta) => setSearchParams(carpeta ? { estacion: filterCategoriaMaterial, carpeta } : { estacion: filterCategoriaMaterial }, { replace: true });
   const [visibleMateriales, setVisibleMateriales] = useState(6);
 
   // Materiales de la carpeta de Drive (si está configurada), junto a los subidos a la web
@@ -55,11 +59,18 @@ export default function Materiales() {
   };
   const getCategoryColor = (cat) => getEstacion(cat)?.fondo || 'bg-slate-100 border-slate-200 dark:bg-slate-800 dark:border-slate-700';
 
+  // Subcarpetas con materiales en la estación elegida
+  const carpetasEstacion = filterCategoriaMaterial === 'Todas' ? [] :
+    [...new Set(todos.filter(m => m.categoria === filterCategoriaMaterial && m.subcarpeta).map(m => m.subcarpeta))]
+      .sort((a, b) => a.localeCompare(b, 'es', { numeric: true }));
+  const filtroCarpeta = carpetasEstacion.includes(carpetaUrl) ? carpetaUrl : '';
+
   const filteredMateriales = todos.filter(m => {
     const q = searchTermMaterial.toLowerCase();
-    const s = (m.titulo || '').toLowerCase().includes(q) || (m.descripcion || '').toLowerCase().includes(q);
+    const s = [m.titulo, m.descripcion, m.ruta].some(t => (t || '').toLowerCase().includes(q));
     const c = filterCategoriaMaterial === 'Todas' || m.categoria === filterCategoriaMaterial;
-    return s && c;
+    const sub = !filtroCarpeta || m.subcarpeta === filtroCarpeta;
+    return s && c && sub;
   });
 
   return (
@@ -75,7 +86,8 @@ export default function Materiales() {
       </Reveal>
 
       {!col.showForm && todos.length > 0 && (
-        <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 mb-6 flex flex-col lg:flex-row gap-4 transition-colors">
+        <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 mb-6 transition-colors">
+        <div className="flex flex-col lg:flex-row gap-4">
           <div className="relative flex-1">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 w-5 h-5" />
             <input type="text" placeholder="Buscar materiales..." value={searchTermMaterial} onChange={e => setSearchTermMaterial(e.target.value)} className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 dark:bg-slate-800 dark:text-white focus:ring-2 focus:ring-indigo-500 outline-none transition-colors" />
@@ -88,6 +100,17 @@ export default function Materiales() {
               </button>
             ))}
           </div>
+        </div>
+        {carpetasEstacion.length > 0 && (
+          <div role="group" aria-label={`Carpetas de ${filterCategoriaMaterial}`} className="flex gap-2 overflow-x-auto pt-3 mt-3 border-t border-slate-100 dark:border-slate-800 scrollbar-hide">
+            {[['', 'Todas las carpetas'], ...carpetasEstacion.map(c => [c, c])].map(([valor, texto]) => (
+              <button key={valor || 'todas'} type="button" aria-pressed={filtroCarpeta === valor} onClick={() => setFiltroCarpeta(valor)}
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg whitespace-nowrap text-sm font-semibold transition-all ${filtroCarpeta === valor ? 'bg-indigo-100 text-indigo-700 dark:bg-indigo-900/50 dark:text-indigo-300 ring-1 ring-indigo-300 dark:ring-indigo-700' : 'bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700'}`}>
+                {valor && <FolderOpen className="w-4 h-4" />} {texto}
+              </button>
+            ))}
+          </div>
+        )}
         </div>
       )}
 
@@ -125,7 +148,7 @@ export default function Materiales() {
         <div className="text-center py-12 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
           <Search className="w-10 h-10 text-slate-300 mx-auto mb-3" />
           <p className="text-center text-slate-500 font-medium">No se encontraron materiales.</p>
-          <button onClick={() => { setSearchTermMaterial(''); setFilterCategoriaMaterial('Todas'); }} className="mt-4 text-indigo-600 font-bold text-sm hover:underline">Limpiar filtros</button>
+          <button onClick={() => { setSearchTermMaterial(''); setFilterCategoriaMaterial('Todas'); }} type="button" className="mt-4 text-indigo-600 font-bold text-sm hover:underline">Limpiar filtros</button>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -142,6 +165,13 @@ export default function Materiales() {
                     </span>
                     {mat.$createdAt && <span className="text-xs font-bold text-slate-500 dark:text-slate-400 shrink-0">{new Date(mat.$createdAt).toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' })}</span>}
                   </div>
+                  {mat.ruta && (
+                    <button type="button" onClick={() => setSearchParams({ estacion: mat.categoria, carpeta: mat.subcarpeta }, { replace: true })} disabled={!CATEGORIAS.includes(mat.categoria)}
+                      title={CATEGORIAS.includes(mat.categoria) ? `Ver solo «${mat.subcarpeta}»` : undefined}
+                      className="flex items-center gap-1 w-fit max-w-full text-xs font-semibold text-indigo-700 dark:text-indigo-300 mb-1 enabled:hover:underline disabled:cursor-default">
+                      <FolderOpen className="w-3.5 h-3.5 shrink-0" /> <span className="truncate">{mat.ruta}</span>
+                    </button>
+                  )}
                   <h3 className="text-xl font-bold text-slate-800 dark:text-white mb-2 pr-12 lg:pr-0">{mat.titulo}</h3>
                   <p className="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-3">{mat.descripcion}</p>
                   {mat.archivoUrl && (
