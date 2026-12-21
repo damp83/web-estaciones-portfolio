@@ -80,8 +80,17 @@ El script solo devuelve la lista de archivos ya compartidos con «Cualquier pers
 
 Después de modificar el código, publica una versión nueva sin cambiar la dirección: **Implementar → Gestionar implementaciones → editar (lápiz) → Versión: Nueva versión → Implementar**. Si creas una implementación nueva, cambiará la URL y habrá que actualizarla en Vercel.
 
+## Si se usa una unidad compartida
+
+También funciona con una **unidad compartida** de Google Workspace (el ID se copia igual, de la dirección de la unidad o de la carpeta). Pero en las unidades compartidas hay dos ajustes que pueden impedir que las familias vean los archivos:
+
+- **Configuración de la unidad compartida** (clic derecho en la unidad → *Configuración de la unidad compartida*): debe estar permitido compartir con personas que no son miembros y con personas ajenas a la organización.
+- **Política de la organización:** el administrador del dominio puede tener bloqueado compartir fuera del centro. Si en «Acceso general» no aparece la opción **Cualquier persona con el enlace**, solo el administrador lo puede cambiar. En ese caso, crea la carpeta en una cuenta de Google que sí lo permita.
+
 ## Si algo no funciona
 
-- **No aparece un archivo:** comprueba que se puede abrir en una ventana de incógnito y espera 5 minutos. Ejecuta **probar** en el editor del script para ver qué detecta.
+- **No aparece un archivo:** ejecuta **probar** en el editor del script. El registro indica, archivo por archivo, si se publica, si no (y con qué acceso está compartido) o si da error. Después ejecuta **vaciarCache** para que la web lo vea al momento.
+- **Has cambiado el código del script:** publica una versión nueva (ver el apartado anterior); si no, la web sigue usando la versión antigua.
+- **Comprobar lo que recibe la web:** abre la URL `/exec` en una ventana de incógnito. Debe mostrar un texto que empieza por `{"actualizado":` con la lista de materiales. Si pide iniciar sesión, la implementación no está en «Cualquier usuario».
 - **Aparece en «General» y no en su estación:** revisa el nombre de la subcarpeta.
 - **El docente ve el aviso «No se han podido cargar los materiales de la carpeta de Drive»:** revisa que la implementación esté en «Cualquier usuario» y que la URL de Vercel termine en `/exec`.

@@ -44,26 +44,54 @@ function doGet() {
   const cache = CacheService.getScriptCache();
   let json = cache.get('materiales');
   if (!json) {
-    json = JSON.stringify(leerMateriales_());
+    const datos = leerMateriales_(false);
+    json = JSON.stringify({ actualizado: datos.actualizado, materiales: datos.materiales });
     // La caché admite hasta 100 KB por clave; si la lista es mayor, no se guarda
     if (json.length < 100000) cache.put('materiales', json, MINUTOS_CACHE * 60);
   }
   return ContentService.createTextOutput(json).setMimeType(ContentService.MimeType.JSON);
 }
 
-// Ejecuta esta función desde el editor para comprobar qué se publicará
+const NOMBRES_ACCESO = {
+  ANYONE: 'público',
+  ANYONE_WITH_LINK: 'cualquier persona con el enlace',
+  DOMAIN: 'solo tu organización',
+  DOMAIN_WITH_LINK: 'solo tu organización con el enlace',
+  PRIVATE: 'restringido',
+};
+
+// Ejecuta esta función desde el editor para comprobar qué se publicará y por qué
 function probar() {
-  const datos = leerMateriales_();
-  Logger.log('Archivos publicados: ' + datos.materiales.length);
-  datos.materiales.forEach(function (m) { Logger.log('[' + (m.categoria || 'General') + '] ' + m.titulo + ' (' + m.tipo + ')'); });
-  if (datos.privados) Logger.log('Archivos NO publicados porque no están compartidos con «Cualquier persona con el enlace»: ' + datos.privados);
+  let raiz;
+  try {
+    raiz = DriveApp.getFolderById(CARPETA_ID);
+  } catch (e) {
+    Logger.log('❌ No se puede abrir la carpeta con ID «' + CARPETA_ID + '». Revisa el ID y que esta cuenta tenga acceso. (' + e.message + ')');
+    return;
+  }
+  Logger.log('Carpeta principal: «' + raiz.getName() + '»');
+  const datos = leerMateriales_(true);
+  datos.revision.forEach(function (linea) { Logger.log(linea); });
+  Logger.log('— Publicados: ' + datos.materiales.length + ' · No publicados por cómo están compartidos: ' + datos.privados + ' · Con error: ' + datos.errores);
+  if (datos.privados) {
+    Logger.log('Para publicarlos, compártelos (o la carpeta) con «Cualquier persona con el enlace · Lector». En una unidad compartida, revisa también su configuración y la de tu organización: pueden impedir compartir fuera del centro.');
+  }
+  Logger.log('La web se actualiza en unos ' + MINUTOS_CACHE + ' minutos (o al ejecutar «vaciarCache»).');
 }
 
-function leerMateriales_() {
+// Borra la lista guardada para que la web vea los cambios al momento
+function vaciarCache() {
+  CacheService.getScriptCache().remove('materiales');
+  Logger.log('Caché vaciada.');
+}
+
+function leerMateriales_(conRevision) {
   const raiz = DriveApp.getFolderById(CARPETA_ID);
-  const salida = { actualizado: new Date().toISOString(), materiales: [], privados: 0 };
+  const salida = { actualizado: new Date().toISOString(), materiales: [], privados: 0, errores: 0 };
+  if (conRevision) salida.revision = [];
   recorrer_(raiz, '', salida, 0);
   salida.materiales.sort(function (a, b) { return a.fecha < b.fecha ? 1 : -1; });
+  // La revisión (con nombres de archivos no publicados) solo se ve en el editor, nunca en la web
   return salida;
 }
 
@@ -78,11 +106,14 @@ function recorrer_(carpeta, categoria, salida, nivel) {
     const sub = subcarpetas.next();
     // En la carpeta principal, cada subcarpeta es una estación; más abajo se hereda
     const cat = nivel === 0 ? estacion_(sub.getName()) : categoria;
+    if (salida.revision && nivel === 0) salida.revision.push('📁 «' + sub.getName() + '» → ' + (cat || 'General (el nombre no coincide con ninguna estación)'));
     recorrer_(sub, cat, salida, nivel + 1);
   }
 }
 
 function añadir_(archivo, categoria, salida) {
+  const nombre = archivo.getName();
+  const anotar = function (texto) { if (salida.revision) salida.revision.push('   ' + texto + ' «' + nombre + '»'); };
   try {
     if (archivo.isTrashed()) return;
     // Accesos directos: se publica el archivo al que apuntan
@@ -93,6 +124,7 @@ function añadir_(archivo, categoria, salida) {
     const acceso = archivo.getSharingAccess();
     if (acceso !== DriveApp.Access.ANYONE && acceso !== DriveApp.Access.ANYONE_WITH_LINK) {
       salida.privados++;
+      anotar('⛔ No publicado (acceso: ' + (NOMBRES_ACCESO[String(acceso)] || String(acceso)) + '):');
       return;
     }
     const tipo = archivo.getMimeType();
@@ -105,8 +137,11 @@ function añadir_(archivo, categoria, salida) {
       tipo: TIPOS[tipo] || (tipo.indexOf('image/') === 0 ? 'imagen' : tipo.indexOf('video/') === 0 ? 'vídeo' : 'archivo'),
       fecha: archivo.getLastUpdated().toISOString(),
     });
+    anotar('✅ Publicado [' + (categoria || 'General') + ']:');
   } catch (e) {
     // Un archivo sin acceso (por ejemplo, el destino de un acceso directo) no detiene el resto
+    salida.errores++;
+    anotar('⚠️ Error (' + e.message + '):');
   }
 }
 
