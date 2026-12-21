@@ -27,18 +27,25 @@ export const DataProvider = ({ children }) => {
     const recientes = [Query.orderDesc('$createdAt')];
     // Una entrada por colección: cómo cargarla, dónde guardarla y qué aviso mostrar al recibir una nueva
     const colecciones = [
-      { id: COL_MATERIALES,  set: setMateriales,  queries: recientes, aviso: 'Nuevo recurso disponible' },
-      { id: COL_EVALUACION,  set: setEvaluaciones, queries: recientes },
-      { id: COL_FAMILIAS,    set: setComunicados, queries: recientes, aviso: '⚠️ Nuevo aviso a las familias', avisoTambienAdmin: true },
-      { id: COL_GALERIA,     set: setFotos,       queries: recientes, aviso: 'Nueva foto en la galería' },
-      { id: COL_TRAYECTORIA, set: setTrayectoria, queries: recientes },
-      { id: COL_EVENTOS,     set: setEventos,     queries: [Query.orderAsc('fecha')], aviso: 'Nuevo evento en el calendario', ordenar: porFecha },
+      { id: COL_MATERIALES, nombre: 'Materiales',  set: setMateriales,  queries: recientes, aviso: 'Nuevo recurso disponible' },
+      { id: COL_EVALUACION, nombre: 'Evaluación',  set: setEvaluaciones, queries: recientes },
+      { id: COL_FAMILIAS, nombre: 'Familias',    set: setComunicados, queries: recientes, aviso: '⚠️ Nuevo aviso a las familias', avisoTambienAdmin: true },
+      { id: COL_GALERIA, nombre: 'Galería',     set: setFotos,       queries: recientes, aviso: 'Nueva foto en la galería' },
+      { id: COL_TRAYECTORIA, nombre: 'Trayectoria', set: setTrayectoria, queries: recientes },
+      { id: COL_EVENTOS, nombre: 'Calendario',     set: setEventos,     queries: [Query.orderAsc('fecha')], aviso: 'Nuevo evento en el calendario', ordenar: porFecha },
     ];
 
-    Promise.all(colecciones.map(c => listAllDocuments(c.id, c.queries).then(c.set)))
-      .catch((e) => {
-        console.error('Error cargando datos:', e);
-        if (e.message) addToast('Error listando documentos: ' + e.message, 'error');
+    // Cada sección se carga por separado: si una falla, las demás se muestran igualmente
+    Promise.allSettled(colecciones.map(c => listAllDocuments(c.id, c.queries).then(c.set)))
+      .then(resultados => {
+        const fallos = resultados
+          .map((r, i) => (r.status === 'rejected' ? { nombre: colecciones[i].nombre, error: r.reason } : null))
+          .filter(Boolean);
+        fallos.forEach(f => console.error(`Error cargando «${f.nombre}»:`, f.error));
+        if (fallos.length) {
+          const detalle = fallos.map(f => `${f.nombre} (${f.error?.message || 'error desconocido'})`).join('; ');
+          addToast(`No se pudo cargar: ${detalle}`, 'error');
+        }
       })
       .finally(() => setIsLoading(false));
 
