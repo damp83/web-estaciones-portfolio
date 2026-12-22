@@ -2,6 +2,7 @@ import React from 'react';
 import { Reveal } from '../components/Reveal';
 import { BookOpen, Sparkles, ExternalLink } from 'lucide-react';
 import { ESTACIONES } from '../lib/estaciones';
+import EnlaceLlevatelo from '../components/ui/EnlaceLlevatelo';
 
 // Relación entre la práctica del aula y las medidas del programa Centros de Promoción del Talento
 // (Resolución de 3 de junio de 2024 de la D. G. de Atención a la Diversidad, apartado tercero y anexo IV).
@@ -64,6 +65,10 @@ export default function Metodologia() {
         </Reveal>
       </div>
       
+      <Reveal delay={0.3}>
+        <EnlaceLlevatelo />
+      </Reveal>
+
       <Reveal delay={0.35}>
         <section className="bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm p-6 sm:p-10 rounded-3xl shadow-sm border border-violet-200 dark:border-violet-900/50 mt-8">
           <div className="flex items-start gap-4 mb-6">

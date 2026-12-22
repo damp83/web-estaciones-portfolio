@@ -1,4 +1,5 @@
 import React from 'react';
+import EnlaceLlevatelo from '../components/ui/EnlaceLlevatelo';
 import { Reveal } from '../components/Reveal';
 import { Users, Heart, Puzzle, ArrowRight, Sparkles, CalendarDays, Camera } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
@@ -178,6 +179,10 @@ export default function Inicio() {
           </section>
         </Reveal>
       )}
+
+      <Reveal delay={0.2}>
+        <EnlaceLlevatelo />
+      </Reveal>
 
       <Reveal delay={0.3}>
         <section className="pt-16 lg:pt-24 border-t border-slate-200 dark:border-slate-800">
