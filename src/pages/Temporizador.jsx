@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Play, Minus, Plus, Timer, Trash2 } from 'lucide-react';
+import { Play, Minus, Plus, Timer, Trash2, Volume2, VolumeX } from 'lucide-react';
 import { NOMBRES_ESTACIONES, getEstacion } from '../lib/estaciones';
 import { crearSesion, crearTiempoSuelto, duracionTotal, formatoTiempo } from '../lib/rotaciones';
+import { callar, prepararSonido, sonar } from '../lib/sonidos';
 import { useTemporizador } from '../hooks/useTemporizador';
 import PantallaClase from '../components/temporizador/PantallaClase';
 
@@ -27,6 +28,8 @@ const leerAjustes = () => {
 const panel = 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-sm p-6 sm:p-8';
 const campo = 'w-full px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-indigo-500 outline-none';
 const botonPrincipal = 'inline-flex items-center justify-center gap-3 w-full sm:w-auto px-8 py-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-lg font-bold shadow-lg transition-colors focus:outline-none focus-visible:ring-4 focus-visible:ring-indigo-300';
+
+const botonSonido = 'inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-sm bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors';
 
 const Minutos = ({ etiqueta, valor, min, max, onChange }) => {
   const boton = 'p-3 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 disabled:opacity-40 transition-colors';
@@ -138,6 +141,18 @@ export default function Temporizador() {
           <Minutos etiqueta="Duración" valor={suelto} min={1} max={60} onChange={v => cambiar({ suelto: v })} />
           <button type="button" onClick={() => empezar(crearTiempoSuelto(suelto))} className={botonPrincipal}><Play className="w-6 h-6" /> Empezar</button>
         </div>
+      </section>
+
+      <section className={panel}>
+        <h2 className="text-2xl font-extrabold text-slate-900 dark:text-white mb-1">Probar el sonido</h2>
+        <p className="text-slate-600 dark:text-slate-400 mb-5 text-left">Sube el volumen del ordenador y de la pizarra, y escúchalo desde el fondo del aula.</p>
+        <div className="flex flex-wrap gap-3">
+          {[['empezar', 'Empieza el turno'], ['aviso', 'Queda 1 minuto'], ['recoger', 'A recoger'], ['final', 'Fin de la sesión']].map(([nombre, texto]) => (
+            <button key={nombre} type="button" onClick={() => { prepararSonido(); sonar(nombre); }} className={botonSonido}><Volume2 aria-hidden="true" className="w-5 h-5" /> {texto}</button>
+          ))}
+          <button type="button" onClick={callar} className={botonSonido}><VolumeX aria-hidden="true" className="w-5 h-5" /> Parar</button>
+        </div>
+        {!sonido && <p className="mt-4 text-left font-bold text-amber-800 dark:text-amber-300">El sonido está quitado para las sesiones. <button type="button" onClick={() => cambiar({ sonido: true })} className="underline">Activarlo</button></p>}
       </section>
 
       {/* Fuera de la página, para que ocupe toda la pantalla y nada la recorte */}

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { situar } from '../lib/rotaciones';
-import { prepararSonido, sonar } from '../lib/sonidos';
+import { callar, prepararSonido, sonar } from '../lib/sonidos';
 
 const SONIDO_AL_ENTRAR = { estacion: 'empezar', recogida: 'recoger' };
 const PARADO = { fases: [], indice: 0, fin: 0, restante: 0, estado: 'parado' };
@@ -41,6 +41,10 @@ export function useTemporizador(conSonido) {
     document.addEventListener('visibilitychange', paso);
     return () => { clearInterval(reloj); document.removeEventListener('visibilitychange', paso); };
   }, [sesion.estado, paso]);
+
+  // El aviso se corta al silenciar, pausar o salir de la página
+  useEffect(() => { if (!conSonido || sesion.estado === 'pausado' || sesion.estado === 'parado') callar(); }, [conSonido, sesion.estado]);
+  useEffect(() => callar, []);
 
   // Evita que la pantalla se apague mientras corre el tiempo
   useEffect(() => {
