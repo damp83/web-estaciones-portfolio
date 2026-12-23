@@ -1,4 +1,4 @@
-import { NOMBRES_ESTACIONES } from './estaciones';
+import { NOMBRES_ESTACIONES, nombreActual } from './estaciones';
 
 // Dirección del script de Google publicado (ver docs/materiales-desde-drive.md). Opcional.
 export const DRIVE_MATERIALES_URL = import.meta.env.VITE_DRIVE_MATERIALES_URL;
@@ -19,7 +19,7 @@ const aMaterial = (a) => ({
   $createdAt: texto(a.fecha, 40),
   titulo: texto(a.titulo, 200),
   descripcion: texto(a.descripcion, 1000),
-  categoria: NOMBRES_ESTACIONES.includes(a.categoria) ? a.categoria : 'General',
+  categoria: NOMBRES_ESTACIONES.includes(nombreActual(a.categoria)) ? nombreActual(a.categoria) : 'General',
   subcarpeta: texto(a.subcarpeta, 100),
   ruta: texto(a.ruta, 300),
   archivoUrl: a.url,

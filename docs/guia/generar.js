@@ -10,7 +10,7 @@ const WEB = 'web-estaciones-portfolio.vercel.app';
 
 // Mismos colores que la web (indigo, pink, blue, amber y emerald de Tailwind)
 const COLOR = {
-  'Juego simbólico': ['#4338ca', '#e0e7ff'], 'Lecto-escritura': ['#be185d', '#fce7f3'],
+  'Juegos de mesa': ['#4338ca', '#e0e7ff'], 'Lecto-escritura': ['#be185d', '#fce7f3'],
   'Lógico-matemática': ['#1d4ed8', '#dbeafe'], 'Mentalandia': ['#b45309', '#fef3c7'], 'Sabiómetro': ['#047857', '#d1fae5'],
 };
 const estaciones = Object.keys(COLOR);
@@ -69,7 +69,7 @@ const guia = html('Llévatelo a tu aula: guía para trabajar por estaciones', [
     <h3 style="margin:7mm 0 3mm">Cuánto dura</h3>
     <div class="dos">${G.HORARIOS.map(h => `<div class="caja"><h3>${h.titulo}</h3><strong>${h.total}</strong><ul>${h.partes.map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>`, T1),
   hoja(`<h2>Un ejemplo para cada estación</h2><p class="intro">Tareas reales de 2.º de Primaria. Las fichas completas se descargan en ${WEB}/llevatelo</p>
-    ${G.EJEMPLOS.map(e => `<div class="est" ${vars(e.estilo)}><h3>${e.estacion}: <span>${e.tarea}</span></h3><p>${e.resumen}</p><p><b>Material:</b> ${e.material}</p>${e.niveles.map(([n, t]) => `<p><b>${n}:</b> ${t}</p>`).join('')}</div>`).join('')}`, T1),
+    ${G.EJEMPLOS.map(e => `<div class="est" ${vars(e.estacion)}><h3>${e.estacion}: <span>${e.tarea}</span></h3><p>${e.resumen}</p><p><b>Material:</b> ${e.material}</p>${e.niveles.map(([n, t]) => `<p><b>${n}:</b> ${t}</p>`).join('')}</div>`).join('')}`, T1),
   hoja(`<h2>Si algo no sale a la primera</h2><p class="intro">Dificultades habituales y una idea para cada una.</p>
     ${G.CONSEJOS.map(c => `<div class="consejo"><h3>${c.problema}</h3><p>${c.idea}</p></div>`).join('')}
     <div class="caja" style="margin-top:12mm"><h3>Imprime también las plantillas</h3><p>Carteles, cuadro de rotaciones, planificación, hoja de observación y lista de comprobación, en ${WEB}/llevatelo</p>${G.CORREO_CONTACTO ? `<p><b>¿Dudas?</b> Escríbenos a ${G.CORREO_CONTACTO}</p>` : ''}</div><p style="margin-top:10mm;font-size:9.5pt;color:#475569">${G.AUTORIA}</p>`, T1),

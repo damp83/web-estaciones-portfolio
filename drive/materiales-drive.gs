@@ -2,7 +2,7 @@
  * Mi Aula Dinámica · Materiales desde Google Drive
  *
  * Publica como lista JSON los archivos de una carpeta de Drive para que la web
- * los muestre en «Materiales». Cada subcarpeta es una estación (Juego simbólico,
+ * los muestre en «Materiales». Cada subcarpeta es una estación (Juegos de mesa,
  * Lecto-escritura, Lógico-matemática, Mentalandia, Sabiómetro); los archivos
  * sueltos en la carpeta principal aparecen como «General».
  *
@@ -24,7 +24,9 @@ const CLAVE_CACHE = 'materiales';
 const MAX_ARCHIVOS = 500;
 
 const ESTACIONES = [
-  ['juegosimbolico', 'Juego simbólico'],
+  ['juegosdemesa', 'Juegos de mesa'],
+  ['juegodemesa', 'Juegos de mesa'],
+  ['juegosimbolico', 'Juegos de mesa'], // nombre anterior
   ['lectoescritura', 'Lecto-escritura'],
   ['logicomatematica', 'Lógico-matemática'],
   ['logicamatematica', 'Lógico-matemática'],

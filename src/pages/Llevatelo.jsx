@@ -78,7 +78,7 @@ export default function Llevatelo() {
         </div>
         <div className="space-y-5">
           {EJEMPLOS.map(e => {
-            const { icono: Icono, fondo, texto } = getEstacion(e.estilo);
+            const { icono: Icono, fondo, texto } = getEstacion(e.estacion);
             return (
               <Reveal key={e.tarea}>
                 <article className={`${panel} p-5 sm:p-6 flex flex-col md:flex-row gap-6`}>

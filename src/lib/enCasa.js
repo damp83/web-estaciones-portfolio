@@ -2,13 +2,13 @@
 // El nombre debe coincidir con lib/estaciones.js
 export const ACTIVIDADES_CASA = [
   {
-    estacion: 'Juego simbólico', enClase: 'Jugar a ser otra persona para hablar y convivir.',
-    titulo: 'El restaurante de casa', tiempo: '20 min',
-    paraQue: 'Hablar, escuchar, turnarse y ponerse en el lugar de otra persona.',
-    necesitas: 'Platos, cubiertos, un delantal o un trapo, papel y lápiz.',
-    pasos: ['Repartid los papeles: quién cocina, quién sirve y quién es cliente.', 'Preparad la carta con dibujos o palabras.', 'Jugad a pedir, servir y pagar. Después, cambiad de papel.'],
-    pequenos: 'Que dibuje la carta y repita el pedido en voz alta.',
-    mayores: 'Que escriba la carta con precios y sume la cuenta.',
+    estacion: 'Juegos de mesa', enClase: 'Juegos para calcular de cabeza y jugar con las palabras.',
+    titulo: 'Carrera hasta 50', tiempo: '15 min',
+    paraQue: 'Calcular de cabeza, esperar el turno y aprender a ganar y a perder.',
+    necesitas: 'Dos dados, papel y lápiz.',
+    pasos: ['Por turnos, tirad los dos dados y sumadlos de cabeza.', 'Sumad el resultado a los puntos que ya teníais y apuntadlo.', 'Gana quien llegue antes a 50. ¿Otra partida?'],
+    pequenos: 'Con un solo dado y hasta 20, contando los puntos con el dedo.',
+    mayores: 'Empezad en 50 e id restando hasta llegar a 0.',
   },
   {
     estacion: 'Lecto-escritura', enClase: 'Jugar con sonidos, letras y palabras.',
