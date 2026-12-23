@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
 import { 
   Home, BookOpen, Shapes, LineChart, Camera, Users,
-  Star, Sun, Moon, Lock, Unlock, Menu, X, Monitor, Type, Backpack
+  Sun, Moon, Lock, Unlock, Menu, X, Monitor, Type, Backpack
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
@@ -59,9 +59,7 @@ export default function Navbar() {
           <header className="px-4 sm:px-6 lg:px-8 pt-6 pb-2">
             <div className="max-w-7xl mx-auto flex justify-between items-center">
               <Link to="/" className="flex items-center gap-3 cursor-pointer group">
-                 <div className="bg-indigo-600 p-2 rounded-xl shadow-lg shadow-indigo-500/20 group-hover:scale-105 transition-transform">
-                   <Star className="w-6 h-6 text-white" />
-                 </div>
+                 <img src="/logo.svg" alt="" width="44" height="44" className="w-10 h-10 sm:w-11 sm:h-11 shrink-0 rounded-xl shadow-lg shadow-indigo-500/20 group-hover:scale-105 transition-transform" />
                  <div>
                    <span className="text-lg sm:text-xl block font-black text-slate-800 dark:text-white tracking-tight leading-none mb-0.5">Estaciones de Aprendizaje</span>
                    <p className="text-[10px] font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-widest flex items-center gap-1.5 whitespace-nowrap text-left">
