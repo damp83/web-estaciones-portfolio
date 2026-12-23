@@ -3,6 +3,7 @@ import { Reveal } from '../components/Reveal';
 import { Briefcase, GraduationCap, Award, Users, Star } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useData } from '../context/DataContext';
+import { EQUIPO } from '../lib/equipo';
 import { COL_TRAYECTORIA } from '../lib/appwrite';
 import { useColeccion } from '../hooks/useColeccion';
 import { FormularioAdmin, Campo, BotonNuevo, BotonesAdmin, inputClass } from '../components/admin/Admin';
@@ -31,10 +32,23 @@ export default function Trayectoria() {
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
         <div>
           <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white">Quiénes somos</h1>
-          <p className="text-slate-600 dark:text-slate-400 mt-2">Mi experiencia, formación y los docentes que hacen posible este proyecto.</p>
+          <p className="text-slate-600 dark:text-slate-400 mt-2">El proyecto nació de la mano de Diego y Mayte en el CEIP La Arboleda. Este es el equipo que lo hace posible.</p>
         </div>
         {isAdmin && <BotonNuevo onClick={col.abrirNuevo}>Añadir Hito / Miembro</BotonNuevo>}
       </div>
+
+      <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        {EQUIPO.map(({ nombre, papel, detalle }) => (
+          <li key={nombre} className="flex items-start gap-4 p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <span className="p-3 rounded-2xl bg-indigo-100 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-400"><Users className="w-6 h-6" /></span>
+            <div>
+              <h2 className="text-lg font-bold text-slate-800 dark:text-white leading-tight">{nombre}</h2>
+              <p className="mt-1 text-sm text-slate-600 dark:text-slate-400 text-left">{papel}</p>
+              {detalle && <p className="text-sm font-bold text-indigo-700 dark:text-indigo-400 text-left">{detalle}</p>}
+            </div>
+          </li>
+        ))}
+      </ul>
 
       {isAdmin && col.showForm && (
         <FormularioAdmin col={col} grid titulo={col.editando ? 'Editar Elemento' : 'Añadir a Trayectoria / Equipo'} textoGuardar={col.editando ? 'Actualizar Elemento' : 'Guardar Elemento'}>
@@ -58,7 +72,7 @@ export default function Trayectoria() {
         </FormularioAdmin>
       )}
 
-      <div className="bg-white dark:bg-slate-900 p-8 rounded-3xl shadow-sm border border-slate-200 dark:border-slate-800 transition-colors">
+      {(isLoading || isAdmin || trayectoria.length > 0) && <div className="bg-white dark:bg-slate-900 p-8 rounded-3xl shadow-sm border border-slate-200 dark:border-slate-800 transition-colors">
         {isLoading ? (
           <div className="space-y-4">
             <SkeletonTrayectoria />
@@ -95,7 +109,7 @@ export default function Trayectoria() {
             })}
           </div>
         )}
-      </div>
+      </div>}
     </div>
   );
 }

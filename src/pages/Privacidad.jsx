@@ -15,7 +15,7 @@ export default function Privacidad() {
     <div className="max-w-3xl space-y-8 text-slate-600 dark:text-slate-300 leading-relaxed [&_p]:text-left">
       <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white">Privacidad</h1>
       <Seccion titulo="Quién gestiona esta web">
-        <p>Es un proyecto docente del CEIP La Arboleda (Murcia), creado por Diego Alberto Moya Puerta. Para cualquier duda, escribe a {correo}.</p>
+        <p>Es un proyecto docente del CEIP La Arboleda (Murcia), iniciado por Diego y Mayte. La web la ha creado Diego Alberto Moya Puerta. Para cualquier duda, escribe a {correo}.</p>
       </Seccion>
       <Seccion titulo="Qué datos usamos">
         <p><strong>Visitas.</strong> Contamos las visitas y la velocidad de carga con las herramientas de Vercel, que no usan cookies. No sirven para saber quién eres.</p>
