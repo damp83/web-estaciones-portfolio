@@ -9,7 +9,7 @@ import { useColeccion } from '../hooks/useColeccion';
 import { FormularioAdmin, Campo, CampoArchivo, BotonNuevo, BotonesAdmin, inputClass } from '../components/admin/Admin';
 import { SkeletonMaterial } from '../components/ui/Skeletons';
 import EstadoVacio from '../components/ui/EstadoVacio';
-import { NOMBRES_ESTACIONES as CATEGORIAS, getEstacion } from '../lib/estaciones';
+import { NOMBRES_ESTACIONES as CATEGORIAS, getEstacion, nombreActual } from '../lib/estaciones';
 import { cargarMaterialesDrive, materialesDriveGuardados, DRIVE_MATERIALES_URL } from '../lib/materialesDrive';
 
 export default function Materiales() {
@@ -31,7 +31,7 @@ export default function Materiales() {
   const [searchTermMaterial, setSearchTermMaterial] = useState('');
   // La estación elegida va en la dirección (?estacion=…) para poder enlazarla desde la portada
   const [searchParams, setSearchParams] = useSearchParams();
-  const estacionUrl = searchParams.get('estacion');
+  const estacionUrl = nombreActual(searchParams.get('estacion'));
   const filterCategoriaMaterial = CATEGORIAS.includes(estacionUrl) ? estacionUrl : 'Todas';
   // Al cambiar de estación se quita el filtro de subcarpeta
   const setFilterCategoriaMaterial = (cat) => setSearchParams(cat === 'Todas' ? {} : { estacion: cat }, { replace: true });
@@ -53,7 +53,7 @@ export default function Materiales() {
       .finally(() => { if (activo) setCargandoDrive(false); });
     return () => { activo = false; };
   }, []);
-  const todos = [...materiales, ...materialesDrive].sort((a, b) => (b.$createdAt || '').localeCompare(a.$createdAt || ''));
+  const todos = [...materiales.map(m => ({ ...m, categoria: nombreActual(m.categoria) })), ...materialesDrive].sort((a, b) => (b.$createdAt || '').localeCompare(a.$createdAt || ''));
 
   const getCategoryIcon = (cat) => {
     const est = getEstacion(cat);

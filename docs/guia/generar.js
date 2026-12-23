@@ -10,10 +10,10 @@ const WEB = 'web-estaciones-portfolio.vercel.app';
 
 // Mismos colores que la web (indigo, pink, blue, amber y emerald de Tailwind)
 const COLOR = {
-  'Juego simbólico': ['#4338ca', '#e0e7ff'], 'Lecto-escritura': ['#be185d', '#fce7f3'],
+  'Juegos de mesa': ['#4338ca', '#e0e7ff'], 'Lecto-escritura': ['#be185d', '#fce7f3'],
   'Lógico-matemática': ['#1d4ed8', '#dbeafe'], 'Mentalandia': ['#b45309', '#fef3c7'], 'Sabiómetro': ['#047857', '#d1fae5'],
 };
-const estaciones = G.EJEMPLOS.map(e => e.estacion);
+const estaciones = Object.keys(COLOR);
 const vars = (n) => `style="--c:${COLOR[n][0]};--f:${COLOR[n][1]}"`;
 
 const html = (titulo, cuerpo) => `<!doctype html><html lang="es"><head><meta charset="utf-8"><title>${titulo}</title>
@@ -39,7 +39,7 @@ h2{font-size:23pt;margin-bottom:3mm} h3{font-size:13.5pt}
 .caja{border:.4mm solid #cbd5e1;border-radius:4mm;padding:4.5mm}
 .caja strong{color:#4338ca;font-size:15pt;font-family:Outfit}
 ul{list-style:none}
-.est{border-left:2.5mm solid var(--c);background:var(--f);border-radius:2.5mm;padding:3.6mm 5mm;margin-bottom:3.6mm;font-size:10.5pt;line-height:1.42}
+.est{border-left:2.5mm solid var(--c);background:var(--f);border-radius:2.5mm;padding:3mm 5mm;margin-bottom:3mm;font-size:9.5pt;line-height:1.38}
 .est h3{color:var(--c)} .est h3 span{color:#1e293b;font-weight:700}
 .consejo{padding:4mm 0;border-bottom:.3mm solid #cbd5e1}
 table{width:100%;border-collapse:collapse;table-layout:fixed}
@@ -64,15 +64,15 @@ const T1 = 'Llévatelo a tu aula';
 const guia = html('Llévatelo a tu aula: guía para trabajar por estaciones', [
   hoja(`<div class="tiras">${estaciones.map(e => `<i ${vars(e)}></i>`).join('')}</div>
     <h1>Llévatelo<br>a tu aula</h1><p>Guía para trabajar por estaciones en Educación Infantil y primer ciclo de Primaria.</p>`, 'Mi Aula Dinámica', 'portada'),
-  hoja(`<h2>Seis pasos para empezar</h2><p class="intro">Cinco estaciones funcionan a la vez y cada grupo pasa por todas.</p>
+  hoja(`<h2>Seis pasos para empezar</h2><p class="intro">Cinco estaciones funcionan a la vez y cada equipo pasa por todas.</p>
     ${G.PASOS.map((p, i) => `<div class="paso"><b>${i + 1}</b><div><h3>${p.titulo}</h3><p>${p.texto}</p></div></div>`).join('')}
     <h3 style="margin:7mm 0 3mm">Cuánto dura</h3>
     <div class="dos">${G.HORARIOS.map(h => `<div class="caja"><h3>${h.titulo}</h3><strong>${h.total}</strong><ul>${h.partes.map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>`, T1),
-  hoja(`<h2>Un ejemplo para cada estación</h2><p class="intro">Son ideas orientativas: cambia el tema, el material o los niveles según tu grupo.</p>
-    ${G.EJEMPLOS.map(e => `<div class="est" ${vars(e.estacion)}><h3>${e.estacion}: <span>${e.tarea}</span></h3><p><b>Material:</b> ${e.material}</p>${e.niveles.map((n, i) => `<p><b>${G.NIVELES[i]}:</b> ${n}</p>`).join('')}</div>`).join('')}`, T1),
+  hoja(`<h2>Un ejemplo para cada estación</h2><p class="intro">Tareas reales de 2.º de Primaria. Las fichas completas se descargan en ${WEB}/llevatelo</p>
+    ${G.EJEMPLOS.map(e => `<div class="est" ${vars(e.estacion)}><h3>${e.estacion}: <span>${e.tarea}</span></h3><p>${e.resumen}</p><p><b>Material:</b> ${e.material}</p>${e.niveles.map(([n, t]) => `<p><b>${n}:</b> ${t}</p>`).join('')}</div>`).join('')}`, T1),
   hoja(`<h2>Si algo no sale a la primera</h2><p class="intro">Dificultades habituales y una idea para cada una.</p>
     ${G.CONSEJOS.map(c => `<div class="consejo"><h3>${c.problema}</h3><p>${c.idea}</p></div>`).join('')}
-    <div class="caja" style="margin-top:12mm"><h3>Imprime también las plantillas</h3><p>Carteles, cuadro de rotaciones, planificación, hoja de observación y lista de comprobación, en ${WEB}/llevatelo</p>${G.CORREO_CONTACTO ? `<p><b>¿Dudas?</b> Escríbenos a ${G.CORREO_CONTACTO}</p>` : ''}</div>`, T1),
+    <div class="caja" style="margin-top:12mm"><h3>Imprime también las plantillas</h3><p>Carteles, cuadro de rotaciones, planificación, hoja de observación y lista de comprobación, en ${WEB}/llevatelo</p>${G.CORREO_CONTACTO ? `<p><b>¿Dudas?</b> Escríbenos a ${G.CORREO_CONTACTO}</p>` : ''}</div><p style="margin-top:10mm;font-size:9.5pt;color:#475569">${G.AUTORIA}</p>`, T1),
 ].join(''));
 
 const T2 = 'Plantillas para estaciones';
@@ -80,8 +80,8 @@ const campos = (...n) => `<div class="campos">${n.map(x => `<b>${x}:</b><span cl
 const plantillas = html('Plantillas para trabajar por estaciones', [
   ...estaciones.map(e => hoja(`<h1>${e}</h1><h3>¿Qué hacemos?</h3>
     <div class="dibujos"><div>1</div><div>2</div><div>3</div></div>`, 'Dibuja o pega una foto de cada paso', 'apaisada cartel', vars(e))),
-  hoja(`<h2>Cuadro de rotaciones</h2><p class="intro">En cada turno, cada grupo está en una estación distinta. Escribe los nombres de los grupos en la primera columna.</p>
-    <table><tr><th>Grupo</th>${[1, 2, 3, 4, 5].map(t => `<th>Turno ${t}</th>`).join('')}</tr>
+  hoja(`<h2>Cuadro de rotaciones</h2><p class="intro">En cada turno, cada equipo está en una estación distinta. Escribe los nombres de los equipos en la primera columna.</p>
+    <table><tr><th>Equipo</th>${[1, 2, 3, 4, 5].map(t => `<th>Turno ${t}</th>`).join('')}</tr>
     ${[0, 1, 2, 3, 4].map(g => `<tr style="height:23mm"><td>${g + 1}.</td>${[0, 1, 2, 3, 4].map(t => { const e = estaciones[(g + t) % 5]; return `<td class="color" ${vars(e)}>${e}</td>`; }).join('')}</tr>`).join('')}</table>`, T2, 'apaisada'),
   hoja(`<h2>Planificación de la sesión</h2><br>${campos('Fecha', 'Curso', 'Tema')}
     <table><tr><th style="width:36mm">Estación</th><th>Tarea y material</th>${G.NIVELES.map(n => `<th>${n}</th>`).join('')}</tr>

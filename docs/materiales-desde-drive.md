@@ -11,8 +11,8 @@ La configuración se hace **una sola vez** y la debe hacer la persona propietari
 ## 1. Preparar la carpeta en Drive
 
 1. En Google Drive, crea una carpeta, por ejemplo `Materiales – Mi Aula Dinámica`.
-2. Dentro, crea una subcarpeta por estación. El nombre debe contener el de la estación (da igual mayúsculas, tildes o un número delante, como `1. Juego simbólico`):
-   - `Juego simbólico`
+2. Dentro, crea una subcarpeta por estación. El nombre debe contener el de la estación (da igual mayúsculas, tildes o un número delante, como `1. Juegos de mesa`):
+   - `Juegos de mesa` (también vale el nombre anterior, `Juego simbólico`)
    - `Lecto-escritura`
    - `Lógico-matemática`
    - `Mentalandia`
