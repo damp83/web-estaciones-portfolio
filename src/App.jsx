@@ -12,16 +12,13 @@ import { PresentationProvider, usePresentation } from './context/PresentationCon
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import LoginModal from './components/ui/LoginModal';
-import InstallWebAppBanner from './components/ui/InstallWebAppBanner';
 import PresentationOverlay from './components/ui/PresentationOverlay';
 import { Loader2 } from 'lucide-react';
-import OneSignal from 'react-onesignal';
+import { PAGINAS } from './lib/sitio';
 import { cargarMaterialesDrive } from './lib/materialesDrive';
 
 // Los materiales de Drive se piden nada más abrir la web, para que estén listos al entrar en Materiales
 cargarMaterialesDrive().catch(() => {});
-
-let oneSignalStarted = false;
 
 // Lazy Loaded Pages (Code Splitting)
 const Inicio = lazy(() => import('./pages/Inicio'));
@@ -32,10 +29,11 @@ const Evaluacion = lazy(() => import('./pages/Evaluacion'));
 const Familias = lazy(() => import('./pages/Familias'));
 const Galeria = lazy(() => import('./pages/Galeria'));
 const Llevatelo = lazy(() => import('./pages/Llevatelo'));
+const Privacidad = lazy(() => import('./pages/Privacidad'));
 
 // Elegant Lazy Loading Fallback
 const LoadingFallback = () => (
-  <div className="w-full flex items-center justify-center p-20 min-h-[50vh]">
+  <div className="w-full flex items-center justify-center p-20 min-h-screen">
     <div className="flex flex-col items-center gap-4 animate-pulse">
       <div className="p-4 bg-indigo-50 dark:bg-slate-800 rounded-full">
          <Loader2 className="w-8 h-8 text-indigo-600 dark:text-indigo-400 animate-spin" />
@@ -54,6 +52,10 @@ const AnimatedRoutes = () => {
   useLayoutEffect(() => {
     if (tipoNavegacion !== 'POP') window.scrollTo({ top: 0, behavior: 'instant' });
   }, [location.pathname]);
+
+  useEffect(() => {
+    document.title = (PAGINAS[location.pathname.replace(/(.)\/$/, '$1')] || PAGINAS['/']).titulo;
+  }, [location.pathname]);
   
   return (
     <div key={location.pathname} className="w-full relative z-10 animate-in fade-in slide-in-from-bottom-4 duration-300 ease-out">
@@ -67,6 +69,7 @@ const AnimatedRoutes = () => {
           <Route path="/familias" element={<Familias />} />
           <Route path="/galeria" element={<Galeria />} />
           <Route path="/llevatelo" element={<Llevatelo />} />
+          <Route path="/privacidad" element={<Privacidad />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Suspense>
@@ -76,27 +79,6 @@ const AnimatedRoutes = () => {
 
 function AppContent() {
   const { isPresenting } = usePresentation();
-
-  useEffect(() => {
-    // StrictMode monta los efectos dos veces en desarrollo: inicializar solo una vez
-    if (oneSignalStarted) return;
-    oneSignalStarted = true;
-    OneSignal.init({
-      appId: "9a560765-cebf-4a18-a541-005169a8e213",
-      allowLocalhostAsSecureOrigin: true,
-      notifyButton: {
-        enable: true,
-        displayPredicate: () => OneSignal.Notifications.isPushSupported(),
-      },
-      // Pedir permiso tras unos segundos y a partir de la 2ª página vista,
-      // en lugar de nada más entrar en cada visita
-      promptOptions: {
-        slidedown: {
-          prompts: [{ type: 'push', autoPrompt: true, delay: { pageViews: 2, timeDelay: 15 } }],
-        },
-      },
-    }).catch((error) => console.error('OneSignal initialization failed:', error));
-  }, []);
 
   return (
     <div className={`min-h-screen font-sans transition-colors duration-500 antialiased selection:bg-indigo-500/30 overflow-x-hidden relative flex flex-col ${isPresenting ? 'bg-[#05070A]' : 'bg-mesh-light'}`}>
@@ -109,7 +91,6 @@ function AppContent() {
 
       {!isPresenting && <Footer />}
       <LoginModal />
-      {!isPresenting && <InstallWebAppBanner />}
       <PresentationOverlay />
     </div>
   );

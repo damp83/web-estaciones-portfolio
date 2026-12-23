@@ -20,7 +20,7 @@ export default function Inicio() {
           
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-8 items-center relative z-10">
             {/* Texto Hero */}
-            <div className="space-y-8 flex flex-col justify-center text-center lg:text-left order-2 lg:order-1 px-4 lg:px-0">
+            <div className="space-y-8 flex flex-col justify-center text-center lg:text-left px-4 lg:px-0">
               {isAdmin ? (
                 <div className="inline-flex py-1.5 px-4 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-xs sm:text-sm font-bold tracking-widest uppercase border border-emerald-500/20 shadow-sm items-center w-fit gap-2 mx-auto lg:mx-0 backdrop-blur-md">
                   <span className="relative flex h-2 w-2 shadow-[0_0_8px_#10b981]"><span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span><span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span></span>
@@ -37,7 +37,7 @@ export default function Inicio() {
               </h1>
               
               <p className="text-center lg:text-left text-lg sm:text-xl text-slate-600 dark:text-slate-400 max-w-2xl leading-relaxed mx-auto lg:mx-0 font-medium">
-                Bienvenidos al cuaderno de bitácora de mi aula. Un espacio donde transformamos el aprendizaje para que ningún niño se quede atrás y cada uno encuentre su camino al éxito en Educación Infantil y en el Primer Ciclo de Primaria.
+                Una guía, fichas en tres niveles y plantillas para trabajar por estaciones en Infantil y primer ciclo de Primaria. Las hacemos en el CEIP La Arboleda (Murcia) y puedes descargarlas gratis.
               </p>
               
               <div className="flex flex-col sm:flex-row items-center gap-4 pt-4 mx-auto lg:mx-0 w-full sm:w-auto">
@@ -51,11 +51,11 @@ export default function Inicio() {
             </div>
 
             {/* Imagen Hero 3D Generada */}
-            <div className="relative order-1 lg:order-2 flex justify-center perspective-1000">
+            <div className="relative flex justify-center perspective-1000">
                <div className="animate-hero-float relative w-full max-w-lg lg:max-w-xl xl:max-w-2xl px-4">
                  {/* Decorative elements behind image */}
                  <div className="absolute inset-0 bg-gradient-to-tr from-amber-400/20 to-purple-500/20 rounded-full blur-[80px] -z-10"></div>
-                 <img src="/hero_3d.png" alt="Educación Dinámica 3D" className="w-full h-auto object-contain drop-shadow-2xl relative z-10 [filter:drop-shadow(0_30px_30px_rgba(0,0,0,0.15))]" />
+                 <img src="/portada-900.webp" srcSet="/portada-480.webp 480w, /portada-900.webp 900w" sizes="(min-width: 1024px) 560px, 90vw" width="900" height="900" fetchpriority="high" alt="Un robot sonriente rodeado de libros, letras y piezas de construcción" className="w-full h-auto object-contain drop-shadow-2xl relative z-10 [filter:drop-shadow(0_30px_30px_rgba(0,0,0,0.15))]" />
                </div>
             </div>
           </div>
@@ -66,7 +66,7 @@ export default function Inicio() {
       <Reveal delay={0.2}>
         <div className="pt-8">
           <div className="text-center mb-12">
-            <h3 className="text-3xl font-black text-slate-800 dark:text-white mb-4">La Base de Nuestra Aula</h3>
+            <h2 className="text-3xl font-black text-slate-800 dark:text-white mb-4">La Base de Nuestra Aula</h2>
             <p className="text-center text-slate-500 text-lg font-medium mx-auto max-w-2xl">Tres pilares fundamentales sobre los que construimos la experiencia de aprendizaje diaria.</p>
           </div>
           
@@ -98,13 +98,12 @@ export default function Inicio() {
         </div>
       </Reveal>
 
-      {/* SEO Content Section: Nuestra Misión en el CEIP La Arboleda */}
       {/* Las 5 estaciones: cada tarjeta abre sus materiales */}
       <Reveal delay={0.2}>
         <section aria-labelledby="titulo-estaciones">
           <div className="text-center mb-10">
-            <h3 id="titulo-estaciones" className="text-3xl font-black text-slate-800 dark:text-white mb-4">Las 5 Estaciones</h3>
-            <p className="text-center text-slate-500 dark:text-slate-400 text-lg font-medium mx-auto max-w-2xl">Cada grupo rota por todas ellas. Toca una para ver sus materiales.</p>
+            <h2 id="titulo-estaciones" className="text-3xl font-black text-slate-800 dark:text-white mb-4">Las 5 Estaciones</h2>
+            <p className="text-center text-slate-500 dark:text-slate-400 text-lg font-medium mx-auto max-w-2xl">Cada equipo rota por todas ellas. Toca una para ver sus materiales.</p>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
             {ESTACIONES.map(est => {
@@ -126,11 +125,11 @@ export default function Inicio() {
       {ultimasFotos.length > 0 && (
         <Reveal delay={0.2}>
           <section aria-labelledby="titulo-novedades">
-            <h3 id="titulo-novedades" className="text-3xl font-black text-slate-800 dark:text-white mb-8 text-center">Novedades del Aula</h3>
+            <h2 id="titulo-novedades" className="text-3xl font-black text-slate-800 dark:text-white mb-8 text-center">Novedades del Aula</h2>
             <div className="max-w-3xl mx-auto">
               <div className="glass-panel p-6 rounded-3xl">
                 <div className="flex items-center justify-between mb-4">
-                  <h4 className="flex items-center gap-2 font-extrabold text-lg text-slate-800 dark:text-white"><Camera className="w-5 h-5 text-indigo-500" /> Últimas fotos</h4>
+                  <h3 className="flex items-center gap-2 font-extrabold text-lg text-slate-800 dark:text-white"><Camera className="w-5 h-5 text-indigo-500" /> Últimas fotos</h3>
                   <Link to="/galeria" className="text-sm font-bold text-indigo-600 dark:text-indigo-400 hover:underline">Ver galería</Link>
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">

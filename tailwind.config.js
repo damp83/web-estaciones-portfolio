@@ -11,8 +11,8 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Nunito', 'sans-serif'],
-        heading: ['Outfit', 'sans-serif'],
+        sans: ['Nunito Variable', 'sans-serif'],
+        heading: ['Outfit Variable', 'sans-serif'],
       }
     },
   },

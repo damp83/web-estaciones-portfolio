@@ -1,21 +1,22 @@
 import React, { useState, useEffect } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
 import { 
-  Home, BookOpen, Shapes, LineChart, Camera, Briefcase,
+  Home, BookOpen, Shapes, LineChart, Camera, Users,
   Star, Sun, Moon, Lock, Unlock, Menu, X, Monitor, Type, Backpack
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
+import { useEnlaces } from '../../hooks/useEnlaces';
 import { usePresentation } from '../../context/PresentationContext';
 
 const ENLACES = [
   { to: '/', label: 'Inicio', icon: Home },
-  { to: '/trayectoria', label: 'Trayectoria', icon: Briefcase },
   { to: '/metodologia', label: 'Método', icon: BookOpen },
-  { to: '/llevatelo', label: 'Llévatelo a tu aula', corto: 'Llévatelo', icon: Backpack },
+  { to: '/llevatelo', label: 'Llévatelo a tu aula', icon: Backpack },
   { to: '/materiales', label: 'Materiales', icon: Shapes },
   { to: '/evaluacion', label: 'Evaluación', icon: LineChart },
   { to: '/galeria', label: 'Galería', icon: Camera },
+  { to: '/trayectoria', label: 'Quiénes somos', icon: Users },
 ];
 
 const NavItem = ({ to, label, icon: Icon, onClick }) => (
@@ -37,6 +38,7 @@ export default function Navbar() {
   const { darkMode, setDarkMode, textoGrande, setTextoGrande } = useTheme();
   const { togglePresentation, isPresenting } = usePresentation();
   const location = useLocation();
+  const enlaces = useEnlaces(ENLACES);
 
   useEffect(() => {
     setIsMobileMenuOpen(false);
@@ -99,7 +101,7 @@ export default function Navbar() {
           {/* Modern Floating Pill Navigation (Desktop) */}
           <div className="hidden lg:flex justify-center sticky top-6 z-[60] px-4 transition-all duration-500 pointer-events-none mb-4">
             <nav className={`pointer-events-auto flex items-center gap-1.5 p-1.5 rounded-2xl transition-all duration-300 ${scrolled ? 'glass-pill scale-95 origin-top' : 'bg-white/40 dark:bg-slate-900/40 backdrop-blur-md shadow-sm border border-slate-200/50 dark:border-slate-800/50'}`}>
-               {ENLACES.map(e => <NavItem key={e.to} to={e.to} label={e.corto || e.label} icon={e.icon} />)}
+               {enlaces.map(e => <NavItem key={e.to} {...e} />)}
             </nav>
           </div>
 
@@ -112,7 +114,7 @@ export default function Navbar() {
                   <button onClick={() => setIsMobileMenuOpen(false)} aria-label="Cerrar menú" className="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500"><X className="w-5 h-5"/></button>
                 </div>
                 <div className="flex flex-col gap-2">
-                  {ENLACES.map(e => <NavItem key={e.to} {...e} />)}
+                  {enlaces.map(e => <NavItem key={e.to} {...e} />)}
                 </div>
                 <button onClick={() => setTextoGrande(!textoGrande)} aria-pressed={textoGrande} className={`mt-6 w-full flex items-center gap-2 px-3 py-2 rounded-xl font-bold text-sm border transition-colors ${textoGrande ? 'text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-900/30 border-indigo-200 dark:border-indigo-800' : 'text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'}`}>
                   <Type className="w-4 h-4" /> {textoGrande ? 'Texto normal' : 'Texto más grande'}

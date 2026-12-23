@@ -30,7 +30,7 @@ export default function Trayectoria() {
     <div className="space-y-8 animate-in fade-in duration-500">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
         <div>
-          <h2 className="text-3xl font-extrabold text-slate-900 dark:text-white">Trayectoria y Equipo</h2>
+          <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white">Quiénes somos</h1>
           <p className="text-slate-600 dark:text-slate-400 mt-2">Mi experiencia, formación y los docentes que hacen posible este proyecto.</p>
         </div>
         {isAdmin && <BotonNuevo onClick={col.abrirNuevo}>Añadir Hito / Miembro</BotonNuevo>}
@@ -84,9 +84,9 @@ export default function Trayectoria() {
                     </div>
                     {isAdmin && <BotonesAdmin onEdit={() => col.editar(item)} onDelete={() => col.eliminar(item)} className="top-0 right-0" />}
                     <div className="pr-16">
-                      <span className="text-sm font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">{item.fecha}</span>
-                      <h3 className="text-xl font-bold text-slate-800 dark:text-white mt-1">{item.titulo}</h3>
-                      <h4 className="text-md font-semibold text-indigo-600 dark:text-indigo-400 mb-2">{item.subtitulo}</h4>
+                      <span className="text-sm font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">{item.fecha}</span>
+                      <h2 className="text-xl font-bold text-slate-800 dark:text-white mt-1">{item.titulo}</h2>
+                      {item.subtitulo && <h3 className="text-md font-semibold text-indigo-600 dark:text-indigo-400 mb-2">{item.subtitulo}</h3>}
                       {item.descripcion && <p className="text-slate-600 dark:text-slate-400 leading-relaxed text-sm">{item.descripcion}</p>}
                     </div>
                   </div>

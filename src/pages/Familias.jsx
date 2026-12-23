@@ -10,12 +10,12 @@ export default function Familias() {
   return (
     <div className="space-y-12 animate-in fade-in duration-500">
       <div>
-        <h2 className="text-3xl font-extrabold text-slate-900 dark:text-white">Las estaciones en casa</h2>
+        <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white">Las estaciones en casa</h1>
         <p className="text-left text-slate-600 dark:text-slate-400 mt-2 text-lg">Qué hacemos en clase y cómo podéis seguir jugando en familia.</p>
       </div>
 
       <section className={`${panel} p-6 sm:p-8`}>
-        <h3 className="text-2xl font-extrabold text-slate-900 dark:text-white mb-4">¿Qué son las estaciones?</h3>
+        <h2 className="text-2xl font-extrabold text-slate-900 dark:text-white mb-4">¿Qué son las estaciones?</h2>
         <div className="max-w-3xl space-y-3 text-slate-600 dark:text-slate-400 leading-relaxed">
           <p className="text-left">Son cinco rincones del aula, cada uno con una tarea distinta. La clase se divide en grupos pequeños y cada grupo pasa unos 10 minutos en cada rincón, hasta completar los cinco.</p>
           <p className="text-left">Así cada niño y cada niña trabaja a su ritmo, aprende a organizarse y ayuda a sus compañeros. Mientras tanto, el docente puede sentarse con un grupo pequeño y ver qué necesita cada uno.</p>
@@ -34,7 +34,7 @@ export default function Familias() {
       </section>
 
       <section>
-        <h3 className="text-2xl font-extrabold text-slate-900 dark:text-white mb-2">Una actividad para cada estación</h3>
+        <h2 className="text-2xl font-extrabold text-slate-900 dark:text-white mb-2">Una actividad para cada estación</h2>
         <p className="text-left text-slate-600 dark:text-slate-400 mb-6">Con cosas que ya tenéis en casa. No son deberes: elegid la que os apetezca.</p>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {ACTIVIDADES_CASA.map(act => {
@@ -44,7 +44,7 @@ export default function Familias() {
                 <div className="flex items-start gap-4">
                   <span className={`p-3 rounded-2xl border ${fondo}`}><Icono className={`w-6 h-6 ${texto}`} /></span>
                   <div className="flex-1">
-                    <h4 className="text-xl font-extrabold text-slate-800 dark:text-white leading-tight">{act.titulo}</h4>
+                    <h3 className="text-xl font-extrabold text-slate-800 dark:text-white leading-tight">{act.titulo}</h3>
                     <p className="text-left text-sm font-semibold text-slate-600 dark:text-slate-400 mt-1">{act.estacion}</p>
                   </div>
                   <span className="flex items-center gap-1 text-sm font-bold text-slate-600 dark:text-slate-400 whitespace-nowrap"><Clock className="w-4 h-4" /> {act.tiempo}</span>
@@ -71,7 +71,7 @@ export default function Familias() {
       </section>
 
       <section>
-        <h3 className="text-2xl font-extrabold text-slate-900 dark:text-white mb-6">Cuatro ideas que siempre ayudan</h3>
+        <h2 className="text-2xl font-extrabold text-slate-900 dark:text-white mb-6">Cuatro ideas que siempre ayudan</h2>
         <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {CONSEJOS_CASA.map(c => (
             <div key={c.titulo} className={`${panel} p-6`}>
