@@ -1,7 +1,6 @@
 import React from 'react';
-import EntradasPublico from '../components/ui/EntradasPublico';
 import { Reveal } from '../components/Reveal';
-import { Users, Heart, Puzzle, Sparkles, Camera } from 'lucide-react';
+import { Users, Heart, Puzzle, Sparkles, Camera, Backpack, ArrowRight } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useData } from '../context/DataContext';
 import { Link } from 'react-router-dom';
@@ -41,7 +40,14 @@ export default function Inicio() {
                 Bienvenidos al cuaderno de bitácora de mi aula. Un espacio donde transformamos el aprendizaje para que ningún niño se quede atrás y cada uno encuentre su camino al éxito en Educación Infantil y en el Primer Ciclo de Primaria.
               </p>
               
-              <EntradasPublico />
+              <div className="flex flex-col sm:flex-row items-center gap-4 pt-4 mx-auto lg:mx-0 w-full sm:w-auto">
+                <Link to="/llevatelo" className="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-4 px-6 rounded-2xl transition-all shadow-xl shadow-indigo-600/30 hover:shadow-indigo-600/50 flex items-center justify-center gap-3 hover:-translate-y-1 text-lg">
+                  <Backpack className="w-5 h-5" /> Llévatelo a tu aula
+                </Link>
+                <Link to="/metodologia" className="w-full sm:w-auto bg-white/50 dark:bg-slate-800/50 hover:bg-white dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold py-4 px-6 rounded-2xl transition-all border border-slate-200 dark:border-slate-700 shadow-sm flex items-center justify-center gap-2 group hover:-translate-y-1 text-lg backdrop-blur-md">
+                  Conocer el método <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                </Link>
+              </div>
             </div>
 
             {/* Imagen Hero 3D Generada */}

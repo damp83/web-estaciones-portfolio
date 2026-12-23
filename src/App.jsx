@@ -1,5 +1,5 @@
-import React, { Suspense, lazy, useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import React, { Suspense, lazy, useEffect, useLayoutEffect } from 'react';
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation, useNavigationType } from 'react-router-dom';
 
 // Providers
 import { ThemeProvider } from './context/ThemeContext';
@@ -48,6 +48,12 @@ const LoadingFallback = () => (
 // Animated Route Wrapper
 const AnimatedRoutes = () => {
   const location = useLocation();
+  const tipoNavegacion = useNavigationType();
+
+  // Cada página nueva empieza por arriba; con «Atrás» el navegador recupera la posición
+  useLayoutEffect(() => {
+    if (tipoNavegacion !== 'POP') window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [location.pathname]);
   
   return (
     <div key={location.pathname} className="w-full relative z-10 animate-in fade-in slide-in-from-bottom-4 duration-300 ease-out">

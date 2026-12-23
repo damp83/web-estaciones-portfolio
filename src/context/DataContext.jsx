@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, useEffect, useRef } from 'react';
-import { listAllDocuments, client, APPWRITE_DB, COL_MATERIALES, COL_EVALUACION, COL_FAMILIAS, COL_GALERIA, COL_TRAYECTORIA } from '../lib/appwrite';
+import { listAllDocuments, client, APPWRITE_DB, COL_MATERIALES, COL_EVALUACION, COL_GALERIA, COL_TRAYECTORIA } from '../lib/appwrite';
 import { Query } from 'appwrite';
 import { useToast } from './ToastContext';
 import { useAuth } from './AuthContext';
@@ -15,7 +15,6 @@ export const DataProvider = ({ children }) => {
 
   const [materiales, setMateriales] = useState([]);
   const [evaluaciones, setEvaluaciones] = useState([]);
-  const [comunicados, setComunicados] = useState([]);
   const [fotos, setFotos] = useState([]);
   const [trayectoria, setTrayectoria] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -26,7 +25,6 @@ export const DataProvider = ({ children }) => {
     const colecciones = [
       { id: COL_MATERIALES, nombre: 'Materiales',  set: setMateriales,  queries: recientes, aviso: 'Nuevo recurso disponible' },
       { id: COL_EVALUACION, nombre: 'Evaluación',  set: setEvaluaciones, queries: recientes },
-      { id: COL_FAMILIAS, nombre: 'Familias',    set: setComunicados, queries: recientes, aviso: '⚠️ Nuevo aviso a las familias', avisoTambienAdmin: true },
       { id: COL_GALERIA, nombre: 'Galería',     set: setFotos,       queries: recientes, aviso: 'Nueva foto en la galería' },
       { id: COL_TRAYECTORIA, nombre: 'Trayectoria', set: setTrayectoria, queries: recientes },
     ];
@@ -60,7 +58,7 @@ export const DataProvider = ({ children }) => {
             if (prev.some(x => x.$id === payload.$id)) return prev;
             return [payload, ...prev];
           });
-          if (c.aviso && (c.avisoTambienAdmin || !isAdminRef.current)) addToast(c.aviso);
+          if (c.aviso && !isAdminRef.current) addToast(c.aviso);
         } else if (tipo === 'update') {
           c.set(prev => prev.map(x => x.$id === payload.$id ? payload : x));
         } else if (tipo === 'delete') {
@@ -74,7 +72,6 @@ export const DataProvider = ({ children }) => {
   const value = {
     materiales, setMateriales,
     evaluaciones, setEvaluaciones,
-    comunicados, setComunicados,
     fotos, setFotos,
     trayectoria, setTrayectoria,
     isLoading,

@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Reveal } from '../components/Reveal';
 import { Backpack, Download, Clock, Lightbulb, Printer, Mail, Check } from 'lucide-react';
+import CompartirFamilias from '../components/ui/CompartirFamilias';
 import { getEstacion } from '../lib/estaciones';
 import { PASOS, HORARIOS, EJEMPLOS, NIVELES, CONSEJOS, PLANTILLAS, PDF_GUIA, PDF_PLANTILLAS, CORREO_CONTACTO } from '../lib/guiaAula';
 
@@ -82,6 +83,10 @@ export default function Llevatelo() {
         </div>
         <Link to="/materiales" className="inline-block mt-5 font-bold text-indigo-600 dark:text-indigo-400 hover:underline">Ver los materiales de nuestra aula</Link>
       </section>
+
+      <Reveal>
+        <CompartirFamilias />
+      </Reveal>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
         <Reveal>

@@ -6,7 +6,6 @@ const ENLACES = [
   ['/metodologia', 'Método'],
   ['/llevatelo', 'Llévatelo a tu aula'],
   ['/materiales', 'Materiales'],
-  ['/familias', 'Familias'],
   ['/galeria', 'Galería'],
 ];
 

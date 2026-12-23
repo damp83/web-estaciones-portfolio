@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
 import { 
-  Home, BookOpen, Shapes, LineChart, MessageCircle, Camera, Briefcase,
+  Home, BookOpen, Shapes, LineChart, Camera, Briefcase,
   Star, Sun, Moon, Lock, Unlock, Menu, X, Monitor, Type, Backpack
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
@@ -15,7 +15,6 @@ const ENLACES = [
   { to: '/llevatelo', label: 'Llévatelo a tu aula', corto: 'Llévatelo', icon: Backpack },
   { to: '/materiales', label: 'Materiales', icon: Shapes },
   { to: '/evaluacion', label: 'Evaluación', icon: LineChart },
-  { to: '/familias', label: 'Familias', icon: MessageCircle },
   { to: '/galeria', label: 'Galería', icon: Camera },
 ];
 
