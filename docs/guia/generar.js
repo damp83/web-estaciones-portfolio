@@ -1,0 +1,106 @@
+// Genera los PDF de «Llévatelo a tu aula» a partir de src/lib/guiaAula.js.
+// Uso, desde la raíz del proyecto y con Playwright instalado: node docs/guia/generar.js
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+import * as G from '../../src/lib/guiaAula.js';
+
+const { chromium } = createRequire(import.meta.url)('playwright');
+const salida = (ruta) => fileURLToPath(new URL('../../public' + ruta, import.meta.url));
+const WEB = 'web-estaciones-portfolio.vercel.app';
+
+// Mismos colores que la web (indigo, pink, blue, amber y emerald de Tailwind)
+const COLOR = {
+  'Juego simbólico': ['#4338ca', '#e0e7ff'], 'Lecto-escritura': ['#be185d', '#fce7f3'],
+  'Lógico-matemática': ['#1d4ed8', '#dbeafe'], 'Mentalandia': ['#b45309', '#fef3c7'], 'Sabiómetro': ['#047857', '#d1fae5'],
+};
+const estaciones = G.EJEMPLOS.map(e => e.estacion);
+const vars = (n) => `style="--c:${COLOR[n][0]};--f:${COLOR[n][1]}"`;
+
+const html = (titulo, cuerpo) => `<!doctype html><html lang="es"><head><meta charset="utf-8"><title>${titulo}</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+@page{size:A4;margin:0} @page apaisada{size:A4 landscape;margin:0}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-print-color-adjust:exact}
+body{font:11.5pt/1.5 Nunito,sans-serif;color:#1e293b}
+h1,h2,h3{font-family:Outfit,sans-serif;line-height:1.15;color:#0f172a}
+.hoja{width:210mm;height:297mm;padding:17mm 17mm 20mm;position:relative;break-after:page;overflow:hidden}
+.hoja:last-child{break-after:auto}
+.apaisada{page:apaisada;width:297mm;height:210mm}
+.pie{position:absolute;left:17mm;right:17mm;bottom:9mm;font-size:8.5pt;color:#64748b;display:flex;justify-content:space-between}
+h2{font-size:23pt;margin-bottom:3mm} h3{font-size:13.5pt}
+.intro{color:#475569;margin-bottom:7mm}
+.portada{background:#312e81;color:#fff;display:flex;flex-direction:column;justify-content:center}
+.portada h1{color:#fff;font-size:45pt;font-weight:900;margin-bottom:8mm}
+.portada p{font-size:15pt;color:#e0e7ff;max-width:145mm}
+.portada .pie{color:#c7d2fe}
+.tiras{display:flex;gap:3mm;margin-bottom:14mm}.tiras i{height:5mm;flex:1;border-radius:3mm;background:var(--f)}
+.paso{display:flex;gap:6mm;margin-bottom:6.5mm}.paso b{font:900 25pt/1 Outfit;color:#4338ca;flex:0 0 10mm}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+.caja{border:.4mm solid #cbd5e1;border-radius:4mm;padding:4.5mm}
+.caja strong{color:#4338ca;font-size:15pt;font-family:Outfit}
+ul{list-style:none}
+.est{border-left:2.5mm solid var(--c);background:var(--f);border-radius:2.5mm;padding:3.6mm 5mm;margin-bottom:3.6mm;font-size:10.5pt;line-height:1.42}
+.est h3{color:var(--c)} .est h3 span{color:#1e293b;font-weight:700}
+.consejo{padding:4mm 0;border-bottom:.3mm solid #cbd5e1}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+th,td{border:.35mm solid #94a3b8;padding:2.2mm;text-align:left;vertical-align:top}
+th{font:700 11pt Outfit;background:#f1f5f9}
+.color{background:var(--f);color:var(--c);font:700 12pt/1.2 Outfit;vertical-align:middle}
+.linea{border-bottom:.35mm solid #94a3b8;flex:1}.campos{display:flex;gap:4mm;margin:0 0 6mm;align-items:flex-end}
+.cartel{padding:14mm 17mm 18mm;border:7mm solid var(--c)}
+.cartel h1{font-size:50pt;font-weight:900;color:var(--c);text-align:center;margin-bottom:9mm}
+.cartel h3{color:var(--c);font-size:19pt;margin-bottom:3mm}
+.dibujos{display:grid;grid-template-columns:repeat(3,1fr);gap:7mm}
+.dibujos div{height:108mm;border:.8mm dashed var(--c);border-radius:5mm;background:#fff;padding:3mm;font:900 26pt/1 Outfit;color:var(--c)}
+.cartel .pie{bottom:5mm}
+.check li{display:flex;gap:5mm;align-items:center;font-size:14pt;padding:4.4mm 0;border-bottom:.3mm solid #cbd5e1}
+.check i{width:7mm;height:7mm;border:.6mm solid #4338ca;border-radius:1.5mm;flex:none}
+</style></head><body>${cuerpo}</body></html>`;
+
+const pie = (t) => `<div class="pie"><span>${t} · CEIP La Arboleda (Murcia)</span><span>${WEB}</span></div>`;
+const hoja = (c, t, clase = '', attr = '') => `<section class="hoja ${clase}" ${attr}>${c}${pie(t)}</section>`;
+
+const T1 = 'Llévatelo a tu aula';
+const guia = html('Llévatelo a tu aula: guía para trabajar por estaciones', [
+  hoja(`<div class="tiras">${estaciones.map(e => `<i ${vars(e)}></i>`).join('')}</div>
+    <h1>Llévatelo<br>a tu aula</h1><p>Guía para trabajar por estaciones en Educación Infantil y primer ciclo de Primaria.</p>`, 'Mi Aula Dinámica', 'portada'),
+  hoja(`<h2>Seis pasos para empezar</h2><p class="intro">Cinco estaciones funcionan a la vez y cada grupo pasa por todas.</p>
+    ${G.PASOS.map((p, i) => `<div class="paso"><b>${i + 1}</b><div><h3>${p.titulo}</h3><p>${p.texto}</p></div></div>`).join('')}
+    <h3 style="margin:7mm 0 3mm">Cuánto dura</h3>
+    <div class="dos">${G.HORARIOS.map(h => `<div class="caja"><h3>${h.titulo}</h3><strong>${h.total}</strong><ul>${h.partes.map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>`, T1),
+  hoja(`<h2>Un ejemplo para cada estación</h2><p class="intro">Son ideas orientativas: cambia el tema, el material o los niveles según tu grupo.</p>
+    ${G.EJEMPLOS.map(e => `<div class="est" ${vars(e.estacion)}><h3>${e.estacion}: <span>${e.tarea}</span></h3><p><b>Material:</b> ${e.material}</p>${e.niveles.map((n, i) => `<p><b>${G.NIVELES[i]}:</b> ${n}</p>`).join('')}</div>`).join('')}`, T1),
+  hoja(`<h2>Si algo no sale a la primera</h2><p class="intro">Dificultades habituales y una idea para cada una.</p>
+    ${G.CONSEJOS.map(c => `<div class="consejo"><h3>${c.problema}</h3><p>${c.idea}</p></div>`).join('')}
+    <div class="caja" style="margin-top:12mm"><h3>Imprime también las plantillas</h3><p>Carteles, cuadro de rotaciones, planificación, hoja de observación y lista de comprobación, en ${WEB}/llevatelo</p>${G.CORREO_CONTACTO ? `<p><b>¿Dudas?</b> Escríbenos a ${G.CORREO_CONTACTO}</p>` : ''}</div>`, T1),
+].join(''));
+
+const T2 = 'Plantillas para estaciones';
+const campos = (...n) => `<div class="campos">${n.map(x => `<b>${x}:</b><span class="linea"></span>`).join('')}</div>`;
+const plantillas = html('Plantillas para trabajar por estaciones', [
+  ...estaciones.map(e => hoja(`<h1>${e}</h1><h3>¿Qué hacemos?</h3>
+    <div class="dibujos"><div>1</div><div>2</div><div>3</div></div>`, 'Dibuja o pega una foto de cada paso', 'apaisada cartel', vars(e))),
+  hoja(`<h2>Cuadro de rotaciones</h2><p class="intro">En cada turno, cada grupo está en una estación distinta. Escribe los nombres de los grupos en la primera columna.</p>
+    <table><tr><th>Grupo</th>${[1, 2, 3, 4, 5].map(t => `<th>Turno ${t}</th>`).join('')}</tr>
+    ${[0, 1, 2, 3, 4].map(g => `<tr style="height:23mm"><td>${g + 1}.</td>${[0, 1, 2, 3, 4].map(t => { const e = estaciones[(g + t) % 5]; return `<td class="color" ${vars(e)}>${e}</td>`; }).join('')}</tr>`).join('')}</table>`, T2, 'apaisada'),
+  hoja(`<h2>Planificación de la sesión</h2><br>${campos('Fecha', 'Curso', 'Tema')}
+    <table><tr><th style="width:36mm">Estación</th><th>Tarea y material</th>${G.NIVELES.map(n => `<th>${n}</th>`).join('')}</tr>
+    ${estaciones.map(e => `<tr style="height:24mm"><td class="color" ${vars(e)}>${e}</td><td></td><td></td><td></td><td></td></tr>`).join('')}</table>`, T2, 'apaisada'),
+  hoja(`<h2>Hoja de observación del Sabiómetro</h2><p class="intro">Marca C (conseguido), P (en proceso) o A (necesita ayuda). Guarda esta hoja en el centro: contiene datos del alumnado.</p>
+    ${campos('Fecha', 'Grupo')}${campos('Qué observo')}
+    <table><tr><th style="width:52mm">Alumno o alumna</th><th style="width:21mm">C / P / A</th><th>Qué he visto</th><th style="width:44mm">Siguiente paso</th></tr>
+    ${'<tr style="height:24mm"><td></td><td></td><td></td><td></td></tr>'.repeat(7)}</table>`, T2),
+  hoja(`<h2>Antes de empezar</h2><p class="intro">Repasa la lista antes de que entre el grupo.</p>
+    <ul class="check">${G.COMPROBACION.map(c => `<li><i></i>${c}</li>`).join('')}</ul>`, T2),
+].join(''));
+
+const navegador = await chromium.launch();
+for (const [ruta, contenido] of [[G.PDF_GUIA, guia], [G.PDF_PLANTILLAS, plantillas]]) {
+  const pagina = await navegador.newPage();
+  await pagina.setContent(contenido, { waitUntil: 'networkidle' });
+  const cargadas = await pagina.evaluate(() => document.fonts.ready.then(f => [...f].filter(x => x.status === 'loaded').length));
+  if (!cargadas) console.warn('Aviso: no se han podido cargar las fuentes de la web.');
+  await pagina.pdf({ path: salida(ruta), preferCSSPageSize: true, printBackground: true, tagged: true });
+  console.log('Generado', ruta);
+}
+await navegador.close();

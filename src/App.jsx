@@ -32,6 +32,7 @@ const Evaluacion = lazy(() => import('./pages/Evaluacion'));
 const Calendario = lazy(() => import('./pages/Calendario'));
 const Familias = lazy(() => import('./pages/Familias'));
 const Galeria = lazy(() => import('./pages/Galeria'));
+const Llevatelo = lazy(() => import('./pages/Llevatelo'));
 
 // Elegant Lazy Loading Fallback
 const LoadingFallback = () => (
@@ -61,6 +62,7 @@ const AnimatedRoutes = () => {
           <Route path="/calendario" element={<Calendario />} />
           <Route path="/familias" element={<Familias />} />
           <Route path="/galeria" element={<Galeria />} />
+          <Route path="/llevatelo" element={<Llevatelo />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Suspense>

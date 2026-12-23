@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
 import { 
   Home, BookOpen, Shapes, LineChart, Calendar, MessageCircle, Camera, Briefcase,
-  Star, Sun, Moon, Lock, Unlock, Menu, X, Monitor, Type
+  Star, Sun, Moon, Lock, Unlock, Menu, X, Monitor, Type, Backpack
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
@@ -71,11 +71,11 @@ export default function Navbar() {
                     <Monitor className="w-5 h-5 group-hover:scale-110 transition-transform" />
                  </button>
                  {isAdmin ? (
-                    <button onClick={logout} className="p-2 sm:px-4 sm:py-2 text-emerald-600 dark:text-emerald-400 bg-emerald-50/50 dark:bg-emerald-900/20 hover:bg-emerald-100 dark:hover:bg-emerald-900/40 rounded-xl font-bold transition-colors flex items-center gap-2">
+                    <button onClick={logout} aria-label="Cerrar sesión" className="p-2 sm:px-4 sm:py-2 text-emerald-600 dark:text-emerald-400 bg-emerald-50/50 dark:bg-emerald-900/20 hover:bg-emerald-100 dark:hover:bg-emerald-900/40 rounded-xl font-bold transition-colors flex items-center gap-2">
                       <Unlock className="w-5 h-5 sm:w-4 sm:h-4" /> <span className="hidden sm:inline text-sm">Cerrar</span>
                     </button>
                  ) : (
-                    <button onClick={() => setShowLoginModal(true)} className="p-2 sm:px-4 sm:py-2 text-slate-500 hover:text-indigo-600 hover:bg-white/50 dark:hover:bg-slate-800/50 rounded-xl font-bold transition-all flex items-center gap-2">
+                    <button onClick={() => setShowLoginModal(true)} aria-label="Acceso docentes" className="p-2 sm:px-4 sm:py-2 text-slate-500 hover:text-indigo-600 hover:bg-white/50 dark:hover:bg-slate-800/50 rounded-xl font-bold transition-all flex items-center gap-2">
                       <Lock className="w-5 h-5 sm:w-4 sm:h-4" /> <span className="hidden sm:inline text-sm">Acceso</span>
                     </button>
                  )}
@@ -117,6 +117,7 @@ export default function Navbar() {
                   <NavItem to="/calendario" label="Calendario" icon={Calendar} />
                   <NavItem to="/familias" label="Familias" icon={MessageCircle} />
                   <NavItem to="/galeria" label="Galería" icon={Camera} />
+                  <NavItem to="/llevatelo" label="Llévatelo a tu aula" icon={Backpack} />
                 </div>
                 <button onClick={() => setTextoGrande(!textoGrande)} aria-pressed={textoGrande} className={`mt-6 w-full flex items-center gap-2 px-3 py-2 rounded-xl font-bold text-sm border transition-colors ${textoGrande ? 'text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-900/30 border-indigo-200 dark:border-indigo-800' : 'text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'}`}>
                   <Type className="w-4 h-4" /> {textoGrande ? 'Texto normal' : 'Texto más grande'}
