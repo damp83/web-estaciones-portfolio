@@ -7,6 +7,8 @@ import { Link } from 'react-router-dom';
 import { ESTACIONES } from '../lib/estaciones';
 import { getOptimizedUrl } from '../lib/appwrite';
 
+const LEMA = 'Semilla, Brote y Árbol: cada uno a su ritmo';
+
 export default function Inicio() {
   const { isAdmin, user } = useAuth();
   const { fotos } = useData();
@@ -35,6 +37,8 @@ export default function Inicio() {
                   <span className="absolute -bottom-2 left-0 w-full h-2 bg-amber-400/80 rounded-full animate-grow-x"></span>
                 </span>
               </h1>
+
+              <p className="text-center lg:text-left text-xl sm:text-2xl font-extrabold text-indigo-700 dark:text-indigo-300 [text-wrap:balance]">{LEMA}</p>
               
               <p className="text-center lg:text-left text-lg sm:text-xl text-slate-600 dark:text-slate-400 max-w-2xl leading-relaxed mx-auto lg:mx-0 font-medium">
                 Una guía, fichas en tres niveles y plantillas para trabajar por estaciones en Infantil y primer ciclo de Primaria. Las hacemos en el CEIP La Arboleda (Murcia) y puedes descargarlas gratis.
@@ -152,7 +156,7 @@ export default function Inicio() {
               <h2 className="text-3xl sm:text-4xl font-black text-slate-800 dark:text-white">Nuestro Compromiso Educativo</h2>
               <div className="h-1.5 w-20 bg-indigo-600 rounded-full"></div>
               <p className="text-lg text-slate-600 dark:text-slate-400 font-medium leading-relaxed">
-                En el <strong className="text-indigo-600 dark:text-indigo-400">CEIP La Arboleda</strong>, entendemos que cada niño y niña es único, con ritmos de aprendizaje y curiosidades propias. Por eso, nace <strong className="text-indigo-600 dark:text-indigo-400">Mi Aula Dinámica</strong>, una iniciativa diseñada específicamente para <strong className="text-indigo-600 dark:text-indigo-400">Educación Infantil y el Primer Ciclo de Primaria</strong> que busca romper con la educación tradicional y lineal. El centro participa, además, en el programa <strong className="text-indigo-600 dark:text-indigo-400">Centros de Promoción del Talento</strong> de la Consejería de Educación de la Región de Murcia. 
+                En el <strong className="text-indigo-600 dark:text-indigo-400">CEIP La Arboleda</strong>, entendemos que cada niño y niña es único, con ritmos de aprendizaje y curiosidades propias. Por eso, nace <strong className="text-indigo-600 dark:text-indigo-400">Estaciones de Aprendizaje</strong>, una iniciativa diseñada específicamente para <strong className="text-indigo-600 dark:text-indigo-400">Educación Infantil y el Primer Ciclo de Primaria</strong> que busca romper con la educación tradicional y lineal. El centro participa, además, en el programa <strong className="text-indigo-600 dark:text-indigo-400">Centros de Promoción del Talento</strong> de la Consejería de Educación de la Región de Murcia. 
               </p>
               <p className="text-lg text-slate-600 dark:text-slate-400 font-medium leading-relaxed">
                 Nuestra metodología se sustenta en el aprendizaje por estaciones, una forma de organizar el aula que permite el trabajo simultáneo en diferentes áreas del conocimiento mediante materiales manipulativos, experimentación directa y retos adaptados.
@@ -168,7 +172,7 @@ export default function Inicio() {
                  "El corazón de este proyecto es la inclusión real. Aplicamos los principios del Diseño Universal para el Aprendizaje (DUA) para asegurar que todos los materiales sean accesibles y motivadores, sin importar el punto de partida de cada alumno."
                </p>
                <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
-                  En <strong className="text-indigo-600 dark:text-indigo-400">Mi Aula Dinámica</strong>, fomentamos la autonomía y el liderazgo compartido, convirtiendo al alumnado en el gestor de su propio proceso educativo. El centro se convierte así en un entorno de exploración donde el error es parte del aprendizaje y la curiosidad el motor principal del día a día.
+                  En nuestras estaciones fomentamos la autonomía y el liderazgo compartido, convirtiendo al alumnado en el gestor de su propio proceso educativo. El centro se convierte así en un entorno de exploración donde el error es parte del aprendizaje y la curiosidad el motor principal del día a día.
                </p>
             </div>
           </div>

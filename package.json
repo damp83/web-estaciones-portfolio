@@ -1,7 +1,7 @@
 {
   "name": "webestaciones",
   "version": "1.0.0",
-  "description": "Portfolio docente – Mi Aula Dinámica",
+  "description": "Portfolio docente – Estaciones de Aprendizaje",
   "type": "module",
   "scripts": {
     "dev": "vite",

@@ -10,7 +10,7 @@ La configuración se hace **una sola vez** y la debe hacer la persona propietari
 
 ## 1. Preparar la carpeta en Drive
 
-1. En Google Drive, crea una carpeta, por ejemplo `Materiales – Mi Aula Dinámica`.
+1. En Google Drive, crea una carpeta, por ejemplo `Materiales – Estaciones de Aprendizaje`.
 2. Dentro, crea una subcarpeta por estación. El nombre debe contener el de la estación (da igual mayúsculas, tildes o un número delante, como `1. Juegos de mesa`):
    - `Juegos de mesa` (también vale el nombre anterior, `Juego simbólico`)
    - `Lecto-escritura`
@@ -31,7 +31,7 @@ La configuración se hace **una sola vez** y la debe hacer la persona propietari
 ## 2. Crear el script de Google
 
 1. Entra en <https://script.google.com> con la misma cuenta de Google y pulsa **Nuevo proyecto**.
-2. Ponle un nombre, por ejemplo `Materiales Mi Aula Dinámica`.
+2. Ponle un nombre, por ejemplo `Materiales Estaciones de Aprendizaje`.
 3. Borra el contenido del archivo `Código.gs` y pega el contenido de [`drive/materiales-drive.gs`](../drive/materiales-drive.gs).
 4. En la línea `const CARPETA_ID = 'PEGA_AQUI_EL_ID_DE_LA_CARPETA';` sustituye el texto por el ID del paso 1.4 (dentro de las comillas).
 5. Recomendado, para que el script solo pueda **leer** tu Drive:

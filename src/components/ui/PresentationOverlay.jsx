@@ -136,7 +136,7 @@ export default function PresentationOverlay() {
            <div className="text-slate-300 font-black tracking-[0.6em] text-sm sm:text-base uppercase flex items-center justify-center gap-4 opacity-80 mt-8">
              <div className="h-px w-20 bg-slate-800"></div>
              <Hourglass className="w-6 h-6 text-indigo-500" /> 
-             Modo Aula Dinámica • Inmersivo 
+             Estaciones de Aprendizaje 
              <div className="h-px w-20 bg-slate-800"></div>
            </div>
         </div>
