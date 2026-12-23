@@ -2,18 +2,18 @@ import React, { useState, useEffect } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
 import { 
   Home, BookOpen, Shapes, LineChart, Camera, Users,
-  Sun, Moon, Lock, Unlock, Menu, X, Monitor, Type, Backpack
+  Sun, Moon, Lock, Unlock, Menu, X, Timer, Type, Backpack
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
 import { useEnlaces } from '../../hooks/useEnlaces';
-import { usePresentation } from '../../context/PresentationContext';
 
 const ENLACES = [
   { to: '/', label: 'Inicio', icon: Home },
   { to: '/metodologia', label: 'Método', icon: BookOpen },
   { to: '/llevatelo', label: 'Llévatelo a tu aula', icon: Backpack },
   { to: '/materiales', label: 'Materiales', icon: Shapes },
+  { to: '/temporizador', label: 'Temporizador', icon: Timer },
   { to: '/evaluacion', label: 'Evaluación', icon: LineChart },
   { to: '/galeria', label: 'Galería', icon: Camera },
   { to: '/trayectoria', label: 'Quiénes somos', icon: Users },
@@ -23,7 +23,7 @@ const NavItem = ({ to, label, icon: Icon, onClick }) => (
   <NavLink
     to={to}
     onClick={onClick}
-    className={({ isActive }) => `flex items-center gap-2 px-3 py-2 rounded-xl transition-all duration-300 font-bold group
+    className={({ isActive }) => `flex items-center gap-2 px-3 lg:px-2 xl:px-3 lg:gap-1.5 xl:gap-2 py-2 whitespace-nowrap rounded-xl transition-all duration-300 font-bold group
       ${isActive ? 'bg-indigo-600 text-white shadow-md shadow-indigo-500/20' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100/50 dark:hover:bg-slate-800/50 hover:text-indigo-600 dark:hover:text-indigo-400'}`}
   >
     <Icon className="w-4 h-4 transition-transform group-hover:scale-110" />
@@ -36,7 +36,6 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const { isAdmin, logout, setShowLoginModal } = useAuth();
   const { darkMode, setDarkMode, textoGrande, setTextoGrande } = useTheme();
-  const { togglePresentation, isPresenting } = usePresentation();
   const location = useLocation();
   const enlaces = useEnlaces(ENLACES);
 
@@ -53,7 +52,6 @@ export default function Navbar() {
   }, []);
 
   return (
-    !isPresenting && (
         <div className="relative z-50 w-full animate-in fade-in slide-in-from-top-8 duration-500">
           {/* Top Header Layer (Brand + Settings) */}
           <header className="px-4 sm:px-6 lg:px-8 pt-6 pb-2">
@@ -76,9 +74,6 @@ export default function Navbar() {
                  </button>
                  <button onClick={() => setDarkMode(!darkMode)} aria-label={darkMode ? 'Modo claro' : 'Modo oscuro'} title={darkMode ? 'Modo claro' : 'Modo oscuro'} className="p-2 text-slate-500 hover:bg-white/50 dark:hover:bg-slate-800/50 hover:text-indigo-600 dark:hover:text-indigo-400 rounded-xl transition-all border border-transparent flex items-center justify-center">
                     {darkMode ? <Sun className="w-5 h-5 text-amber-500" /> : <Moon className="w-5 h-5" />}
-                 </button>
-                 <button onClick={togglePresentation} className="hidden sm:flex p-2 text-slate-500 hover:bg-white/50 dark:hover:bg-slate-800/50 hover:text-indigo-600 dark:hover:text-indigo-400 rounded-xl transition-all border border-transparent items-center justify-center group" title="Modo Presentación" aria-label="Modo presentación">
-                    <Monitor className="w-5 h-5 group-hover:scale-110 transition-transform" />
                  </button>
                  {isAdmin ? (
                     <button onClick={logout} aria-label="Cerrar sesión" className="p-2 sm:px-4 sm:py-2 text-emerald-600 dark:text-emerald-400 bg-emerald-50/50 dark:bg-emerald-900/20 hover:bg-emerald-100 dark:hover:bg-emerald-900/40 rounded-xl font-bold transition-colors flex items-center gap-2">
@@ -121,6 +116,5 @@ export default function Navbar() {
             </div>
           )}
         </div>
-      )
   );
 }

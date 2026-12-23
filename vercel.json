@@ -1,7 +1,7 @@
 {
   "rewrites": [
     {
-      "source": "/:pagina(metodologia|llevatelo|materiales|evaluacion|galeria|trayectoria|familias|privacidad)",
+      "source": "/:pagina(metodologia|llevatelo|temporizador|materiales|evaluacion|galeria|trayectoria|familias|privacidad)",
       "destination": "/:pagina/index.html"
     },
     {
