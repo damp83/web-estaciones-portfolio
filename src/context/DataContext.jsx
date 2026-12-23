@@ -71,9 +71,9 @@ export const DataProvider = ({ children }) => {
     return () => unsub();
   }, []);
 
-  // Secciones sin contenido: el menú las oculta a los visitantes
-  const listas = { '/materiales': materiales, '/evaluacion': evaluaciones, '/galeria': fotos, '/trayectoria': trayectoria };
-  const vacias = rutasCargadas.filter(ruta => listas[ruta].length === 0);
+  // Secciones sin contenido: el menú las oculta a los visitantes («Quiénes somos» siempre muestra el equipo)
+  const listas = { '/materiales': materiales, '/evaluacion': evaluaciones, '/galeria': fotos };
+  const vacias = rutasCargadas.filter(ruta => listas[ruta]?.length === 0);
 
   const value = {
     materiales, setMateriales,
