@@ -1,7 +1,7 @@
 {
-  "name": "Mi Aula Dinámica - Portfolio Docente",
-  "short_name": "Mi Aula",
-  "description": "Portfolio docente interactivo de Educación Infantil y 1º Ciclo de Primaria - CEIP La Arboleda",
+  "name": "Estaciones de aprendizaje · CEIP La Arboleda",
+  "short_name": "Estaciones",
+  "description": "Guía, fichas y plantillas para trabajar por estaciones en Infantil y primer ciclo de Primaria",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0f172a",
@@ -11,13 +11,13 @@
       "src": "/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
       "src": "/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }

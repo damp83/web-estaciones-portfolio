@@ -1,12 +1,14 @@
-// Genera los PDF de «Llévatelo a tu aula» a partir de src/lib/guiaAula.js.
+// Genera los PDF de «Llévatelo a tu aula» (a partir de src/lib/guiaAula.js) y la imagen que sale al compartir la web.
 // Uso, desde la raíz del proyecto y con Playwright instalado: node docs/guia/generar.js
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { readFileSync } from 'node:fs';
 import * as G from '../../src/lib/guiaAula.js';
+import { URL_WEB, CORREO_CONTACTO, IMAGEN_COMPARTIR } from '../../src/lib/sitio.js';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 const salida = (ruta) => fileURLToPath(new URL('../../public' + ruta, import.meta.url));
-const WEB = 'web-estaciones-portfolio.vercel.app';
+const WEB = URL_WEB.replace('https://', '');
 
 // Mismos colores que la web (indigo, pink, blue, amber y emerald de Tailwind)
 const COLOR = {
@@ -72,7 +74,7 @@ const guia = html('Llévatelo a tu aula: guía para trabajar por estaciones', [
     ${G.EJEMPLOS.map(e => `<div class="est" ${vars(e.estacion)}><h3>${e.estacion}: <span>${e.tarea}</span></h3><p>${e.resumen}</p><p><b>Material:</b> ${e.material}</p>${e.niveles.map(([n, t]) => `<p><b>${n}:</b> ${t}</p>`).join('')}</div>`).join('')}`, T1),
   hoja(`<h2>Si algo no sale a la primera</h2><p class="intro">Dificultades habituales y una idea para cada una.</p>
     ${G.CONSEJOS.map(c => `<div class="consejo"><h3>${c.problema}</h3><p>${c.idea}</p></div>`).join('')}
-    <div class="caja" style="margin-top:12mm"><h3>Imprime también las plantillas</h3><p>Carteles, cuadro de rotaciones, planificación, hoja de observación y lista de comprobación, en ${WEB}/llevatelo</p>${G.CORREO_CONTACTO ? `<p><b>¿Dudas?</b> Escríbenos a ${G.CORREO_CONTACTO}</p>` : ''}</div><p style="margin-top:10mm;font-size:9.5pt;color:#475569">${G.AUTORIA}</p>`, T1),
+    <div class="caja" style="margin-top:12mm"><h3>Imprime también las plantillas</h3><p>Carteles, cuadro de rotaciones, planificación, hoja de observación y lista de comprobación, en ${WEB}/llevatelo</p>${CORREO_CONTACTO ? `<p><b>¿Dudas?</b> Escríbenos a ${CORREO_CONTACTO}</p>` : ''}</div><p style="margin-top:10mm;font-size:9.5pt;color:#475569">${G.AUTORIA}</p>`, T1),
 ].join(''));
 
 const T2 = 'Plantillas para estaciones';
@@ -103,4 +105,15 @@ for (const [ruta, contenido] of [[G.PDF_GUIA, guia], [G.PDF_PLANTILLAS, plantill
   await pagina.pdf({ path: salida(ruta), preferCSSPageSize: true, printBackground: true, tagged: true });
   console.log('Generado', ruta);
 }
+
+// Imagen de la vista previa en WhatsApp y redes (1200 × 630)
+const dibujo = readFileSync(new URL('./portada-original.jpg', import.meta.url)).toString('base64');
+const compartir = await navegador.newPage({ viewport: { width: 1200, height: 630 } });
+await compartir.setContent(`<!doctype html><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700&family=Outfit:wght@700;900&display=swap" rel="stylesheet">
+<style>*{margin:0;box-sizing:border-box}body{width:1200px;height:630px;background:#312e81;color:#fff;display:flex;align-items:center}
+div{flex:1;padding:0 48px 0 72px}h1{font:900 78px/1.05 Outfit}p{font:700 33px/1.35 Nunito;color:#e0e7ff;margin-top:28px}b{display:block;font:700 27px Outfit;color:#fcd34d;margin-top:40px}img{width:500px;height:630px;object-fit:cover}</style>
+<div><h1>Estaciones de aprendizaje</h1><p>Guía, fichas en tres niveles y plantillas gratis para tu aula</p><b>CEIP La Arboleda · Murcia</b></div><img src="data:image/jpeg;base64,${dibujo}">`, { waitUntil: 'networkidle' });
+await compartir.evaluate(() => document.fonts.ready);
+await compartir.screenshot({ path: salida(IMAGEN_COMPARTIR), type: 'jpeg', quality: 82 });
+console.log('Generado', IMAGEN_COMPARTIR);
 await navegador.close();

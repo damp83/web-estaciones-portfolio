@@ -1,2 +1,2 @@
-importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js");
-importScripts("sw.js");
+// Ver sw.js: sustituye al antiguo service worker para que se desinstale
+importScripts('sw.js');

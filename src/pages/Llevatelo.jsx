@@ -4,7 +4,8 @@ import { Reveal } from '../components/Reveal';
 import { Backpack, Download, Clock, Lightbulb, Printer, Mail, Check } from 'lucide-react';
 import CompartirFamilias from '../components/ui/CompartirFamilias';
 import { getEstacion } from '../lib/estaciones';
-import { PASOS, HORARIOS, EJEMPLOS, EXPLICACION_NIVELES, CONSEJOS, PLANTILLAS, PDF_GUIA, PDF_PLANTILLAS, PDF_TARJETAS_NIVELES, ZIP_EJEMPLOS, AUTORIA, URL_LICENCIA, CORREO_CONTACTO } from '../lib/guiaAula';
+import { PASOS, HORARIOS, EJEMPLOS, EXPLICACION_NIVELES, CONSEJOS, PLANTILLAS, PDF_GUIA, PDF_PLANTILLAS, PDF_TARJETAS_NIVELES, ZIP_EJEMPLOS, AUTORIA } from '../lib/guiaAula';
+import { CORREO_CONTACTO, URL_LICENCIA } from '../lib/sitio';
 
 const panel = 'bg-white dark:bg-slate-900 rounded-3xl shadow-sm border border-slate-200 dark:border-slate-800';
 const tituloSeccion = 'text-2xl font-extrabold text-slate-900 dark:text-white mb-6 flex items-center gap-3';
@@ -15,7 +16,7 @@ export default function Llevatelo() {
       <section className="bg-indigo-900 text-white p-8 sm:p-12 rounded-3xl relative overflow-hidden">
         <Backpack className="absolute -right-8 -bottom-10 w-64 h-64 opacity-10" aria-hidden="true" />
         <div className="relative max-w-3xl">
-          <h2 className="text-3xl sm:text-5xl font-black mb-4">Llévatelo a tu aula</h2>
+          <h1 className="text-3xl sm:text-5xl font-black mb-4">Llévatelo a tu aula</h1>
           <p className="text-lg text-indigo-100 leading-relaxed text-left">Todo lo que necesitas para montar las estaciones en tu clase de Infantil o primer ciclo de Primaria: los pasos, una tarea real de cada estación con sus fichas y plantillas listas para imprimir.</p>
           <div className="flex flex-col sm:flex-row gap-3 mt-8">
             <a href={PDF_GUIA} download className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl font-bold bg-white text-indigo-800 hover:bg-indigo-50 transition-colors"><Download className="w-5 h-5" /> Descargar la guía (PDF)</a>
@@ -25,12 +26,12 @@ export default function Llevatelo() {
       </section>
 
       <section>
-        <h3 className={tituloSeccion}>Seis pasos para empezar</h3>
+        <h2 className={tituloSeccion}>Seis pasos para empezar</h2>
         <ol className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {PASOS.map((p, i) => (
             <li key={p.titulo} className={`${panel} p-6`}>
               <span aria-hidden="true" className="block text-3xl font-black font-heading text-indigo-600 dark:text-indigo-400 mb-2">{i + 1}</span>
-              <h4 className="font-bold text-lg text-slate-800 dark:text-white mb-2">{p.titulo}</h4>
+              <h3 className="font-bold text-lg text-slate-800 dark:text-white mb-2">{p.titulo}</h3>
               <p className="text-slate-600 dark:text-slate-400 text-sm leading-relaxed text-left">{p.texto}</p>
             </li>
           ))}
@@ -39,11 +40,11 @@ export default function Llevatelo() {
 
       <Reveal>
         <section>
-          <h3 className={tituloSeccion}><Clock className="w-6 h-6 text-indigo-500" /> Cuánto dura</h3>
+          <h2 className={tituloSeccion}><Clock className="w-6 h-6 text-indigo-500" /> Cuánto dura</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {HORARIOS.map(h => (
               <div key={h.titulo} className={`${panel} p-6`}>
-                <h4 className="font-bold text-slate-800 dark:text-white">{h.titulo}</h4>
+                <h3 className="font-bold text-slate-800 dark:text-white">{h.titulo}</h3>
                 <p className="text-2xl font-black font-heading text-indigo-600 dark:text-indigo-400 my-2">{h.total}</p>
                 <ul className="text-sm text-slate-600 dark:text-slate-400 space-y-1">{h.partes.map(x => <li key={x}>{x}</li>)}</ul>
               </div>
@@ -54,7 +55,7 @@ export default function Llevatelo() {
 
       <Reveal>
         <section>
-          <h3 className="text-2xl font-extrabold text-slate-900 dark:text-white mb-2">Tres niveles: Semilla, Brote y Árbol</h3>
+          <h2 className="text-2xl font-extrabold text-slate-900 dark:text-white mb-2">Tres niveles: Semilla, Brote y Árbol</h2>
           <p className="text-slate-600 dark:text-slate-400 mb-6 text-left max-w-3xl">Todos hacen la misma tarea, cada uno en el nivel que necesita. Cada alumno coge la ficha con tantos círculos como gomets tiene en la tarjeta de su equipo. El nivel no es fijo: cambia según la estación y el momento del curso.</p>
           <dl className="grid grid-cols-1 sm:grid-cols-3 gap-5">
             {EXPLICACION_NIVELES.map(n => (
@@ -71,7 +72,7 @@ export default function Llevatelo() {
       <section aria-labelledby="titulo-ejemplos">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
           <div>
-            <h3 id="titulo-ejemplos" className="text-2xl font-extrabold text-slate-900 dark:text-white mb-2">Una tarea real de cada estación</h3>
+            <h2 id="titulo-ejemplos" className="text-2xl font-extrabold text-slate-900 dark:text-white mb-2">Una tarea real de cada estación</h2>
             <p className="text-slate-600 dark:text-slate-400 text-left">Las usamos en 2.º de Primaria. Cada una dura 10 minutos y trae todo para imprimir.</p>
           </div>
           <a href={ZIP_EJEMPLOS} download className="shrink-0 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl font-bold bg-indigo-600 text-white hover:bg-indigo-700 transition-colors"><Download className="w-5 h-5" /> Descargar todo (ZIP)</a>
@@ -85,7 +86,7 @@ export default function Llevatelo() {
                   <img src={e.mini} alt={`Muestra del material «${e.tarea}»`} loading="lazy" className="w-full md:w-52 h-56 md:h-auto md:max-h-72 object-contain self-start rounded-xl bg-white border border-slate-200 dark:border-slate-700" />
                   <div className="flex-1 min-w-0">
                     <p className="flex items-center gap-2 text-sm font-bold text-left text-slate-600 dark:text-slate-300"><span className={`p-1.5 rounded-lg border ${fondo}`}><Icono className={`w-4 h-4 ${texto}`} /></span>{e.estacion}</p>
-                    <h4 className="mt-2 text-xl font-extrabold text-slate-800 dark:text-white">{e.tarea}</h4>
+                    <h3 className="mt-2 text-xl font-extrabold text-slate-800 dark:text-white">{e.tarea}</h3>
                     <p className="mt-2 text-slate-600 dark:text-slate-400 text-left">{e.resumen}</p>
                     <p className="mt-2 text-sm text-slate-600 dark:text-slate-400 text-left"><strong className="text-slate-800 dark:text-slate-200">Material:</strong> {e.material}</p>
                     <dl className={`mt-4 grid grid-cols-1 gap-3 text-sm ${e.niveles.length === 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
@@ -119,7 +120,7 @@ export default function Llevatelo() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
         <Reveal>
           <section className={`${panel} p-6 sm:p-8`}>
-            <h3 className={tituloSeccion}><Lightbulb className="w-6 h-6 text-amber-500" /> Si algo no sale a la primera</h3>
+            <h2 className={tituloSeccion}><Lightbulb className="w-6 h-6 text-amber-500" /> Si algo no sale a la primera</h2>
             <dl className="space-y-4">
               {CONSEJOS.map(c => (
                 <div key={c.problema}>
@@ -132,7 +133,7 @@ export default function Llevatelo() {
         </Reveal>
         <Reveal>
           <section className={`${panel} p-6 sm:p-8`}>
-            <h3 className={tituloSeccion}><Printer className="w-6 h-6 text-emerald-500" /> Qué hay en las plantillas</h3>
+            <h2 className={tituloSeccion}><Printer className="w-6 h-6 text-emerald-500" /> Qué hay en las plantillas</h2>
             <ul className="space-y-3 text-slate-700 dark:text-slate-300">
               {PLANTILLAS.map(x => <li key={x} className="flex items-start gap-3"><Check className="w-5 h-5 shrink-0 mt-0.5 text-emerald-600 dark:text-emerald-400" />{x}</li>)}
             </ul>

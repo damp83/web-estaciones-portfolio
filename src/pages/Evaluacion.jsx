@@ -30,7 +30,7 @@ export default function Evaluacion() {
       <Reveal>
         <div className="flex justify-between items-start sm:items-center gap-4">
           <div>
-            <h2 className="text-3xl font-extrabold text-slate-900 dark:text-white">Evaluación y Evidencias</h2>
+            <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white">Evaluación y Evidencias</h1>
             <p className="text-slate-600 dark:text-slate-400 mt-2 text-lg">Cómo medimos el progreso respetando los ritmos de cada alumno.</p>
           </div>
           {isAdmin && <BotonNuevo onClick={col.abrirNuevo}>Nueva Evidencia</BotonNuevo>}
@@ -70,7 +70,7 @@ export default function Evaluacion() {
       )}
 
       <div className="space-y-4">
-        <h3 className="text-2xl font-bold text-slate-800 dark:text-white border-b border-slate-200 dark:border-slate-800 pb-2">Banco de Rúbricas y Registros</h3>
+        <h2 className="text-2xl font-bold text-slate-800 dark:text-white border-b border-slate-200 dark:border-slate-800 pb-2">Banco de Rúbricas y Registros</h2>
         {isLoading ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <SkeletonEvaluacion />
@@ -84,7 +84,7 @@ export default function Evaluacion() {
               <Reveal key={ev.$id} delay={0.1 * (idx % 6)}>
                 <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 flex flex-col relative group hover:shadow-xl hover:shadow-emerald-500/10 hover:border-emerald-500/30 hover:-translate-y-1 transition-all h-full">
                 {isAdmin && <BotonesAdmin onEdit={() => col.editar(ev)} onDelete={() => col.eliminar(ev)} />}
-                <h4 className="font-bold text-slate-800 dark:text-white mb-1 pr-16">{ev.titulo}</h4>
+                <h3 className="font-bold text-slate-800 dark:text-white mb-1 pr-16">{ev.titulo}</h3>
                 {ev.descripcion && <p className="text-sm text-slate-600 dark:text-slate-400 mb-4">{ev.descripcion}</p>}
                 {ev.archivoUrl && (
                   <a href={ev.archivoUrl} target="_blank" rel="noopener noreferrer" className="mt-auto inline-flex items-center gap-1.5 text-sm font-bold text-emerald-600 dark:text-emerald-400 hover:text-emerald-800 dark:hover:text-emerald-300 bg-emerald-50 dark:bg-emerald-900/40 px-3 py-2 rounded-lg w-fit transition-colors">

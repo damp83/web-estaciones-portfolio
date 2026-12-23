@@ -81,7 +81,7 @@ export default function Materiales() {
       <Reveal>
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
           <div>
-            <h2 className="text-3xl font-extrabold text-slate-900 dark:text-white">Banco de Materiales</h2>
+            <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white">Banco de Materiales</h1>
             <p className="text-slate-600 dark:text-slate-400 mt-2">Recursos organizados por estaciones.</p>
           </div>
           {isAdmin && <BotonNuevo onClick={col.abrirNuevo}>Subir Recurso</BotonNuevo>}
@@ -182,7 +182,7 @@ export default function Materiales() {
                       <FolderOpen className="w-3.5 h-3.5 shrink-0" /> <span className="truncate">{mat.ruta}</span>
                     </button>
                   )}
-                  <h3 className="text-xl font-bold text-slate-800 dark:text-white mb-2 pr-12 lg:pr-0">{mat.titulo}</h3>
+                  <h2 className="text-xl font-bold text-slate-800 dark:text-white mb-2 pr-12 lg:pr-0">{mat.titulo}</h2>
                   <p className="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-3">{mat.descripcion}</p>
                   {mat.archivoUrl && (
                     <a href={mat.archivoUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm font-bold text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-300 w-fit bg-indigo-50 dark:bg-indigo-900/40 px-3 py-1.5 rounded-lg transition-colors mt-auto">

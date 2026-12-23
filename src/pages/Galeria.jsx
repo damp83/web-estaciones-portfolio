@@ -61,7 +61,7 @@ export default function Galeria() {
       <Reveal>
         <div className="flex justify-between items-start sm:items-center gap-4 mb-4">
           <div>
-            <h2 className="text-3xl font-extrabold text-slate-900 dark:text-white">Galería de Imágenes</h2>
+            <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white">Galería de Imágenes</h1>
             <p className="text-slate-600 dark:text-slate-400 mt-2 text-lg">Para que podáis ver un pedacito de nuestro día a día.</p>
           </div>
           {isAdmin && <BotonNuevo onClick={col.abrirNuevo}>Subir Foto</BotonNuevo>}
@@ -110,7 +110,7 @@ export default function Galeria() {
            <button onClick={(e) => { e.stopPropagation(); siguiente(); }} aria-label="Foto siguiente" className="absolute right-4 top-1/2 -translate-y-1/2 text-white/50 hover:text-white bg-white/10 hover:bg-white/20 p-2 sm:p-4 rounded-full transition-all z-10"><ChevronRight className="w-6 h-6 sm:w-8 sm:h-8" /></button>
            <div className="w-full h-full p-4 sm:p-12 pb-24 flex items-center justify-center relative"><img key={fotos[lightboxIndex].$id} src={getOptimizedUrl(fotos[lightboxIndex].imagenUrl, 1600)} onError={fallbackToOriginal(fotos[lightboxIndex].imagenUrl)} alt="Ampliación" className="max-w-full max-h-full object-contain rounded-lg sm:rounded-2xl shadow-2xl animate-in zoom-in-95 duration-300" /></div>
            <div className="absolute bottom-0 inset-x-0 p-6 sm:p-8 bg-gradient-to-t from-black/80 to-transparent flex flex-col items-center justify-center">
-             <h3 className="text-white text-lg sm:text-2xl font-bold mb-2 text-center max-w-3xl drop-shadow-lg">{fotos[lightboxIndex].titulo}</h3>
+             <h2 className="text-white text-lg sm:text-2xl font-bold mb-2 text-center max-w-3xl drop-shadow-lg">{fotos[lightboxIndex].titulo}</h2>
              <p className="text-white/50 text-xs sm:text-sm tracking-widest font-bold uppercase">{lightboxIndex + 1} de {fotos.length}</p>
            </div>
         </div>

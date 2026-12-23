@@ -1,9 +1,6 @@
 // Contenido de «Llévatelo a tu aula». Lo usan la página web y los PDF (docs/guia/generar.js):
 // si cambias algo aquí, vuelve a generar los PDF para que digan lo mismo.
 
-// Correo público del proyecto para quien quiera preguntar. Vacío = no se muestra ningún contacto.
-export const CORREO_CONTACTO = 'estacionesaprendizaje@gmail.com';
-
 export const PDF_GUIA = '/guia/guia-estaciones.pdf';
 export const PDF_PLANTILLAS = '/guia/plantillas-estaciones.pdf';
 
@@ -33,7 +30,6 @@ const DIR = '/guia/ejemplos/';
 export const ZIP_EJEMPLOS = DIR + 'estaciones-ceip-la-arboleda.zip';
 export const PDF_TARJETAS_NIVELES = DIR + 'tarjetas-niveles-equipos.pdf';
 export const AUTORIA = 'Materiales de Diego Alberto Moya Puerta (CEIP La Arboleda), con licencia Creative Commons BY-NC-SA 4.0: puedes usarlos, copiarlos y adaptarlos citando la autoría, sin fines comerciales y con la misma licencia.';
-export const URL_LICENCIA = 'https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es';
 
 // Tareas reales del aula, una por estación. El nombre debe coincidir con lib/estaciones.js
 export const EJEMPLOS = [

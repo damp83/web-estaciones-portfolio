@@ -1,6 +1,6 @@
 import React from 'react';
 import { Reveal } from '../components/Reveal';
-import { BookOpen, Sparkles, ExternalLink } from 'lucide-react';
+import { BookOpen, Sparkles, ExternalLink, Sprout, Users, Hand, CheckCheck } from 'lucide-react';
 import { ESTACIONES } from '../lib/estaciones';
 import EnlaceLlevatelo from '../components/ui/EnlaceLlevatelo';
 
@@ -11,7 +11,7 @@ const URL_RESOLUCION_TALENTO = 'https://www.carm.es/web/descarga?ARCHIVO=resol_c
 const RELACION_TALENTO = [
   { aula: 'Las 5 estaciones', medida: 'Zonas de aprendizaje autónomo (rincones de trabajo).', detalle: 'Cada estación es un espacio de trabajo autónomo con su material y sus instrucciones visuales.' },
   { aula: 'Propuestas multinivel (DUA)', medida: 'Estrategias de programación multinivel en el aula.', detalle: 'Cada tarea se plantea con varios niveles para que todo el alumnado encuentre su reto, también el de altas capacidades.' },
-  { aula: 'Grupos de rotación', medida: 'Alternar agrupamientos flexibles heterogéneos con homogéneos teniendo en cuenta la complejidad de las situaciones de aprendizaje.', detalle: 'Los grupos que rotan por las estaciones son agrupamientos flexibles que se ajustan a la tarea.' },
+  { aula: 'Equipos que rotan', medida: 'Alternar agrupamientos flexibles heterogéneos con homogéneos teniendo en cuenta la complejidad de las situaciones de aprendizaje.', detalle: 'Los equipos son heterogéneos, y dentro de ellos cada alumno trabaja en el nivel que necesita: Semilla, Brote o Árbol.' },
   { aula: 'Mentalandia y Juegos de mesa', medida: 'Talleres para la mejora del desarrollo creativo, cognitivo y emocional.', detalle: 'Funciones ejecutivas, atención, memoria y retos; juego cooperativo, lenguaje oral y respeto de los turnos.' },
   { aula: 'Lecto-escritura y Lógico-matemática', medida: 'Proyectos de trabajo y/o proyectos de investigación con diferentes niveles de complejidad.', detalle: 'Retos manipulativos graduados en complejidad dentro de cada área.' },
   { aula: 'Sabiómetro', medida: 'Proyectos de enriquecimiento curricular significativo debidamente tutelados por los docentes del centro.', detalle: 'Evaluación, refuerzo o ampliación con el docente: conecta con el ámbito «Evaluación y mejora del rendimiento escolar» y permite el enriquecimiento del alumnado de alto rendimiento.' },
@@ -19,27 +19,34 @@ const RELACION_TALENTO = [
   { aula: 'Ayuda entre iguales', medida: 'Tutorización entre iguales asumiendo alternativamente roles de tutor-tutorizado.', detalle: 'Dentro de cada grupo, el alumnado se ayuda y alterna los papeles de quien explica y quien aprende.' },
 ];
 
+const EQUIPOS = [
+  { titulo: 'Tres niveles', icono: Sprout, texto: 'Semilla, Brote y Árbol. Todos hacen la misma tarea, cada uno en el nivel que necesita. El nivel cambia según la estación y el momento del curso.' },
+  { titulo: 'Un papel para cada uno', icono: Users, texto: 'Equipos heterogéneos de cuatro o cinco: lector, comprobador, secretario y guardián del material.' },
+  { titulo: 'De las manos al papel', icono: Hand, texto: 'Cada estación empieza con material concreto y termina en la ficha, con actividades que van de recordar a crear (Bloom).' },
+  { titulo: 'Se corrigen ellos', icono: CheckCheck, texto: 'El equipo revisa su trabajo con el solucionario, mientras el docente observa y ayuda.' },
+];
+
 export default function Metodologia() {
   return (
     <div className="space-y-10 animate-in fade-in duration-500">
       <Reveal>
         <div className="max-w-3xl">
-          <h2 className="text-3xl font-extrabold text-slate-900 dark:text-white mb-4">El Motor de Nuestra Aula</h2>
+          <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white mb-4">El Motor de Nuestra Aula</h1>
           <p className="text-lg text-slate-600 dark:text-slate-400 leading-relaxed">Trabajar por estaciones no es solo organizar mesas diferentes; es una profunda transformación metodológica basada en la equidad y el respeto a la diversidad.</p>
         </div>
       </Reveal>
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         <Reveal delay={0.1}>
           <div className="bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm p-8 rounded-3xl shadow-sm border border-slate-200 dark:border-slate-800 transition-all hover:shadow-xl hover:-translate-y-1 h-full">
-            <h3 className="text-xl font-bold text-indigo-600 dark:text-indigo-400 mb-4">¿En qué consiste?</h3>
+            <h2 className="text-xl font-bold text-indigo-600 dark:text-indigo-400 mb-4">¿En qué consiste?</h2>
             <p className="text-slate-600 dark:text-slate-400 leading-relaxed mb-4">El proyecto consiste en la implementación de 'Estaciones de Aprendizaje' en Educación Infantil y en el 1º ciclo de Primaria como respuesta inclusiva a la diversidad del aula.</p>
             <p className="text-slate-600 dark:text-slate-400 leading-relaxed">Esta práctica transforma el aula tradicional en un ecosistema flexible que respeta los diferentes ritmos madurativos, garantizando la participación y el éxito de todo el grupo.</p>
           </div>
         </Reveal>
         <Reveal delay={0.2}>
           <div className="bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm p-8 rounded-3xl shadow-sm border border-slate-200 dark:border-slate-800 transition-all hover:shadow-xl hover:-translate-y-1 h-full">
-            <h3 className="text-xl font-bold text-indigo-600 dark:text-indigo-400 mb-4">¿Cómo funciona?</h3>
-            <p className="text-slate-600 dark:text-slate-400 leading-relaxed mb-4">El aula se organiza dinámicamente en 5 estaciones simultáneas con propuestas multinivel, diseñadas bajo el DUA:</p>
+            <h2 className="text-xl font-bold text-indigo-600 dark:text-indigo-400 mb-4">¿Cómo funciona?</h2>
+            <p className="text-slate-600 dark:text-slate-400 leading-relaxed mb-4">El aula se organiza en 5 estaciones simultáneas, con tareas en varios niveles diseñadas según el DUA:</p>
             <ul className="space-y-3 mb-6">
               {ESTACIONES.map(est => (
                 <li key={est.nombre} className="flex items-start gap-2"><div className={`w-2 h-2 rounded-full ${est.punto} mt-1.5 shrink-0`}></div><span className="text-slate-700 dark:text-slate-300 text-sm"><strong className={`${est.texto} block sm:inline`}>{est.nombre}:</strong> {est.resumen}</span></li>
@@ -49,22 +56,36 @@ export default function Metodologia() {
         </Reveal>
         <Reveal delay={0.3}>
           <div className="bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm p-8 rounded-3xl shadow-sm border border-slate-200 dark:border-slate-800 transition-all hover:shadow-xl hover:-translate-y-1 h-full">
-            <h3 className="text-xl font-bold text-amber-500 dark:text-amber-400 mb-4">Rutina y Organización</h3>
+            <h2 className="text-xl font-bold text-amber-500 dark:text-amber-400 mb-4">Rutina y Organización</h2>
             <div className="space-y-4">
               <div className="bg-amber-50 dark:bg-amber-900/20 p-4 rounded-2xl border border-amber-100 dark:border-amber-800/30">
-                <p className="text-sm text-slate-700 dark:text-slate-300"><strong className="text-amber-700 dark:text-amber-400 block mb-1">Pre-Requisitos (20 min)</strong>Explicación previa al grupo clase de cada una de las 5 tareas de ese día. Todo el mundo debe saber qué y cómo se hace visualmente.</p>
+                <p className="text-sm text-slate-700 dark:text-slate-300"><strong className="text-amber-800 dark:text-amber-400 block mb-1">Explicación (20 min)</strong>Se enseñan a toda la clase las 5 tareas del día, con un ejemplo y las instrucciones a la vista.</p>
               </div>
               <div className="bg-indigo-50 dark:bg-indigo-900/20 p-4 rounded-2xl border border-indigo-100 dark:border-indigo-800/30">
-                <p className="text-sm text-slate-700 dark:text-slate-300"><strong className="text-indigo-700 dark:text-indigo-400 block mb-1">Rotación (10 min + 1 min)</strong>Cada grupo pasa un tiempo máximo de 10 minutos por estación. Suena una alarma y cuentan con 1 minuto exacto para recoger el material y dejar la bandeja perfecta para el siguiente grupo.</p>
+                <p className="text-sm text-slate-700 dark:text-slate-300"><strong className="text-indigo-700 dark:text-indigo-400 block mb-1">Rotación (10 min + 1 min)</strong>Cada equipo pasa 10 minutos en cada estación. Suena una alarma y tiene 1 minuto para recoger y dejar la bandeja lista para el siguiente.</p>
               </div>
               <div className="bg-emerald-50 dark:bg-emerald-900/20 p-4 rounded-2xl border border-emerald-100 dark:border-emerald-800/30">
-                <p className="text-sm text-slate-700 dark:text-slate-300"><strong className="text-emerald-700 dark:text-emerald-400 block mb-1">Apoyo Docente</strong>Para que el Sabiómetro no condene la autonomía del aula, se recomienda realizar las estaciones aprovechando los desdobles o el apoyo dentro del aula con un segundo docente ("Co-Teaching").</p>
+                <p className="text-sm text-slate-700 dark:text-slate-300"><strong className="text-emerald-700 dark:text-emerald-400 block mb-1">Apoyo en el aula</strong>Aprovechamos los desdobles o un segundo docente para atender el Sabiómetro. Además, cada semana un familiar acompaña a los equipos.</p>
               </div>
             </div>
           </div>
         </Reveal>
       </div>
       
+      <Reveal delay={0.25}>
+        <section>
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mb-6">Cómo trabajan los equipos</h2>
+          <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {EQUIPOS.map(({ titulo, texto, icono: Icono }) => (
+              <div key={titulo} className="p-6 rounded-3xl bg-white/80 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-sm">
+                <dt className="font-bold text-lg text-slate-800 dark:text-white"><Icono className="w-7 h-7 mb-3 text-indigo-600 dark:text-indigo-400" />{titulo}</dt>
+                <dd className="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">{texto}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      </Reveal>
+
       <Reveal delay={0.3}>
         <EnlaceLlevatelo />
       </Reveal>
@@ -74,7 +95,7 @@ export default function Metodologia() {
           <div className="flex items-start gap-4 mb-6">
             <div className="bg-violet-100 dark:bg-violet-900/40 p-3 rounded-2xl shrink-0"><Sparkles className="w-7 h-7 text-violet-600 dark:text-violet-400" /></div>
             <div>
-              <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Centro de Promoción del Talento</h3>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Centro de Promoción del Talento</h2>
               <p className="text-xs sm:text-sm font-bold uppercase tracking-wide sm:tracking-widest text-left text-violet-600 dark:text-violet-400 mt-1">Programa de la Consejería de Educación de la Región de Murcia</p>
             </div>
           </div>
@@ -102,10 +123,10 @@ export default function Metodologia() {
         <div className="bg-slate-900 text-white p-8 sm:p-12 rounded-3xl shadow-md relative overflow-hidden mt-8">
             <div className="absolute top-0 right-0 p-8 opacity-10"><BookOpen className="w-64 h-64" /></div>
             <div className="relative z-10 max-w-4xl">
-              <h3 className="text-3xl font-extrabold text-amber-400 mb-8">Fundamentación Pedagógica y Curricular</h3>
+              <h2 className="text-3xl font-extrabold text-amber-400 mb-8">Fundamentación Pedagógica y Curricular</h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
                 <div>
-                  <h4 className="text-xl font-bold text-indigo-300 mb-4 border-b border-indigo-800/50 pb-2">Marco Pedagógico</h4>
+                  <h3 className="text-xl font-bold text-indigo-300 mb-4 border-b border-indigo-800/50 pb-2">Marco Pedagógico</h3>
                   <ul className="space-y-4 text-slate-300 text-base leading-relaxed">
                     <li><strong className="text-white block mb-1">Constructivismo y Vygotsky</strong> El aprendizaje es social. El trabajo cooperativo activa la <em>Zona de Desarrollo Próximo</em> mediante andamiaje y tutoría entre iguales.</li>
                     <li><strong className="text-white block mb-1">Diseño Universal para el Aprendizaje (DUA)</strong> Garantiza la inclusión desde la planificación, ofreciendo múltiples formas de representación, expresión e implicación.</li>
@@ -113,7 +134,7 @@ export default function Metodologia() {
                   </ul>
                 </div>
                 <div>
-                  <h4 className="text-xl font-bold text-emerald-300 mb-4 border-b border-emerald-800/50 pb-2">Marco Curricular (LOMLOE)</h4>
+                  <h3 className="text-xl font-bold text-emerald-300 mb-4 border-b border-emerald-800/50 pb-2">Marco Curricular (LOMLOE)</h3>
                   <ul className="space-y-4 text-slate-300 text-base leading-relaxed">
                     <li><strong className="text-white block mb-1">Enfoque Competencial</strong> Las estaciones plantean retos que movilizan <em>saberes básicos</em> en situaciones reales. En Infantil se vinculan a sus tres áreas (Crecimiento en Armonía; Descubrimiento y Exploración del Entorno; Comunicación y Representación de la Realidad) y al desarrollo inicial de las competencias clave; en Primaria contribuyen al Perfil de Salida.</li>
                     <li>
