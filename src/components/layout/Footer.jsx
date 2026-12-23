@@ -32,7 +32,7 @@ export default function Footer() {
         <div className="space-y-1">
           <p className="text-center font-bold text-slate-700 dark:text-slate-300 text-base">CEIP La Arboleda (Murcia)</p>
           <p className="text-center">Proyecto iniciado por Diego y Mayte. Web creada por {CREADOR_WEB}.</p>
-          <p className="text-center">&copy; {new Date().getFullYear()} {CREADOR_WEB}. La guía, las plantillas y las tareas de «Llévatelo a tu aula» se pueden usar y adaptar con <a href={URL_LICENCIA} target="_blank" rel="noopener noreferrer" className="underline hover:text-indigo-600 dark:hover:text-indigo-400">licencia CC BY-NC-SA 4.0</a>.</p>
+          <p className="text-center">La guía, las plantillas y las tareas de «Llévatelo a tu aula» son de {CREADOR_WEB} y se pueden usar y adaptar con <a href={URL_LICENCIA} target="_blank" rel="noopener noreferrer" className="underline hover:text-indigo-600 dark:hover:text-indigo-400">licencia CC BY-NC-SA 4.0</a>.</p>
         </div>
       </div>
     </footer>

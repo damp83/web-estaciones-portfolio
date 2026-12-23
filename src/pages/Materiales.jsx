@@ -82,7 +82,7 @@ export default function Materiales() {
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
           <div>
             <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white">Banco de Materiales</h1>
-            <p className="text-slate-600 dark:text-slate-400 mt-2">Recursos organizados por estaciones.</p>
+            <p className="text-slate-600 dark:text-slate-400 mt-2">Recursos organizados por estaciones, creados por los docentes del equipo. Cada material pertenece a su autor o autora.</p>
           </div>
           {isAdmin && <BotonNuevo onClick={col.abrirNuevo}>Subir Recurso</BotonNuevo>}
         </div>
