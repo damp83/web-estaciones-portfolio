@@ -1,5 +1,5 @@
 /**
- * Mi Aula Dinámica · Materiales desde Google Drive
+ * Estaciones de Aprendizaje · Materiales desde Google Drive
  *
  * Publica como lista JSON los archivos de una carpeta de Drive para que la web
  * los muestre en «Materiales». Cada subcarpeta es una estación (Juegos de mesa,

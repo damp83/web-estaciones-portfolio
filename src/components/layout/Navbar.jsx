@@ -63,7 +63,7 @@ export default function Navbar() {
                    <Star className="w-6 h-6 text-white" />
                  </div>
                  <div>
-                   <span className="text-xl block font-black text-slate-800 dark:text-white tracking-tight leading-none mb-0.5">Mi Aula Dinámica</span>
+                   <span className="text-lg sm:text-xl block font-black text-slate-800 dark:text-white tracking-tight leading-none mb-0.5">Estaciones de Aprendizaje</span>
                    <p className="text-[10px] font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-widest flex items-center gap-1.5 whitespace-nowrap text-left">
                      Infantil y 1º Ciclo
                      <span className="hidden sm:inline-block w-1 h-1 rounded-full bg-slate-300 dark:bg-slate-600"></span>
@@ -79,7 +79,7 @@ export default function Navbar() {
                  <button onClick={() => setDarkMode(!darkMode)} aria-label={darkMode ? 'Modo claro' : 'Modo oscuro'} title={darkMode ? 'Modo claro' : 'Modo oscuro'} className="p-2 text-slate-500 hover:bg-white/50 dark:hover:bg-slate-800/50 hover:text-indigo-600 dark:hover:text-indigo-400 rounded-xl transition-all border border-transparent flex items-center justify-center">
                     {darkMode ? <Sun className="w-5 h-5 text-amber-500" /> : <Moon className="w-5 h-5" />}
                  </button>
-                 <button onClick={togglePresentation} className="p-2 text-slate-500 hover:bg-white/50 dark:hover:bg-slate-800/50 hover:text-indigo-600 dark:hover:text-indigo-400 rounded-xl transition-all border border-transparent flex items-center justify-center group" title="Modo Presentación" aria-label="Modo presentación">
+                 <button onClick={togglePresentation} className="hidden sm:flex p-2 text-slate-500 hover:bg-white/50 dark:hover:bg-slate-800/50 hover:text-indigo-600 dark:hover:text-indigo-400 rounded-xl transition-all border border-transparent items-center justify-center group" title="Modo Presentación" aria-label="Modo presentación">
                     <Monitor className="w-5 h-5 group-hover:scale-110 transition-transform" />
                  </button>
                  {isAdmin ? (

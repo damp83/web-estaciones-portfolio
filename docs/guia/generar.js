@@ -65,7 +65,7 @@ const hoja = (c, t, clase = '', attr = '') => `<section class="hoja ${clase}" ${
 const T1 = 'Llévatelo a tu aula';
 const guia = html('Llévatelo a tu aula: guía para trabajar por estaciones', [
   hoja(`<div class="tiras">${estaciones.map(e => `<i ${vars(e)}></i>`).join('')}</div>
-    <h1>Llévatelo<br>a tu aula</h1><p>Guía para trabajar por estaciones en Educación Infantil y primer ciclo de Primaria.</p>`, 'Mi Aula Dinámica', 'portada'),
+    <h1>Llévatelo<br>a tu aula</h1><p>Guía para trabajar por estaciones en Educación Infantil y primer ciclo de Primaria.</p>`, 'Estaciones de Aprendizaje', 'portada'),
   hoja(`<h2>Seis pasos para empezar</h2><p class="intro">Cinco estaciones funcionan a la vez y cada equipo pasa por todas.</p>
     ${G.PASOS.map((p, i) => `<div class="paso"><b>${i + 1}</b><div><h3>${p.titulo}</h3><p>${p.texto}</p></div></div>`).join('')}
     <h3 style="margin:7mm 0 3mm">Cuánto dura</h3>
