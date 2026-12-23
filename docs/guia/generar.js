@@ -8,6 +8,10 @@ import { URL_WEB, CORREO_CONTACTO, IMAGEN_COMPARTIR } from '../../src/lib/sitio.
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 const salida = (ruta) => fileURLToPath(new URL('../../public' + ruta, import.meta.url));
+// En la portada y en la imagen para compartir
+const logoSvg = readFileSync(new URL('../../public/logo.svg', import.meta.url), 'utf8');
+const enDatos = (svg) => `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`;
+const LOGO = enDatos(logoSvg);
 const WEB = URL_WEB.replace('https://', '');
 
 // Mismos colores que la web (indigo, pink, blue, amber y emerald de Tailwind)
@@ -65,6 +69,7 @@ const hoja = (c, t, clase = '', attr = '') => `<section class="hoja ${clase}" ${
 const T1 = 'Llévatelo a tu aula';
 const guia = html('Llévatelo a tu aula: guía para trabajar por estaciones', [
   hoja(`<div class="tiras">${estaciones.map(e => `<i ${vars(e)}></i>`).join('')}</div>
+    <img src="${LOGO}" alt="" style="width:34mm;margin-bottom:12mm">
     <h1>Llévatelo<br>a tu aula</h1><p>Guía para trabajar por estaciones en Educación Infantil y primer ciclo de Primaria.</p>`, 'Estaciones de Aprendizaje', 'portada'),
   hoja(`<h2>Seis pasos para empezar</h2><p class="intro">Cinco estaciones funcionan a la vez y cada equipo pasa por todas.</p>
     ${G.PASOS.map((p, i) => `<div class="paso"><b>${i + 1}</b><div><h3>${p.titulo}</h3><p>${p.texto}</p></div></div>`).join('')}
@@ -111,9 +116,28 @@ const dibujo = readFileSync(new URL('./portada-original.jpg', import.meta.url)).
 const compartir = await navegador.newPage({ viewport: { width: 1200, height: 630 } });
 await compartir.setContent(`<!doctype html><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700&family=Outfit:wght@700;900&display=swap" rel="stylesheet">
 <style>*{margin:0;box-sizing:border-box}body{width:1200px;height:630px;background:#312e81;color:#fff;display:flex;align-items:center}
-div{flex:1;padding:0 48px 0 72px}h1{font:900 78px/1.05 Outfit}p{font:700 33px/1.35 Nunito;color:#e0e7ff;margin-top:28px}b{display:block;font:700 27px Outfit;color:#fcd34d;margin-top:40px}img{width:500px;height:630px;object-fit:cover}</style>
-<div><h1>Estaciones de aprendizaje</h1><p>Guía, fichas en tres niveles y plantillas gratis para tu aula</p><b>CEIP La Arboleda · Murcia</b></div><img src="data:image/jpeg;base64,${dibujo}">`, { waitUntil: 'networkidle' });
+div{flex:1;padding:0 48px 0 72px}h1{font:900 78px/1.05 Outfit}p{font:700 33px/1.35 Nunito;color:#e0e7ff;margin-top:28px}b{display:block;font:700 27px Outfit;color:#fcd34d;margin-top:40px}img{width:500px;height:630px;object-fit:cover}.logo{width:104px;height:104px;margin-bottom:24px}</style>
+<div><img class="logo" src="${LOGO}"><h1>Estaciones de Aprendizaje</h1><p>Guía, fichas en tres niveles y plantillas gratis para tu aula</p><b>CEIP La Arboleda · Murcia</b></div><img src="data:image/jpeg;base64,${dibujo}">`, { waitUntil: 'networkidle' });
 await compartir.evaluate(() => document.fonts.ready);
 await compartir.screenshot({ path: salida(IMAGEN_COMPARTIR), type: 'jpeg', quality: 82 });
 console.log('Generado', IMAGEN_COMPARTIR);
+
+// Iconos de la web (fondo hasta el borde: cada dispositivo recorta las esquinas a su manera)
+const icono = await navegador.newPage();
+for (const lado of [192, 512]) {
+  await icono.setViewportSize({ width: lado, height: lado });
+  await icono.setContent(`<style>*{margin:0}img{display:block;width:${lado}px}</style><img src="${enDatos(logoSvg.replace(' rx="116"', ''))}">`);
+  await icono.screenshot({ path: salida(`/icon-${lado}.png`) });
+}
+
+// Logo con el nombre, para carteles y documentos: con texto oscuro (fondos claros) y con texto blanco (fondos oscuros)
+const conNombre = await navegador.newPage({ viewport: { width: 1200, height: 300 }, deviceScaleFactor: 2 });
+for (const [nombre, color, detalle] of [['logo-texto-oscuro', '#1e1b4b', '#4338ca'], ['logo-texto-blanco', '#ffffff', '#c7d2fe']]) {
+  await conNombre.setContent(`<!doctype html><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800&family=Outfit:wght@900&display=swap" rel="stylesheet">
+<style>*{margin:0}#l{display:inline-flex;align-items:center;gap:36px;padding:20px}img{width:220px}h1{font:900 76px/1.02 Outfit;letter-spacing:-1px;color:${color}}p{font:800 27px Nunito;margin-top:14px;color:${detalle}}</style>
+<div id="l"><img src="${LOGO}"><div><h1>Estaciones de<br>Aprendizaje</h1><p>CEIP La Arboleda · Infantil y primer ciclo</p></div></div>`, { waitUntil: 'networkidle' });
+  await conNombre.evaluate(() => document.fonts.ready);
+  await conNombre.locator('#l').screenshot({ path: fileURLToPath(new URL(`../logo/${nombre}.png`, import.meta.url)), omitBackground: true });
+}
+console.log('Generados los iconos y los logos con nombre (docs/logo)');
 await navegador.close();
