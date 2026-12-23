@@ -1,6 +1,6 @@
 // Datos generales de la web. Los usan las páginas, los PDF (docs/guia/generar.js) y la compilación (vite.config.js).
 // Si cambia la dirección de la web, cámbiala aquí y vuelve a generar los PDF.
-export const URL_WEB = 'https://web-estaciones-portfolio.vercel.app';
+export const URL_WEB = 'https://estacionesaprendizaje.vercel.app';
 export const CORREO_CONTACTO = 'estacionesaprendizaje@gmail.com';
 export const URL_LICENCIA = 'https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es';
 export const IMAGEN_COMPARTIR = '/compartir.jpg';
