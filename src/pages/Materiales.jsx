@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Reveal } from '../components/Reveal';
 import { useSearchParams } from 'react-router-dom';
-import { Search, Shapes, FileText, ChevronRight, HardDrive, FolderOpen, Loader2 } from 'lucide-react';
+import { Search, Shapes, FileText, ChevronRight, HardDrive, FolderOpen, Loader2, GraduationCap } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useData } from '../context/DataContext';
 import { COL_MATERIALES } from '../lib/appwrite';
@@ -10,7 +10,10 @@ import { FormularioAdmin, Campo, CampoArchivo, BotonNuevo, BotonesAdmin, inputCl
 import { SkeletonMaterial } from '../components/ui/Skeletons';
 import EstadoVacio from '../components/ui/EstadoVacio';
 import { NOMBRES_ESTACIONES as CATEGORIAS, getEstacion, nombreActual } from '../lib/estaciones';
+import { CURSOS, conCurso, unirCurso } from '../lib/cursos';
 import { cargarMaterialesDrive, materialesDriveGuardados, DRIVE_MATERIALES_URL } from '../lib/materialesDrive';
+
+const claseFiltro = (activo) => `flex items-center gap-1.5 px-3 py-1.5 rounded-lg whitespace-nowrap text-sm font-semibold transition-all ${activo ? 'bg-indigo-100 text-indigo-700 dark:bg-indigo-900/50 dark:text-indigo-300 ring-1 ring-inset ring-indigo-300 dark:ring-indigo-700' : 'bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700'}`;
 
 export default function Materiales() {
   const { isAdmin } = useAuth();
@@ -18,7 +21,9 @@ export default function Materiales() {
   const col = useColeccion({
     coleccion: COL_MATERIALES,
     setItems: setMateriales,
-    vacio: { titulo: '', categoria: CATEGORIAS[0], descripcion: '' },
+    vacio: { titulo: '', categoria: CATEGORIAS[0], cursos: [], descripcion: '' },
+    // El curso se guarda dentro de la descripción (ver lib/cursos.js)
+    aDocumento: ({ cursos, descripcion, ...datos }) => ({ ...datos, descripcion: unirCurso(descripcion, cursos) }),
     archivo: { url: 'archivoUrl', nombre: 'archivoNombre' },
     textos: {
       guardado: 'Material guardado correctamente',
@@ -33,11 +38,17 @@ export default function Materiales() {
   const [searchParams, setSearchParams] = useSearchParams();
   const estacionUrl = nombreActual(searchParams.get('estacion'));
   const filterCategoriaMaterial = CATEGORIAS.includes(estacionUrl) ? estacionUrl : 'Todas';
-  // Al cambiar de estación se quita el filtro de subcarpeta
-  const setFilterCategoriaMaterial = (cat) => setSearchParams(cat === 'Todas' ? {} : { estacion: cat }, { replace: true });
-  // Subcarpeta de Drive dentro de la estación elegida (?carpeta=…)
+  // Subcarpeta de Drive dentro de la estación elegida (?carpeta=…) y curso (?curso=…)
   const carpetaUrl = searchParams.get('carpeta') || '';
-  const setFiltroCarpeta = (carpeta) => setSearchParams(carpeta ? { estacion: filterCategoriaMaterial, carpeta } : { estacion: filterCategoriaMaterial }, { replace: true });
+  const cursoUrl = searchParams.get('curso') || '';
+  const cambiarFiltros = (cambios) => {
+    const nuevos = { estacion: searchParams.get('estacion'), carpeta: carpetaUrl, curso: cursoUrl, ...cambios };
+    setSearchParams(Object.fromEntries(Object.entries(nuevos).filter(([, v]) => v)), { replace: true });
+  };
+  // Al cambiar de estación se quita el filtro de subcarpeta
+  const setFilterCategoriaMaterial = (cat) => cambiarFiltros({ estacion: cat === 'Todas' ? '' : cat, carpeta: '' });
+  const setFiltroCarpeta = (carpeta) => cambiarFiltros({ carpeta });
+  const setFiltroCurso = (curso) => cambiarFiltros({ curso });
   const [visibleMateriales, setVisibleMateriales] = useState(6);
 
   // Materiales de la carpeta de Drive (si está configurada), junto a los subidos a la web
@@ -53,7 +64,7 @@ export default function Materiales() {
       .finally(() => { if (activo) setCargandoDrive(false); });
     return () => { activo = false; };
   }, []);
-  const todos = [...materiales.map(m => ({ ...m, categoria: nombreActual(m.categoria) })), ...materialesDrive].sort((a, b) => (b.$createdAt || '').localeCompare(a.$createdAt || ''));
+  const todos = [...materiales.map(m => ({ ...m, categoria: nombreActual(m.categoria) })), ...materialesDrive].map(conCurso).sort((a, b) => (b.$createdAt || '').localeCompare(a.$createdAt || ''));
 
   const getCategoryIcon = (cat) => {
     const est = getEstacion(cat);
@@ -68,12 +79,18 @@ export default function Materiales() {
       .sort((a, b) => a.localeCompare(b, 'es', { numeric: true }));
   const filtroCarpeta = carpetasEstacion.includes(carpetaUrl) ? carpetaUrl : '';
 
+  // Solo se ofrecen los cursos que tienen algún material
+  const cursosConMateriales = CURSOS.filter(c => todos.some(m => m.cursos.includes(c)));
+  const filtroCurso = cursosConMateriales.includes(cursoUrl) ? cursoUrl : '';
+  const sinCurso = todos.filter(m => m.cursos.length === 0).length;
+
   const filteredMateriales = todos.filter(m => {
     const q = searchTermMaterial.toLowerCase();
     const s = [m.titulo, m.descripcion, m.ruta].some(t => (t || '').toLowerCase().includes(q));
     const c = filterCategoriaMaterial === 'Todas' || m.categoria === filterCategoriaMaterial;
     const sub = !filtroCarpeta || m.subcarpeta === filtroCarpeta;
-    return s && c && sub;
+    const cur = !filtroCurso || m.cursos.includes(filtroCurso);
+    return s && c && sub && cur;
   });
 
   return (
@@ -104,11 +121,20 @@ export default function Materiales() {
             ))}
           </div>
         </div>
+        {cursosConMateriales.length > 0 && (
+          <div role="group" aria-label="Curso" className="flex gap-2 overflow-x-auto pt-3 mt-3 border-t border-slate-100 dark:border-slate-800 scrollbar-hide">
+            {[['', 'Todos los cursos'], ...cursosConMateriales.map(c => [c, c])].map(([valor, texto]) => (
+              <button key={valor || 'todos'} type="button" aria-pressed={filtroCurso === valor} onClick={() => setFiltroCurso(valor)} className={claseFiltro(filtroCurso === valor)}>
+                {valor && <GraduationCap className="w-4 h-4" />} {texto}
+              </button>
+            ))}
+          </div>
+        )}
         {carpetasEstacion.length > 0 && (
           <div role="group" aria-label={`Carpetas de ${filterCategoriaMaterial}`} className="flex gap-2 overflow-x-auto pt-3 mt-3 border-t border-slate-100 dark:border-slate-800 scrollbar-hide">
             {[['', 'Todas las carpetas'], ...carpetasEstacion.map(c => [c, c])].map(([valor, texto]) => (
               <button key={valor || 'todas'} type="button" aria-pressed={filtroCarpeta === valor} onClick={() => setFiltroCarpeta(valor)}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg whitespace-nowrap text-sm font-semibold transition-all ${filtroCarpeta === valor ? 'bg-indigo-100 text-indigo-700 dark:bg-indigo-900/50 dark:text-indigo-300 ring-1 ring-indigo-300 dark:ring-indigo-700' : 'bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700'}`}>
+                className={claseFiltro(filtroCarpeta === valor)}>
                 {valor && <FolderOpen className="w-4 h-4" />} {texto}
               </button>
             ))}
@@ -127,6 +153,18 @@ export default function Materiales() {
               {CATEGORIAS.map(c => <option key={c}>{c}</option>)}
             </select>
           </Campo>
+          <fieldset className="md:col-span-2">
+            <legend className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1">Curso</legend>
+            <div className="flex flex-wrap gap-x-6 gap-y-2">
+              {CURSOS.map(c => (
+                <label key={c} className="inline-flex items-center gap-2 py-1 text-slate-700 dark:text-slate-300">
+                  <input type="checkbox" checked={col.formData.cursos.includes(c)} className="w-5 h-5 accent-indigo-600"
+                    onChange={e => col.setCampo('cursos', e.target.checked ? [...col.formData.cursos, c] : col.formData.cursos.filter(x => x !== c))} />
+                  {c}
+                </label>
+              ))}
+            </div>
+          </fieldset>
           <Campo label="Descripción de uso" className="md:col-span-2">
             <textarea required rows="3" value={col.formData.descripcion} onChange={e => col.setCampo('descripcion', e.target.value)} className={inputClass}></textarea>
           </Campo>
@@ -139,6 +177,10 @@ export default function Materiales() {
           <Loader2 className="w-4 h-4 animate-spin" />
           {materialesDrive.length ? 'Actualizando los materiales de Drive…' : 'Cargando los materiales de Drive…'}
         </p>
+      )}
+
+      {isAdmin && !col.showForm && sinCurso > 0 && (
+        <p className="text-left text-sm text-slate-600 dark:text-slate-400">{sinCurso === 1 ? 'Hay 1 material sin curso, que' : `Hay ${sinCurso} materiales sin curso, que`} no {sinCurso === 1 ? 'aparece' : 'aparecen'} al filtrar por curso. En los subidos a la web, edítalos y márcalo. En los de Drive, escribe «Curso: 2.º de Primaria» al final de la descripción del archivo. Este aviso solo lo ven los docentes.</p>
       )}
 
       {isAdmin && errorDrive && DRIVE_MATERIALES_URL && (
@@ -158,7 +200,7 @@ export default function Materiales() {
         <div className="text-center py-12 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
           <Search className="w-10 h-10 text-slate-300 mx-auto mb-3" />
           <p className="text-center text-slate-500 font-medium">No se encontraron materiales.</p>
-          <button onClick={() => { setSearchTermMaterial(''); setFilterCategoriaMaterial('Todas'); }} type="button" className="mt-4 text-indigo-600 font-bold text-sm hover:underline">Limpiar filtros</button>
+          <button onClick={() => { setSearchTermMaterial(''); setSearchParams({}, { replace: true }); }} type="button" className="mt-4 text-indigo-600 font-bold text-sm hover:underline">Limpiar filtros</button>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -183,6 +225,7 @@ export default function Materiales() {
                     </button>
                   )}
                   <h2 className="text-xl font-bold text-slate-800 dark:text-white mb-2 pr-12 lg:pr-0">{mat.titulo}</h2>
+                  {mat.cursos.length > 0 && <p className="flex items-center gap-1.5 text-left text-xs font-bold text-slate-600 dark:text-slate-300 mb-2"><GraduationCap className="w-4 h-4 shrink-0" /> {mat.cursos.join(' · ')}</p>}
                   <p className="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-3">{mat.descripcion}</p>
                   {mat.archivoUrl && (
                     <a href={mat.archivoUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm font-bold text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-300 w-fit bg-indigo-50 dark:bg-indigo-900/40 px-3 py-1.5 rounded-lg transition-colors mt-auto">

@@ -109,3 +109,13 @@ También funciona con una **unidad compartida** de Google Workspace (el ID se co
 - **Comprobar lo que recibe la web:** abre la URL `/exec` en una ventana de incógnito. Debe mostrar un texto que empieza por `{"actualizado":` con la lista de materiales. Si pide iniciar sesión, la implementación no está en «Cualquier usuario».
 - **Aparece en «General» y no en su estación:** revisa el nombre de la subcarpeta.
 - **El docente ve el aviso «No se han podido cargar los materiales de la carpeta de Drive»:** revisa que la implementación esté en «Cualquier usuario» y que la URL de Vercel termine en `/exec`.
+
+## Indicar el curso
+
+La web reconoce el curso de cada archivo para el filtro «Infantil / 1.º de Primaria / 2.º de Primaria». Basta con una de estas opciones:
+
+- **Subcarpeta** dentro de la estación con el nombre del curso: `Infantil`, `1.º` o `2.º de Primaria`.
+- **Nombre del archivo** con el curso completo: `Sumas 2.º de Primaria`.
+- **Descripción del archivo** (en Drive: Detalles → Descripción), con una última línea como `Curso: 1.º, 2.º`. Esta tiene prioridad sobre las otras dos y no se muestra en la web.
+
+No hace falta cambiar el script.
