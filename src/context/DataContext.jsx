@@ -1,12 +1,10 @@
 import React, { createContext, useContext, useState, useEffect, useRef } from 'react';
-import { listAllDocuments, client, APPWRITE_DB, COL_MATERIALES, COL_EVALUACION, COL_FAMILIAS, COL_GALERIA, COL_TRAYECTORIA, COL_EVENTOS } from '../lib/appwrite';
+import { listAllDocuments, client, APPWRITE_DB, COL_MATERIALES, COL_EVALUACION, COL_FAMILIAS, COL_GALERIA, COL_TRAYECTORIA } from '../lib/appwrite';
 import { Query } from 'appwrite';
 import { useToast } from './ToastContext';
 import { useAuth } from './AuthContext';
 
 const DataContext = createContext();
-
-export const porFecha = (a, b) => (a.fecha || '').localeCompare(b.fecha || '');
 
 export const DataProvider = ({ children }) => {
   const { addToast } = useToast();
@@ -20,7 +18,6 @@ export const DataProvider = ({ children }) => {
   const [comunicados, setComunicados] = useState([]);
   const [fotos, setFotos] = useState([]);
   const [trayectoria, setTrayectoria] = useState([]);
-  const [eventos, setEventos] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
@@ -32,7 +29,6 @@ export const DataProvider = ({ children }) => {
       { id: COL_FAMILIAS, nombre: 'Familias',    set: setComunicados, queries: recientes, aviso: '⚠️ Nuevo aviso a las familias', avisoTambienAdmin: true },
       { id: COL_GALERIA, nombre: 'Galería',     set: setFotos,       queries: recientes, aviso: 'Nueva foto en la galería' },
       { id: COL_TRAYECTORIA, nombre: 'Trayectoria', set: setTrayectoria, queries: recientes },
-      { id: COL_EVENTOS, nombre: 'Calendario',     set: setEventos,     queries: [Query.orderAsc('fecha')], aviso: 'Nuevo evento en el calendario', ordenar: porFecha },
     ];
 
     // Cada sección se carga por separado: si una falla, las demás se muestran igualmente
@@ -62,14 +58,11 @@ export const DataProvider = ({ children }) => {
         if (tipo === 'create') {
           c.set(prev => {
             if (prev.some(x => x.$id === payload.$id)) return prev;
-            return c.ordenar ? [...prev, payload].sort(c.ordenar) : [payload, ...prev];
+            return [payload, ...prev];
           });
           if (c.aviso && (c.avisoTambienAdmin || !isAdminRef.current)) addToast(c.aviso);
         } else if (tipo === 'update') {
-          c.set(prev => {
-            const lista = prev.map(x => x.$id === payload.$id ? payload : x);
-            return c.ordenar ? lista.sort(c.ordenar) : lista;
-          });
+          c.set(prev => prev.map(x => x.$id === payload.$id ? payload : x));
         } else if (tipo === 'delete') {
           c.set(prev => prev.filter(x => x.$id !== payload.$id));
         }
@@ -84,7 +77,6 @@ export const DataProvider = ({ children }) => {
     comunicados, setComunicados,
     fotos, setFotos,
     trayectoria, setTrayectoria,
-    eventos, setEventos,
     isLoading,
   };
 

@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Backpack, ArrowRight } from 'lucide-react';
 
-// Invitación a la guía para docentes (Inicio y Método)
+// Invitación a la guía para docentes (página Método)
 export default function EnlaceLlevatelo() {
   return (
     <Link to="/llevatelo" className="group flex flex-col sm:flex-row sm:items-center gap-5 p-6 sm:p-8 rounded-3xl bg-indigo-900 text-white hover:bg-indigo-800 transition-colors">
