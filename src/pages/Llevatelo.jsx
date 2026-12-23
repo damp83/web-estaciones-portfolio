@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Reveal } from '../components/Reveal';
-import { Backpack, Download, Clock, Lightbulb, Printer, Mail, Check } from 'lucide-react';
+import { Backpack, Download, Clock, Timer, Lightbulb, Printer, Mail, Check } from 'lucide-react';
 import CompartirFamilias from '../components/ui/CompartirFamilias';
 import { getEstacion } from '../lib/estaciones';
 import { PASOS, HORARIOS, EJEMPLOS, EXPLICACION_NIVELES, CONSEJOS, PLANTILLAS, PDF_GUIA, PDF_PLANTILLAS, PDF_TARJETAS_NIVELES, ZIP_EJEMPLOS, AUTORIA } from '../lib/guiaAula';
@@ -50,6 +50,7 @@ export default function Llevatelo() {
               </div>
             ))}
           </div>
+          <p className="mt-5 text-left"><Link to="/temporizador" className="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-bold text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-900/40 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition-colors"><Timer className="w-5 h-5" /> Proyectar el temporizador de rotaciones</Link></p>
         </section>
       </Reveal>
 

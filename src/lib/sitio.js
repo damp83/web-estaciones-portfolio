@@ -12,6 +12,7 @@ export const PAGINAS = {
   '/metodologia': { titulo: 'Cómo trabajamos por estaciones · CEIP La Arboleda', descripcion: 'Cinco estaciones, equipos heterogéneos y tres niveles: así se organiza el aula y así se relaciona con el currículo.' },
   '/llevatelo': { titulo: 'Llévatelo a tu aula: estaciones de aprendizaje', descripcion: 'Descarga gratis la guía, las plantillas y una tarea completa de cada estación, con fichas Semilla, Brote y Árbol.' },
   '/materiales': { titulo: 'Materiales por estaciones · CEIP La Arboleda', descripcion: 'Recursos para lecto-escritura, lógico-matemática, Mentalandia, Sabiómetro y juegos de mesa.' },
+  '/temporizador': { titulo: 'Temporizador de rotaciones para el aula', descripcion: 'Temporizador para proyectar en la pizarra: encadena los turnos, avisa para recoger y muestra a qué estación va cada equipo.' },
   '/evaluacion': { titulo: 'Evaluación en las estaciones · CEIP La Arboleda', descripcion: 'Rúbricas y registros para seguir el progreso de cada alumno.' },
   '/galeria': { titulo: 'Galería · CEIP La Arboleda', descripcion: 'El trabajo por estaciones en imágenes.', indexar: false },
   '/trayectoria': { titulo: 'Quiénes somos · Estaciones de aprendizaje', descripcion: 'Los docentes que hacen posible el proyecto de estaciones del CEIP La Arboleda (Murcia).' },

@@ -6,13 +6,11 @@ import { ThemeProvider } from './context/ThemeContext';
 import { ToastProvider } from './context/ToastContext';
 import { AuthProvider } from './context/AuthContext';
 import { DataProvider } from './context/DataContext';
-import { PresentationProvider, usePresentation } from './context/PresentationContext';
 
 // Components Core
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import LoginModal from './components/ui/LoginModal';
-import PresentationOverlay from './components/ui/PresentationOverlay';
 import { Loader2 } from 'lucide-react';
 import { PAGINAS } from './lib/sitio';
 import { cargarMaterialesDrive } from './lib/materialesDrive';
@@ -29,6 +27,7 @@ const Evaluacion = lazy(() => import('./pages/Evaluacion'));
 const Familias = lazy(() => import('./pages/Familias'));
 const Galeria = lazy(() => import('./pages/Galeria'));
 const Llevatelo = lazy(() => import('./pages/Llevatelo'));
+const Temporizador = lazy(() => import('./pages/Temporizador'));
 const Privacidad = lazy(() => import('./pages/Privacidad'));
 
 // Elegant Lazy Loading Fallback
@@ -69,6 +68,7 @@ const AnimatedRoutes = () => {
           <Route path="/familias" element={<Familias />} />
           <Route path="/galeria" element={<Galeria />} />
           <Route path="/llevatelo" element={<Llevatelo />} />
+          <Route path="/temporizador" element={<Temporizador />} />
           <Route path="/privacidad" element={<Privacidad />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
@@ -78,20 +78,18 @@ const AnimatedRoutes = () => {
 };
 
 function AppContent() {
-  const { isPresenting } = usePresentation();
 
   return (
-    <div className={`min-h-screen font-sans transition-colors duration-500 antialiased selection:bg-indigo-500/30 overflow-x-hidden relative flex flex-col ${isPresenting ? 'bg-[#05070A]' : 'bg-mesh-light'}`}>
+    <div className="min-h-screen font-sans transition-colors duration-500 antialiased selection:bg-indigo-500/30 overflow-x-hidden relative flex flex-col bg-mesh-light">
       <a href="#contenido" className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[300] focus:px-4 focus:py-2 focus:rounded-xl focus:bg-indigo-600 focus:text-white focus:font-bold focus:shadow-lg">Saltar al contenido</a>
       <Navbar />
       
-      <main id="contenido" tabIndex={-1} className={`focus:outline-none flex-1 w-full transition-all duration-700 mx-auto px-4 sm:px-6 lg:px-8 flex flex-col ${isPresenting ? 'py-0 max-w-none' : 'py-8 md:py-16 max-w-7xl'}`}>
+      <main id="contenido" tabIndex={-1} className="focus:outline-none flex-1 w-full transition-all duration-700 mx-auto px-4 sm:px-6 lg:px-8 flex flex-col py-8 md:py-16 max-w-7xl">
         <AnimatedRoutes />
       </main>
 
-      {!isPresenting && <Footer />}
+      <Footer />
       <LoginModal />
-      <PresentationOverlay />
     </div>
   );
 }
@@ -102,11 +100,9 @@ export default function App() {
       <AuthProvider>
         <ToastProvider>
           <DataProvider>
-            <PresentationProvider>
               <Router>
                  <AppContent />
               </Router>
-            </PresentationProvider>
           </DataProvider>
         </ToastProvider>
       </AuthProvider>
