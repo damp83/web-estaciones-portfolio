@@ -13,10 +13,9 @@ import { useToast } from '../context/ToastContext';
  * @param {Function} [opciones.aFormulario] Convierte un documento en valores del formulario.
  * @param {Function} [opciones.aDocumento]  Convierte los valores del formulario en el documento a guardar.
  * @param {object}   [opciones.archivo]   { url, nombre?, obligatorio? }: campos donde se guarda el archivo adjunto.
- * @param {Function} [opciones.ordenar]   Comparador para mantener la lista ordenada (por defecto, lo nuevo primero).
  * @param {object}   opciones.textos      { guardado, eliminado, confirmar, error }.
  */
-export function useColeccion({ coleccion, setItems, vacio, aFormulario, aDocumento, archivo: campoArchivo, ordenar, textos }) {
+export function useColeccion({ coleccion, setItems, vacio, aFormulario, aDocumento, archivo: campoArchivo, textos }) {
   const { addToast, setConfirmDialog } = useToast();
   const [showForm, setShowForm] = useState(false);
   const [editItem, setEditItem] = useState(null);
@@ -56,15 +55,12 @@ export function useColeccion({ coleccion, setItems, vacio, aFormulario, aDocumen
         // Si se ha sustituido el archivo, borra el anterior para no dejarlo huérfano
         const anterior = campoArchivo && editItem[campoArchivo.url];
         if (nuevaUrl && anterior && anterior !== nuevaUrl) await deleteFileFromUrl(anterior);
-        setItems(prev => {
-          const lista = prev.map(x => x.$id === actualizado.$id ? actualizado : x);
-          return ordenar ? lista.sort(ordenar) : lista;
-        });
+        setItems(prev => prev.map(x => x.$id === actualizado.$id ? actualizado : x));
       } else {
         const creado = await databases.createDocument(APPWRITE_DB, coleccion, ID.unique(), data);
         setItems(prev => {
           if (prev.some(x => x.$id === creado.$id)) return prev; // ya llegó por tiempo real
-          return ordenar ? [...prev, creado].sort(ordenar) : [creado, ...prev];
+          return [creado, ...prev];
         });
       }
       cerrar();

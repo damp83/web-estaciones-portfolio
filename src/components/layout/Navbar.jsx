@@ -1,12 +1,22 @@
 import React, { useState, useEffect } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
 import { 
-  Home, BookOpen, Shapes, LineChart, Calendar, MessageCircle, Camera, Briefcase,
+  Home, BookOpen, Shapes, LineChart, Camera, Briefcase,
   Star, Sun, Moon, Lock, Unlock, Menu, X, Monitor, Type, Backpack
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
 import { usePresentation } from '../../context/PresentationContext';
+
+const ENLACES = [
+  { to: '/', label: 'Inicio', icon: Home },
+  { to: '/trayectoria', label: 'Trayectoria', icon: Briefcase },
+  { to: '/metodologia', label: 'Método', icon: BookOpen },
+  { to: '/llevatelo', label: 'Llévatelo a tu aula', corto: 'Llévatelo', icon: Backpack },
+  { to: '/materiales', label: 'Materiales', icon: Shapes },
+  { to: '/evaluacion', label: 'Evaluación', icon: LineChart },
+  { to: '/galeria', label: 'Galería', icon: Camera },
+];
 
 const NavItem = ({ to, label, icon: Icon, onClick }) => (
   <NavLink
@@ -79,7 +89,7 @@ export default function Navbar() {
                       <Lock className="w-5 h-5 sm:w-4 sm:h-4" /> <span className="hidden sm:inline text-sm">Acceso</span>
                     </button>
                  )}
-                 <button onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} aria-label="Menú" aria-expanded={isMobileMenuOpen} className="md:hidden p-2 text-slate-600 dark:text-slate-300 hover:bg-black/5 dark:hover:bg-white/5 rounded-xl ml-1 transition-colors">
+                 <button onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} aria-label="Menú" aria-expanded={isMobileMenuOpen} className="lg:hidden p-2 text-slate-600 dark:text-slate-300 hover:bg-black/5 dark:hover:bg-white/5 rounded-xl ml-1 transition-colors">
                     {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
                  </button>
               </div>
@@ -87,37 +97,22 @@ export default function Navbar() {
           </header>
 
           {/* Modern Floating Pill Navigation (Desktop) */}
-          <div className="hidden md:flex justify-center sticky top-6 z-[60] px-4 transition-all duration-500 pointer-events-none mb-4">
+          <div className="hidden lg:flex justify-center sticky top-6 z-[60] px-4 transition-all duration-500 pointer-events-none mb-4">
             <nav className={`pointer-events-auto flex items-center gap-1.5 p-1.5 rounded-2xl transition-all duration-300 ${scrolled ? 'glass-pill scale-95 origin-top' : 'bg-white/40 dark:bg-slate-900/40 backdrop-blur-md shadow-sm border border-slate-200/50 dark:border-slate-800/50'}`}>
-               <NavItem to="/" label="Inicio" icon={Home} />
-               <NavItem to="/trayectoria" label="Trayectoria" icon={Briefcase} />
-               <NavItem to="/metodologia" label="Método" icon={BookOpen} />
-               <NavItem to="/materiales" label="Materiales" icon={Shapes} />
-               <NavItem to="/evaluacion" label="Evaluación" icon={LineChart} />
-               <NavItem to="/calendario" label="Calendario" icon={Calendar} />
-               <NavItem to="/familias" label="Familias" icon={MessageCircle} />
-               <NavItem to="/galeria" label="Galería" icon={Camera} />
+               {ENLACES.map(e => <NavItem key={e.to} to={e.to} label={e.corto || e.label} icon={e.icon} />)}
             </nav>
           </div>
 
           {/* Mobile Menu Overlay */}
           {isMobileMenuOpen && (
-            <div className="md:hidden fixed inset-0 z-[100] bg-slate-900/20 backdrop-blur-sm dark:bg-black/40" onClick={() => setIsMobileMenuOpen(false)}>
+            <div className="lg:hidden fixed inset-0 z-[100] bg-slate-900/20 backdrop-blur-sm dark:bg-black/40" onClick={() => setIsMobileMenuOpen(false)}>
               <div className="absolute top-0 right-0 w-64 h-full bg-white dark:bg-slate-900 shadow-2xl p-6 transform transition-transform animate-in slide-in-from-right-8" onClick={e => e.stopPropagation()}>
                 <div className="flex justify-between items-center mb-8">
                   <span className="font-bold text-slate-800 dark:text-white">Menú</span>
                   <button onClick={() => setIsMobileMenuOpen(false)} aria-label="Cerrar menú" className="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500"><X className="w-5 h-5"/></button>
                 </div>
                 <div className="flex flex-col gap-2">
-                  <NavItem to="/" label="Inicio" icon={Home} />
-                  <NavItem to="/trayectoria" label="Trayectoria" icon={Briefcase} />
-                  <NavItem to="/metodologia" label="Método" icon={BookOpen} />
-                  <NavItem to="/materiales" label="Materiales" icon={Shapes} />
-                  <NavItem to="/evaluacion" label="Evaluación" icon={LineChart} />
-                  <NavItem to="/calendario" label="Calendario" icon={Calendar} />
-                  <NavItem to="/familias" label="Familias" icon={MessageCircle} />
-                  <NavItem to="/galeria" label="Galería" icon={Camera} />
-                  <NavItem to="/llevatelo" label="Llévatelo a tu aula" icon={Backpack} />
+                  {ENLACES.map(e => <NavItem key={e.to} {...e} />)}
                 </div>
                 <button onClick={() => setTextoGrande(!textoGrande)} aria-pressed={textoGrande} className={`mt-6 w-full flex items-center gap-2 px-3 py-2 rounded-xl font-bold text-sm border transition-colors ${textoGrande ? 'text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-900/30 border-indigo-200 dark:border-indigo-800' : 'text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'}`}>
                   <Type className="w-4 h-4" /> {textoGrande ? 'Texto normal' : 'Texto más grande'}

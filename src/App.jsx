@@ -1,5 +1,5 @@
-import React, { Suspense, lazy, useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import React, { Suspense, lazy, useEffect, useLayoutEffect } from 'react';
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation, useNavigationType } from 'react-router-dom';
 
 // Providers
 import { ThemeProvider } from './context/ThemeContext';
@@ -29,7 +29,6 @@ const Trayectoria = lazy(() => import('./pages/Trayectoria'));
 const Metodologia = lazy(() => import('./pages/Metodologia'));
 const Materiales = lazy(() => import('./pages/Materiales'));
 const Evaluacion = lazy(() => import('./pages/Evaluacion'));
-const Calendario = lazy(() => import('./pages/Calendario'));
 const Familias = lazy(() => import('./pages/Familias'));
 const Galeria = lazy(() => import('./pages/Galeria'));
 const Llevatelo = lazy(() => import('./pages/Llevatelo'));
@@ -49,6 +48,12 @@ const LoadingFallback = () => (
 // Animated Route Wrapper
 const AnimatedRoutes = () => {
   const location = useLocation();
+  const tipoNavegacion = useNavigationType();
+
+  // Cada página nueva empieza por arriba; con «Atrás» el navegador recupera la posición
+  useLayoutEffect(() => {
+    if (tipoNavegacion !== 'POP') window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [location.pathname]);
   
   return (
     <div key={location.pathname} className="w-full relative z-10 animate-in fade-in slide-in-from-bottom-4 duration-300 ease-out">
@@ -59,7 +64,6 @@ const AnimatedRoutes = () => {
           <Route path="/metodologia" element={<Metodologia />} />
           <Route path="/materiales" element={<Materiales />} />
           <Route path="/evaluacion" element={<Evaluacion />} />
-          <Route path="/calendario" element={<Calendario />} />
           <Route path="/familias" element={<Familias />} />
           <Route path="/galeria" element={<Galeria />} />
           <Route path="/llevatelo" element={<Llevatelo />} />

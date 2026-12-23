@@ -5,10 +5,8 @@ export const APPWRITE_PROJECT  = import.meta.env.VITE_APPWRITE_PROJECT;
 export const APPWRITE_DB       = import.meta.env.VITE_APPWRITE_DB;
 export const COL_MATERIALES    = import.meta.env.VITE_COL_MATERIALES;
 export const COL_EVALUACION    = import.meta.env.VITE_COL_EVALUACION;
-export const COL_FAMILIAS      = import.meta.env.VITE_COL_FAMILIAS;
 export const COL_GALERIA       = import.meta.env.VITE_COL_GALERIA;
 export const COL_TRAYECTORIA   = import.meta.env.VITE_COL_TRAYECTORIA;
-export const COL_EVENTOS       = import.meta.env.VITE_COL_EVENTOS;
 export const APPWRITE_BUCKET   = import.meta.env.VITE_APPWRITE_BUCKET;
 export const ADMIN_USER_ID     = import.meta.env.VITE_ADMIN_USER_ID;
 // Equipo de Appwrite con el profesorado que puede editar (opcional)

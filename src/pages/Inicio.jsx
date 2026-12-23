@@ -1,28 +1,15 @@
 import React from 'react';
-import EnlaceLlevatelo from '../components/ui/EnlaceLlevatelo';
 import { Reveal } from '../components/Reveal';
-import { Users, Heart, Puzzle, ArrowRight, Sparkles, CalendarDays, Camera } from 'lucide-react';
+import { Users, Heart, Puzzle, Sparkles, Camera, Backpack, ArrowRight } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useData } from '../context/DataContext';
-import { useNavigate, Link } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { ESTACIONES } from '../lib/estaciones';
 import { getOptimizedUrl } from '../lib/appwrite';
 
-const hoyLocal = () => {
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-};
-const fechaCorta = (iso) => {
-  const [y, m, d] = iso.split('-').map(Number);
-  return new Intl.DateTimeFormat('es-ES', { weekday: 'short', day: 'numeric', month: 'short' }).format(new Date(y, m - 1, d));
-};
-
 export default function Inicio() {
   const { isAdmin, user } = useAuth();
-  const { eventos, fotos } = useData();
-  const navigate = useNavigate();
-  const hoy = hoyLocal();
-  const proximos = eventos.filter(e => e.fecha && e.fecha >= hoy).slice(0, 3);
+  const { fotos } = useData();
   const ultimasFotos = fotos.slice(0, 4);
 
   return (
@@ -53,13 +40,13 @@ export default function Inicio() {
                 Bienvenidos al cuaderno de bitácora de mi aula. Un espacio donde transformamos el aprendizaje para que ningún niño se quede atrás y cada uno encuentre su camino al éxito en Educación Infantil y en el Primer Ciclo de Primaria.
               </p>
               
-              <div className="flex flex-col sm:flex-row items-center gap-4 pt-4 mx-auto lg:mx-0">
-                <button onClick={() => navigate('/metodologia')} className="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-600 dark:hover:bg-indigo-700 text-white font-bold py-4 px-8 rounded-2xl transition-all shadow-xl shadow-indigo-600/30 hover:shadow-indigo-600/50 flex items-center justify-center gap-3 group transform hover:-translate-y-1 text-lg">
-                  <Sparkles className="w-5 h-5 text-indigo-200 group-hover:animate-pulse" /> Descubrir Proyecto
-                </button>
-                <button onClick={() => window.scrollTo({ top: document.getElementById('pilares').offsetTop - 100, behavior: 'smooth' })} className="w-full sm:w-auto bg-white/50 dark:bg-slate-800/50 hover:bg-white dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold py-4 px-8 rounded-2xl transition-all border border-slate-200 dark:border-slate-700 shadow-sm flex items-center justify-center gap-2 group hover:-translate-y-1 text-lg backdrop-blur-md">
-                  Ver pilares <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                </button>
+              <div className="flex flex-col sm:flex-row items-center gap-4 pt-4 mx-auto lg:mx-0 w-full sm:w-auto">
+                <Link to="/llevatelo" className="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-4 px-6 rounded-2xl transition-all shadow-xl shadow-indigo-600/30 hover:shadow-indigo-600/50 flex items-center justify-center gap-3 hover:-translate-y-1 text-lg">
+                  <Backpack className="w-5 h-5" /> Llévatelo a tu aula
+                </Link>
+                <Link to="/metodologia" className="w-full sm:w-auto bg-white/50 dark:bg-slate-800/50 hover:bg-white dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold py-4 px-6 rounded-2xl transition-all border border-slate-200 dark:border-slate-700 shadow-sm flex items-center justify-center gap-2 group hover:-translate-y-1 text-lg backdrop-blur-md">
+                  Conocer el método <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                </Link>
               </div>
             </div>
 
@@ -77,7 +64,7 @@ export default function Inicio() {
 
       {/* Pilares Section with Glassmorphism */}
       <Reveal delay={0.2}>
-        <div id="pilares" className="pt-8">
+        <div className="pt-8">
           <div className="text-center mb-12">
             <h3 className="text-3xl font-black text-slate-800 dark:text-white mb-4">La Base de Nuestra Aula</h3>
             <p className="text-center text-slate-500 text-lg font-medium mx-auto max-w-2xl">Tres pilares fundamentales sobre los que construimos la experiencia de aprendizaje diaria.</p>
@@ -135,54 +122,29 @@ export default function Inicio() {
         </section>
       </Reveal>
 
-      {/* Novedades: solo aparece si hay próximos eventos o fotos */}
-      {(proximos.length > 0 || ultimasFotos.length > 0) && (
+      {/* Novedades: solo aparece si hay fotos */}
+      {ultimasFotos.length > 0 && (
         <Reveal delay={0.2}>
           <section aria-labelledby="titulo-novedades">
             <h3 id="titulo-novedades" className="text-3xl font-black text-slate-800 dark:text-white mb-8 text-center">Novedades del Aula</h3>
-            <div className={`grid grid-cols-1 gap-6 ${proximos.length > 0 && ultimasFotos.length > 0 ? 'lg:grid-cols-2' : 'max-w-3xl mx-auto'}`}>
-              {proximos.length > 0 && (
-                <div className="glass-panel p-6 rounded-3xl">
-                  <div className="flex items-center justify-between mb-4">
-                    <h4 className="flex items-center gap-2 font-extrabold text-lg text-slate-800 dark:text-white"><CalendarDays className="w-5 h-5 text-indigo-500" /> Próximos eventos</h4>
-                    <Link to="/calendario" className="text-sm font-bold text-indigo-600 dark:text-indigo-400 hover:underline">Ver calendario</Link>
-                  </div>
-                  <ul className="space-y-3">
-                    {proximos.map(ev => (
-                      <li key={ev.$id} className="flex items-center gap-3 p-3 rounded-2xl bg-white/70 dark:bg-slate-800/50">
-                        <span className="shrink-0 text-xs font-bold uppercase tracking-wide text-indigo-600 dark:text-indigo-400 w-24">{ev.fecha === hoy ? 'Hoy' : fechaCorta(ev.fecha)}</span>
-                        <span className="min-w-0">
-                          <span className="block font-bold text-slate-800 dark:text-white truncate">{ev.titulo}</span>
-                          <span className="block text-xs text-slate-500 dark:text-slate-400">{ev.tipo}</span>
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
+            <div className="max-w-3xl mx-auto">
+              <div className="glass-panel p-6 rounded-3xl">
+                <div className="flex items-center justify-between mb-4">
+                  <h4 className="flex items-center gap-2 font-extrabold text-lg text-slate-800 dark:text-white"><Camera className="w-5 h-5 text-indigo-500" /> Últimas fotos</h4>
+                  <Link to="/galeria" className="text-sm font-bold text-indigo-600 dark:text-indigo-400 hover:underline">Ver galería</Link>
                 </div>
-              )}
-              {ultimasFotos.length > 0 && (
-                <div className="glass-panel p-6 rounded-3xl">
-                  <div className="flex items-center justify-between mb-4">
-                    <h4 className="flex items-center gap-2 font-extrabold text-lg text-slate-800 dark:text-white"><Camera className="w-5 h-5 text-indigo-500" /> Últimas fotos</h4>
-                    <Link to="/galeria" className="text-sm font-bold text-indigo-600 dark:text-indigo-400 hover:underline">Ver galería</Link>
-                  </div>
-                  <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4 gap-3">
-                    {ultimasFotos.map(foto => (
-                      <Link key={foto.$id} to="/galeria" className="block aspect-square rounded-2xl overflow-hidden bg-slate-200 dark:bg-slate-800">
-                        <img loading="lazy" src={getOptimizedUrl(foto.imagenUrl, 300)} onError={(e) => { if (e.currentTarget.src !== foto.imagenUrl) e.currentTarget.src = foto.imagenUrl; }} alt={foto.titulo || 'Foto del aula'} className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
-                      </Link>
-                    ))}
-                  </div>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                  {ultimasFotos.map(foto => (
+                    <Link key={foto.$id} to="/galeria" className="block aspect-square rounded-2xl overflow-hidden bg-slate-200 dark:bg-slate-800">
+                      <img loading="lazy" src={getOptimizedUrl(foto.imagenUrl, 300)} onError={(e) => { if (e.currentTarget.src !== foto.imagenUrl) e.currentTarget.src = foto.imagenUrl; }} alt={foto.titulo || 'Foto del aula'} className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+                    </Link>
+                  ))}
                 </div>
-              )}
+              </div>
             </div>
           </section>
         </Reveal>
       )}
-
-      <Reveal delay={0.2}>
-        <EnlaceLlevatelo />
-      </Reveal>
 
       <Reveal delay={0.3}>
         <section className="pt-16 lg:pt-24 border-t border-slate-200 dark:border-slate-800">
