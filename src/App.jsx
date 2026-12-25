@@ -27,6 +27,7 @@ const Evaluacion = lazy(() => import('./pages/Evaluacion'));
 const Familias = lazy(() => import('./pages/Familias'));
 const Galeria = lazy(() => import('./pages/Galeria'));
 const Llevatelo = lazy(() => import('./pages/Llevatelo'));
+const Tarea = lazy(() => import('./pages/Tarea'));
 const Temporizador = lazy(() => import('./pages/Temporizador'));
 const Privacidad = lazy(() => import('./pages/Privacidad'));
 
@@ -68,6 +69,7 @@ const AnimatedRoutes = () => {
           <Route path="/familias" element={<Familias />} />
           <Route path="/galeria" element={<Galeria />} />
           <Route path="/llevatelo" element={<Llevatelo />} />
+          <Route path="/tareas/:slug" element={<Tarea />} />
           <Route path="/temporizador" element={<Temporizador />} />
           <Route path="/privacidad" element={<Privacidad />} />
           <Route path="*" element={<Navigate to="/" replace />} />

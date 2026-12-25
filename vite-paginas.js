@@ -2,7 +2,7 @@ import { URL_WEB, IMAGEN_COMPARTIR, PAGINAS } from './src/lib/sitio.js';
 
 const escapar = (t) => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
-const cabecera = (ruta, { titulo, descripcion, indexar = true }) => {
+const cabecera = (ruta, { titulo, descripcion, indexar = true, imagen = IMAGEN_COMPARTIR }) => {
   const t = escapar(titulo), d = escapar(descripcion);
   return [
     `<title>${t}</title>`,
@@ -13,7 +13,7 @@ const cabecera = (ruta, { titulo, descripcion, indexar = true }) => {
     `<meta property="og:title" content="${t}" />`,
     `<meta property="og:description" content="${d}" />`,
     `<meta property="og:url" content="${URL_WEB}${ruta}" />`,
-    `<meta property="og:image" content="${URL_WEB}${IMAGEN_COMPARTIR}" />`,
+    `<meta property="og:image" content="${URL_WEB}${imagen}" />`,
     '<meta property="og:image:width" content="1200" />',
     '<meta property="og:image:height" content="630" />',
     '<meta name="twitter:card" content="summary_large_image" />',
