@@ -3,8 +3,8 @@ import { Link } from 'react-router-dom';
 import { Reveal } from '../components/Reveal';
 import { Backpack, Download, Clock, Timer, Lightbulb, Printer, Mail, Check } from 'lucide-react';
 import CompartirFamilias from '../components/ui/CompartirFamilias';
-import { getEstacion } from '../lib/estaciones';
-import { PASOS, HORARIOS, EJEMPLOS, EXPLICACION_NIVELES, CONSEJOS, PLANTILLAS, PDF_GUIA, PDF_PLANTILLAS, PDF_TARJETAS_NIVELES, ZIP_EJEMPLOS, AUTORIA } from '../lib/guiaAula';
+import TarjetasTareas from '../components/ui/TarjetasTareas';
+import { PASOS, HORARIOS, EXPLICACION_NIVELES, CONSEJOS, PLANTILLAS, PDF_GUIA, PDF_PLANTILLAS, PDF_TARJETAS_NIVELES, ZIP_EJEMPLOS, AUTORIA } from '../lib/guiaAula';
 import { CORREO_CONTACTO, URL_LICENCIA } from '../lib/sitio';
 
 const panel = 'bg-white dark:bg-slate-900 rounded-3xl shadow-sm border border-slate-200 dark:border-slate-800';
@@ -57,7 +57,7 @@ export default function Llevatelo() {
       <Reveal>
         <section>
           <h2 className="text-2xl font-extrabold text-slate-900 dark:text-white mb-2">Tres niveles: Semilla, Brote y Árbol</h2>
-          <p className="text-slate-600 dark:text-slate-400 mb-6 text-left max-w-3xl">Todos hacen la misma tarea, cada uno en el nivel que necesita. Cada alumno coge la ficha con tantos círculos como gomets tiene en la tarjeta de su equipo. El nivel no es fijo: cambia según la estación y el momento del curso.</p>
+          <p className="text-slate-600 dark:text-slate-400 mb-6 text-left max-w-3xl">Todos hacen la misma tarea, cada uno en el nivel que necesita. Cada alumno coge la ficha con tantos círculos como gomets tiene en la tarjeta de su equipo. Si le sobra tiempo, puede hacer la del nivel superior. El nivel no es fijo: cambia según la estación y el momento del curso.</p>
           <dl className="grid grid-cols-1 sm:grid-cols-3 gap-5">
             {EXPLICACION_NIVELES.map(n => (
               <div key={n.nivel} className={`${panel} p-6`}>
@@ -74,42 +74,11 @@ export default function Llevatelo() {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
           <div>
             <h2 id="titulo-ejemplos" className="text-2xl font-extrabold text-slate-900 dark:text-white mb-2">Una tarea real de cada estación</h2>
-            <p className="text-slate-600 dark:text-slate-400 text-left">Las usamos en 2.º de Primaria. Cada una dura 10 minutos y trae todo para imprimir.</p>
+            <p className="text-slate-600 dark:text-slate-400 text-left">Las usamos en 2.º de Primaria. Cada una dura 10 minutos. Entra para ver las fichas, los niveles y cómo se hace.</p>
           </div>
           <a href={ZIP_EJEMPLOS} download className="shrink-0 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl font-bold bg-indigo-600 text-white hover:bg-indigo-700 transition-colors"><Download className="w-5 h-5" /> Descargar todo (ZIP)</a>
         </div>
-        <div className="space-y-5">
-          {EJEMPLOS.map(e => {
-            const { icono: Icono, fondo, texto } = getEstacion(e.estacion);
-            return (
-              <Reveal key={e.tarea}>
-                <article className={`${panel} p-5 sm:p-6 flex flex-col md:flex-row gap-6`}>
-                  <img src={e.mini} alt={`Muestra del material «${e.tarea}»`} loading="lazy" className="w-full md:w-52 h-56 md:h-auto md:max-h-72 object-contain self-start rounded-xl bg-white border border-slate-200 dark:border-slate-700" />
-                  <div className="flex-1 min-w-0">
-                    <p className="flex items-center gap-2 text-sm font-bold text-left text-slate-600 dark:text-slate-300"><span className={`p-1.5 rounded-lg border ${fondo}`}><Icono className={`w-4 h-4 ${texto}`} /></span>{e.estacion}</p>
-                    <h3 className="mt-2 text-xl font-extrabold text-slate-800 dark:text-white">{e.tarea}</h3>
-                    <p className="mt-2 text-slate-600 dark:text-slate-400 text-left">{e.resumen}</p>
-                    <p className="mt-2 text-sm text-slate-600 dark:text-slate-400 text-left"><strong className="text-slate-800 dark:text-slate-200">Material:</strong> {e.material}</p>
-                    <dl className={`mt-4 grid grid-cols-1 gap-3 text-sm ${e.niveles.length === 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
-                      {e.niveles.map(([nivel, tarea]) => (
-                        <div key={nivel} className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50">
-                          <dt className="font-bold text-slate-800 dark:text-slate-200">{nivel}</dt>
-                          <dd className="mt-0.5 text-slate-600 dark:text-slate-400">{tarea}</dd>
-                        </div>
-                      ))}
-                    </dl>
-                    <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
-                      {e.archivos.map(([nombre, url]) => (
-                        <a key={url} href={url} download aria-label={`${nombre} (PDF): ${e.tarea}`} className="inline-flex items-center gap-2 font-bold text-indigo-600 dark:text-indigo-400 hover:underline"><Download className="w-4 h-4" /> {nombre} (PDF)</a>
-                      ))}
-                    </div>
-                    {e.credito && <p className="mt-3 text-xs text-slate-600 dark:text-slate-400 text-left">{e.credito}</p>}
-                  </div>
-                </article>
-              </Reveal>
-            );
-          })}
-        </div>
+        <TarjetasTareas />
         <p className="mt-6 text-sm text-slate-600 dark:text-slate-400 text-left max-w-3xl">{AUTORIA} <a href={URL_LICENCIA} target="_blank" rel="noopener noreferrer" className="font-bold text-indigo-600 dark:text-indigo-400 underline">Ver la licencia</a></p>
         <Link to="/materiales" className="inline-block mt-4 font-bold text-indigo-600 dark:text-indigo-400 hover:underline">Ver más materiales de nuestra aula</Link>
       </section>

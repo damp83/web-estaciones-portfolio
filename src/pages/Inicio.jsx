@@ -1,13 +1,20 @@
 import React from 'react';
 import { Reveal } from '../components/Reveal';
-import { Users, Heart, Puzzle, Sparkles, Camera, Backpack, ArrowRight } from 'lucide-react';
+import { Users, Heart, Puzzle, Camera, Backpack, ArrowRight, Download, Printer, Timer } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useData } from '../context/DataContext';
 import { Link } from 'react-router-dom';
-import { ESTACIONES } from '../lib/estaciones';
+import TarjetasTareas from '../components/ui/TarjetasTareas';
+import { PDF_GUIA, PDF_PLANTILLAS } from '../lib/guiaAula';
 import { getOptimizedUrl } from '../lib/appwrite';
 
 const LEMA = 'Semilla, Brote y Árbol: cada uno a su ritmo';
+const IDEAS = [
+  { icono: Users, color: 'text-blue-500', titulo: 'Para todos', texto: 'La misma tarea en tres niveles, para que cada niño y niña empiece desde donde está.' },
+  { icono: Heart, color: 'text-emerald-500', titulo: 'Con autonomía', texto: 'Los equipos leen la tarjeta, reparten los papeles, se corrigen y recogen.' },
+  { icono: Puzzle, color: 'text-amber-500', titulo: 'Tocando', texto: 'Primero el material; después, el papel y los números.' },
+];
+const descarga = 'inline-flex items-center gap-2 font-bold text-indigo-600 dark:text-indigo-400 hover:underline';
 
 export default function Inicio() {
   const { isAdmin, user } = useAuth();
@@ -15,9 +22,9 @@ export default function Inicio() {
   const ultimasFotos = fotos.slice(0, 4);
 
   return (
-    <div className="space-y-16 lg:space-y-24 mb-16">
+    <div className="space-y-14 lg:space-y-20 mb-16">
       <Reveal>
-        <div className="relative pt-8 lg:pt-16 pb-12 lg:pb-20">
+        <div className="relative pt-4 lg:pt-10 pb-4 lg:pb-8">
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-indigo-500/20 dark:bg-indigo-500/10 rounded-full blur-[120px] pointer-events-none mix-blend-screen animate-blob"></div>
           
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-8 items-center relative z-10">
@@ -56,7 +63,7 @@ export default function Inicio() {
 
             {/* Imagen Hero 3D Generada */}
             <div className="relative flex justify-center perspective-1000">
-               <div className="animate-hero-float relative w-full max-w-lg lg:max-w-xl xl:max-w-2xl px-4">
+               <div className="animate-hero-float relative w-full max-w-[17rem] sm:max-w-md lg:max-w-xl xl:max-w-2xl px-4">
                  {/* Decorative elements behind image */}
                  <div className="absolute inset-0 bg-gradient-to-tr from-amber-400/20 to-purple-500/20 rounded-full blur-[80px] -z-10"></div>
                  <img src="/portada-900.webp" srcSet="/portada-480.webp 480w, /portada-900.webp 900w" sizes="(min-width: 1024px) 560px, 90vw" width="900" height="900" fetchpriority="high" alt="Un robot sonriente rodeado de libros, letras y piezas de construcción" className="w-full h-auto object-contain drop-shadow-2xl relative z-10 [filter:drop-shadow(0_30px_30px_rgba(0,0,0,0.15))]" />
@@ -66,63 +73,33 @@ export default function Inicio() {
         </div>
       </Reveal>
 
-      {/* Pilares Section with Glassmorphism */}
-      <Reveal delay={0.2}>
-        <div className="pt-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-black text-slate-800 dark:text-white mb-4">La Base de Nuestra Aula</h2>
-            <p className="text-center text-slate-500 text-lg font-medium mx-auto max-w-2xl">Tres pilares fundamentales sobre los que construimos la experiencia de aprendizaje diaria.</p>
+      <Reveal>
+        <section aria-labelledby="titulo-tareas">
+          <div className="text-center mb-8">
+            <h2 id="titulo-tareas" className="text-3xl font-black text-slate-800 dark:text-white mb-3">Una tarea lista para cada estación</h2>
+            <p className="text-center text-slate-600 dark:text-slate-400 text-lg font-medium mx-auto max-w-2xl">Tareas reales de 2.º de Primaria, de 10 minutos, con sus fichas para imprimir.</p>
           </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 relative z-20">
-            <div className="glass-panel p-8 rounded-3xl flex flex-col items-center text-center gap-4 transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-blue-500/10 hover:border-blue-500/30 group">
-              <div className="p-4 bg-gradient-to-br from-blue-100 to-indigo-100 dark:from-blue-900/40 dark:to-indigo-900/40 text-blue-600 dark:text-blue-400 rounded-2xl shadow-inner group-hover:scale-110 transition-transform duration-300">
-                <Users className="w-8 h-8" />
-              </div>
-              <h3 className="font-extrabold text-slate-800 dark:text-white text-xl">Inclusión Real</h3>
-              <p className="text-center text-slate-600 dark:text-slate-400">Materiales multinivel totalmente adaptados al Diseño Universal para el Aprendizaje (DUA) para acoger toda la diversidad.</p>
-            </div>
-            
-            <div className="glass-panel p-8 rounded-3xl flex flex-col items-center text-center gap-4 transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-emerald-500/10 hover:border-emerald-500/30 group">
-              <div className="p-4 bg-gradient-to-br from-emerald-100 to-teal-100 dark:from-emerald-900/40 dark:to-teal-900/40 text-emerald-600 dark:text-emerald-400 rounded-2xl shadow-inner group-hover:scale-110 transition-transform duration-300">
-                <Heart className="w-8 h-8" />
-              </div>
-              <h3 className="font-extrabold text-slate-800 dark:text-white text-xl">Autonomía Total</h3>
-              <p className="text-center text-slate-600 dark:text-slate-400">El alumnado es el protagonista absoluto, fomentando la responsabilidad, la gestión del tiempo y la ayuda entre iguales.</p>
-            </div>
-            
-            <div className="glass-panel p-8 rounded-3xl flex flex-col items-center text-center gap-4 transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-amber-500/10 hover:border-amber-500/30 group">
-              <div className="p-4 bg-gradient-to-br from-amber-100 to-orange-100 dark:from-amber-900/40 dark:to-orange-900/40 text-amber-600 dark:text-amber-400 rounded-2xl shadow-inner group-hover:scale-110 transition-transform duration-300">
-                <Puzzle className="w-8 h-8" />
-              </div>
-              <h3 className="font-extrabold text-slate-800 dark:text-white text-xl">Naturaleza Manipulativa</h3>
-              <p className="text-center text-slate-600 dark:text-slate-400">Aprender tocando y experimentando de forma práctica, respetando una etapa evolutiva tan crucial como la de Infantil y el primer ciclo de Primaria.</p>
-            </div>
-          </div>
-        </div>
+          <TarjetasTareas />
+          <p className="mt-6 text-center"><Link to="/materiales" className="inline-flex items-center gap-2 font-bold text-indigo-600 dark:text-indigo-400 hover:underline">Ver más materiales de nuestra aula <ArrowRight className="w-4 h-4" /></Link></p>
+        </section>
       </Reveal>
 
-      {/* Las 5 estaciones: cada tarjeta abre sus materiales */}
-      <Reveal delay={0.2}>
-        <section aria-labelledby="titulo-estaciones">
-          <div className="text-center mb-10">
-            <h2 id="titulo-estaciones" className="text-3xl font-black text-slate-800 dark:text-white mb-4">Las 5 Estaciones</h2>
-            <p className="text-center text-slate-500 dark:text-slate-400 text-lg font-medium mx-auto max-w-2xl">Cada equipo rota por todas ellas. Toca una para ver sus materiales.</p>
-          </div>
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
-            {ESTACIONES.map(est => {
-              const Icono = est.icono;
-              return (
-                <Link key={est.nombre} to={`/materiales?estacion=${encodeURIComponent(est.nombre)}`}
-                  className={`group flex flex-col items-center text-center gap-3 p-5 rounded-3xl bg-white/80 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg ${est.tarjeta} last:col-span-2 md:last:col-span-1`}>
-                  <span className={`p-4 rounded-2xl border ${est.fondo} group-hover:scale-110 transition-transform`}><Icono className={`w-7 h-7 ${est.texto}`} /></span>
-                  <span className="font-extrabold text-slate-800 dark:text-white leading-tight">{est.nombre}</span>
-                  <span className="text-sm text-slate-500 dark:text-slate-400 leading-snug">{est.resumen}</span>
-                </Link>
-              );
-            })}
-          </div>
-        </section>
+      <Reveal>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <section className="bg-indigo-900 text-white p-7 sm:p-10 rounded-3xl flex flex-col items-start">
+            <h2 className="text-2xl sm:text-3xl font-black flex items-center gap-3"><Timer aria-hidden="true" className="w-8 h-8 text-amber-300" /> Temporizador para la pizarra</h2>
+            <p className="mt-3 mb-6 text-lg text-left text-indigo-100">Marca los turnos, avisa para recoger y dice a qué estación va cada equipo.</p>
+            <Link to="/temporizador" className="mt-auto inline-flex items-center gap-2 px-6 py-3 rounded-2xl font-bold bg-white text-indigo-800 hover:bg-indigo-50 transition-colors">Abrir el temporizador <ArrowRight className="w-5 h-5" /></Link>
+          </section>
+          <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm p-7 sm:p-10 rounded-3xl flex flex-col items-start">
+            <h2 className="text-2xl sm:text-3xl font-black text-slate-800 dark:text-white flex items-center gap-3"><Printer aria-hidden="true" className="w-8 h-8 text-emerald-500" /> Guía y plantillas</h2>
+            <p className="mt-3 mb-6 text-lg text-left text-slate-600 dark:text-slate-400">Seis pasos para empezar, carteles de cada estación, cuadro de rotaciones y hoja de observación.</p>
+            <div className="mt-auto flex flex-wrap gap-x-6 gap-y-3">
+              <a href={PDF_GUIA} download className={descarga}><Download className="w-5 h-5" /> Guía (PDF)</a>
+              <a href={PDF_PLANTILLAS} download className={descarga}><Download className="w-5 h-5" /> Plantillas (PDF)</a>
+            </div>
+          </section>
+        </div>
       </Reveal>
 
       {/* Novedades: solo aparece si hay fotos */}
@@ -149,33 +126,21 @@ export default function Inicio() {
         </Reveal>
       )}
 
-      <Reveal delay={0.3}>
-        <section className="pt-16 lg:pt-24 border-t border-slate-200 dark:border-slate-800">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
-            <div className="space-y-6">
-              <h2 className="text-3xl sm:text-4xl font-black text-slate-800 dark:text-white">Nuestro Compromiso Educativo</h2>
-              <div className="h-1.5 w-20 bg-indigo-600 rounded-full"></div>
-              <p className="text-lg text-slate-600 dark:text-slate-400 font-medium leading-relaxed">
-                En el <strong className="text-indigo-600 dark:text-indigo-400">CEIP La Arboleda</strong>, entendemos que cada niño y niña es único, con ritmos de aprendizaje y curiosidades propias. Por eso, nace <strong className="text-indigo-600 dark:text-indigo-400">Estaciones de Aprendizaje</strong>, una iniciativa diseñada específicamente para <strong className="text-indigo-600 dark:text-indigo-400">Educación Infantil y el Primer Ciclo de Primaria</strong> que busca romper con la educación tradicional y lineal. El centro participa, además, en el programa <strong className="text-indigo-600 dark:text-indigo-400">Centros de Promoción del Talento</strong> de la Consejería de Educación de la Región de Murcia. 
-              </p>
-              <p className="text-lg text-slate-600 dark:text-slate-400 font-medium leading-relaxed">
-                Nuestra metodología se sustenta en el aprendizaje por estaciones, una forma de organizar el aula que permite el trabajo simultáneo en diferentes áreas del conocimiento mediante materiales manipulativos, experimentación directa y retos adaptados.
-              </p>
-            </div>
-            
-            <div className="glass-panel p-8 sm:p-10 rounded-[2.5rem] space-y-6 relative overflow-hidden">
-               <div className="absolute -top-10 -right-10 w-40 h-40 bg-indigo-500/10 rounded-full blur-3xl"></div>
-               <h3 className="text-2xl font-bold text-slate-800 dark:text-white flex items-center gap-3">
-                 <Sparkles className="w-6 h-6 text-indigo-500" /> Filosofía del Proyecto
-               </h3>
-               <p className="text-slate-600 dark:text-slate-400 leading-relaxed italic">
-                 "El corazón de este proyecto es la inclusión real. Aplicamos los principios del Diseño Universal para el Aprendizaje (DUA) para asegurar que todos los materiales sean accesibles y motivadores, sin importar el punto de partida de cada alumno."
-               </p>
-               <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
-                  En nuestras estaciones fomentamos la autonomía y el liderazgo compartido, convirtiendo al alumnado en el gestor de su propio proceso educativo. El centro se convierte así en un entorno de exploración donde el error es parte del aprendizaje y la curiosidad el motor principal del día a día.
-               </p>
-            </div>
+      <Reveal>
+        <section aria-labelledby="titulo-ideas" className="pt-12 border-t border-slate-200 dark:border-slate-800">
+          <h2 id="titulo-ideas" className="text-3xl font-black text-slate-800 dark:text-white mb-8">En qué se basa</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {IDEAS.map(({ icono: Icono, color, titulo, texto }) => (
+              <div key={titulo}>
+                <h3 className="font-extrabold text-xl text-slate-800 dark:text-white flex items-center gap-3"><Icono aria-hidden="true" className={`w-6 h-6 ${color}`} /> {titulo}</h3>
+                <p className="mt-2 text-left text-slate-600 dark:text-slate-400">{texto}</p>
+              </div>
+            ))}
           </div>
+          <p className="mt-10 text-left text-slate-600 dark:text-slate-400 max-w-3xl leading-relaxed">
+            Es un proyecto del <strong className="text-slate-800 dark:text-slate-200">CEIP La Arboleda</strong> (Murcia) para Infantil y primer ciclo de Primaria. El centro participa en el programa <strong className="text-slate-800 dark:text-slate-200">Centros de Promoción del Talento</strong> de la Consejería de Educación de la Región de Murcia.{' '}
+            <Link to="/metodologia" className="font-bold text-indigo-600 dark:text-indigo-400 underline">Cómo trabajamos</Link> · <Link to="/trayectoria" className="font-bold text-indigo-600 dark:text-indigo-400 underline">Quiénes somos</Link>
+          </p>
         </section>
       </Reveal>
     </div>

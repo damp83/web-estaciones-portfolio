@@ -31,50 +31,9 @@ export const ZIP_EJEMPLOS = DIR + 'estaciones-ceip-la-arboleda.zip';
 export const PDF_TARJETAS_NIVELES = DIR + 'tarjetas-niveles-equipos.pdf';
 export const AUTORIA = 'Materiales de Diego Alberto Moya Puerta (CEIP La Arboleda), con licencia Creative Commons BY-NC-SA 4.0: puedes usarlos, copiarlos y adaptarlos citando la autoría, sin fines comerciales y con la misma licencia.';
 
-// Tareas reales del aula, una por estación. El nombre debe coincidir con lib/estaciones.js
-export const EJEMPLOS = [
-  {
-    estacion: 'Lecto-escritura', tarea: 'Describo objetos', mini: DIR + 'mini-lengua.webp',
-    resumen: 'Sacan sin mirar un objeto de la bolsa misteriosa, lo tocan y lo describen en seis pasos. Al final, los demás adivinan qué es.',
-    material: 'Bolsa de tela con 10-12 objetos del aula, mural, fichas y lápiz.',
-    niveles: [['Semilla', 'Rodea palabras y completa frases con inicio dado.'], ['Brote', 'Planifica los seis pasos y escribe la descripción.'], ['Árbol', 'Descubre un objeto misterioso, usa comparaciones y crea una adivinanza.']],
-    archivos: [['Guía, fichas y solucionario', DIR + 'lecto-escritura-describo-objetos.pdf']],
-  },
-  {
-    estacion: 'Lógico-matemática', tarea: 'Litros, medios y cuartos', mini: DIR + 'mini-mates.webp',
-    resumen: 'Llenan un brik de un litro con botellas y vasos, y cuentan en voz alta cuántos hacen falta. Después pasan a los dibujos y a los números.',
-    material: 'Un brik de 1 litro, 2 botellas de medio litro, 4 vasos de un cuarto, arroz o lentejas y un embudo.',
-    niveles: [['Semilla', 'Cuenta cuántos llenan el brik y colorea la jarra.'], ['Brote', 'Completa equivalencias y resuelve el problema del zumo.'], ['Árbol', 'Busca dos formas de llenar el brik e inventa un problema.']],
-    archivos: [['Guía, fichas y solucionario', DIR + 'logico-matematica-litros-medios-cuartos.pdf']],
-  },
-  {
-    estacion: 'Sabiómetro', tarea: 'Leo carteles', mini: DIR + 'mini-sabiometro.webp',
-    resumen: 'Leen carteles como los del cole y el barrio, y buscan qué es, cuándo, dónde, cuánto cuesta y quién lo organiza.',
-    material: 'Tres carteles en color plastificados, fichas, lápiz y solucionario.',
-    niveles: [['Semilla', 'Rodea y une los datos del cartel.'], ['Brote', 'Escribe los datos y saca conclusiones.'], ['Árbol', 'Compara dos carteles, calcula con euros y crea el suyo.']],
-    archivos: [['Guía, carteles, fichas y solucionario', DIR + 'sabiometro-leo-carteles.pdf']],
-  },
-  {
-    estacion: 'Mentalandia', tarea: 'Combina las líneas', mini: DIR + 'mini-mentalandia.webp',
-    resumen: 'En cada casilla dibujan juntas las líneas de su columna y las de su fila. Hay cinco modelos por nivel para que no se copien.',
-    material: 'Fichas, lápiz, goma, regla y solucionario. Plastificadas, se reutilizan con rotulador borrable.',
-    niveles: [['Brote', 'Completa la cuadrícula con líneas y una figura.'], ['Árbol', 'Deduce las cuatro cabeceras escondidas y completa el resto.']],
-    archivos: [['Guía, 10 modelos y solucionarios', DIR + 'mentalandia-combina-las-lineas.pdf']],
-    credito: 'Idea original: actividad «Line Combination» de @smartycapy.',
-  },
-  {
-    estacion: 'Juegos de mesa', tarea: 'El camino de los cuentos', mini: DIR + 'mini-juego.webp',
-    resumen: 'Juego cooperativo: una sola ficha recorre el inicio, el nudo y el final mientras el equipo inventa un cuento entre todos.',
-    material: 'Tablero en A3, 54 cartas, 8 cartas de ayuda, un dado, una ficha y la hoja del cuento.',
-    niveles: [['Más fácil', 'Una sola frase por turno y sin cartas de error creativo.'], ['Más difícil', 'Cada frase usa una palabra de enlace distinta.']],
-    archivos: [['Guía, cartas y hoja del cuento', DIR + 'juego-camino-de-los-cuentos-guia-y-cartas.pdf'], ['Tablero (A3)', DIR + 'juego-camino-de-los-cuentos-tablero-a3.pdf']],
-    credito: 'Inspirado en la «Gramática de la fantasía» de Gianni Rodari.',
-  },
-];
-
 export const CONSEJOS = [
   { problema: 'El primer día es un caos', idea: 'Empieza con 2 estaciones que ya conozcan y añade una nueva cuando las rotaciones salgan solas.' },
-  { problema: 'Un equipo termina antes', idea: 'Incluye un reto al final de la ficha o proponles ayudar a un compañero.' },
+  { problema: 'Un equipo termina antes', idea: 'Quien acaba puede hacer la ficha del nivel superior, el reto final o ayudar a un compañero. Deja en la bandeja fichas de más de Brote y Árbol.' },
   { problema: 'Me interrumpen en el Sabiómetro', idea: 'Acordad que primero se mira la tarjeta de la estación, después se pregunta al equipo y solo al final al docente.' },
   { problema: 'Estoy solo o sola en el aula', idea: 'Aprovecha los desdobles o apoyos e invita cada semana a un familiar para que acompañe a los equipos.' },
   { problema: 'No da tiempo a recoger', idea: 'Practicad la recogida como un juego y poned una foto de cómo debe quedar la bandeja.' },

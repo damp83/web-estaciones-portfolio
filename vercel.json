@@ -5,6 +5,10 @@
       "destination": "/:pagina/index.html"
     },
     {
+      "source": "/tareas/:tarea(describo-objetos|litros-medios-y-cuartos|leo-carteles|combina-las-lineas|el-camino-de-los-cuentos)",
+      "destination": "/tareas/:tarea/index.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }

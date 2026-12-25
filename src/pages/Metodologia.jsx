@@ -1,6 +1,7 @@
 import React from 'react';
 import { Reveal } from '../components/Reveal';
-import { BookOpen, Sparkles, ExternalLink, Sprout, Users, Hand, CheckCheck } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { BookOpen, Heart, Lightbulb, Puzzle, Sparkles, ExternalLink, Sprout, Users, Hand, CheckCheck } from 'lucide-react';
 import { ESTACIONES } from '../lib/estaciones';
 import EnlaceLlevatelo from '../components/ui/EnlaceLlevatelo';
 
@@ -26,6 +27,13 @@ const EQUIPOS = [
   { titulo: 'Se corrigen ellos', icono: CheckCheck, texto: 'El equipo revisa su trabajo con el solucionario, mientras el docente observa y ayuda.' },
 ];
 
+const IDEAS = [
+  { titulo: 'Inclusión real', icono: Users, color: 'text-blue-500', texto: 'Es el corazón del proyecto. Cada niño y niña es único, con su ritmo y sus curiosidades. Aplicamos el Diseño Universal para el Aprendizaje (DUA) para que los materiales sean accesibles y motivadores, sin importar el punto de partida.' },
+  { titulo: 'Autonomía y liderazgo compartido', icono: Heart, color: 'text-emerald-500', texto: 'El alumnado es el protagonista y gestiona su propio proceso: aprende a ser responsable, a organizar el tiempo y a ayudar a sus iguales.' },
+  { titulo: 'Aprender tocando', icono: Puzzle, color: 'text-amber-500', texto: 'Materiales manipulativos, experimentación directa y retos adaptados, para respetar una etapa tan crucial como Infantil y el primer ciclo de Primaria.' },
+  { titulo: 'El error también enseña', icono: Lightbulb, color: 'text-rose-500', texto: 'El aula es un entorno de exploración donde equivocarse es parte del aprendizaje y la curiosidad es el motor del día a día.' },
+];
+
 export default function Metodologia() {
   return (
     <div className="space-y-10 animate-in fade-in duration-500">
@@ -49,7 +57,7 @@ export default function Metodologia() {
             <p className="text-slate-600 dark:text-slate-400 leading-relaxed mb-4">El aula se organiza en 5 estaciones simultáneas, con tareas en varios niveles diseñadas según el DUA:</p>
             <ul className="space-y-3 mb-6">
               {ESTACIONES.map(est => (
-                <li key={est.nombre} className="flex items-start gap-2"><div className={`w-2 h-2 rounded-full ${est.punto} mt-1.5 shrink-0`}></div><span className="text-slate-700 dark:text-slate-300 text-sm"><strong className={`${est.texto} block sm:inline`}>{est.nombre}:</strong> {est.resumen}</span></li>
+                <li key={est.nombre} className="flex items-start gap-2"><div className={`w-2 h-2 rounded-full ${est.punto} mt-1.5 shrink-0`}></div><span className="text-slate-700 dark:text-slate-300 text-sm"><Link to={`/materiales?estacion=${encodeURIComponent(est.nombre)}`} className={`${est.texto} block sm:inline font-bold underline underline-offset-2`}>{est.nombre}</Link>{': '}{est.resumen}</span></li>
               ))}
             </ul>
           </div>
@@ -80,6 +88,20 @@ export default function Metodologia() {
               <div key={titulo} className="p-6 rounded-3xl bg-white/80 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-sm">
                 <dt className="font-bold text-lg text-slate-800 dark:text-white"><Icono className="w-7 h-7 mb-3 text-indigo-600 dark:text-indigo-400" />{titulo}</dt>
                 <dd className="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">{texto}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      </Reveal>
+
+      <Reveal delay={0.3}>
+        <section>
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mb-6">En qué se basa</h2>
+          <dl className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {IDEAS.map(({ titulo, texto, color, icono: Icono }) => (
+              <div key={titulo} className="p-6 rounded-3xl bg-white/80 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-sm">
+                <dt className="font-bold text-lg text-slate-800 dark:text-white flex items-center gap-3"><Icono className={`w-6 h-6 shrink-0 ${color}`} />{titulo}</dt>
+                <dd className="mt-2 text-slate-600 dark:text-slate-400 leading-relaxed">{texto}</dd>
               </div>
             ))}
           </dl>
