@@ -1,6 +1,7 @@
 import React from 'react';
-import { Link, Navigate, useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, Backpack, Clock, Download, GraduationCap, Lightbulb, Package, Target, Timer, Users } from 'lucide-react';
+import NoEncontrada from './NoEncontrada';
 import BotonesCompartir from '../components/ui/BotonesCompartir';
 import TarjetasTareas from '../components/ui/TarjetasTareas';
 import { getEstacion } from '../lib/estaciones';
@@ -16,7 +17,7 @@ const Lista = ({ puntos }) => <ul className="space-y-2 list-disc pl-5 text-slate
 export default function Tarea() {
   const { slug } = useParams();
   const t = TAREAS.find(x => x.slug === slug);
-  if (!t) return <Navigate to="/llevatelo" replace />;
+  if (!t) return <NoEncontrada />;
   const { icono: Icono, fondo, texto } = getEstacion(t.estacion);
 
   const conFichas = t.niveles.some(([nivel]) => nivel === 'Árbol');

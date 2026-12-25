@@ -1,5 +1,5 @@
 import React, { Suspense, lazy, useEffect, useLayoutEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate, useLocation, useNavigationType } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, useLocation, useNavigationType } from 'react-router-dom';
 
 // Providers
 import { ThemeProvider } from './context/ThemeContext';
@@ -30,6 +30,7 @@ const Llevatelo = lazy(() => import('./pages/Llevatelo'));
 const Tarea = lazy(() => import('./pages/Tarea'));
 const Temporizador = lazy(() => import('./pages/Temporizador'));
 const Privacidad = lazy(() => import('./pages/Privacidad'));
+const NoEncontrada = lazy(() => import('./pages/NoEncontrada'));
 
 // Elegant Lazy Loading Fallback
 const LoadingFallback = () => (
@@ -54,7 +55,8 @@ const AnimatedRoutes = () => {
   }, [location.pathname]);
 
   useEffect(() => {
-    document.title = (PAGINAS[location.pathname.replace(/(.)\/$/, '$1')] || PAGINAS['/']).titulo;
+    const pagina = PAGINAS[location.pathname.replace(/(.)\/$/, '$1')];
+    if (pagina) document.title = pagina.titulo; // si no existe, lo pone NoEncontrada
   }, [location.pathname]);
   
   return (
@@ -72,7 +74,7 @@ const AnimatedRoutes = () => {
           <Route path="/tareas/:slug" element={<Tarea />} />
           <Route path="/temporizador" element={<Temporizador />} />
           <Route path="/privacidad" element={<Privacidad />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
+          <Route path="*" element={<NoEncontrada />} />
         </Routes>
       </Suspense>
     </div>
