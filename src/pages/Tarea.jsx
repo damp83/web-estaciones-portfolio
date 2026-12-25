@@ -82,7 +82,7 @@ export default function Tarea() {
               </div>
             ))}
           </dl>
-          {conFichas && <p className="mt-4 text-left text-slate-600 dark:text-slate-400">Cada alumno coge la ficha de su nivel. Si le sobra tiempo, puede hacer la del nivel superior.</p>}
+          {conFichas && <p className="mt-4 text-left text-slate-600 dark:text-slate-400">Cada alumno coge la ficha de su nivel. Si le sobra tiempo, puede hacer la del nivel superior: deja en la bandeja fichas de más de {t.niveles.slice(1).map(([nivel]) => nivel).join(' y ')}.</p>}
         </section>
 
         <section className={panel}>

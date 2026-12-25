@@ -33,7 +33,7 @@ export const AUTORIA = 'Materiales de Diego Alberto Moya Puerta (CEIP La Arboled
 
 export const CONSEJOS = [
   { problema: 'El primer día es un caos', idea: 'Empieza con 2 estaciones que ya conozcan y añade una nueva cuando las rotaciones salgan solas.' },
-  { problema: 'Un equipo termina antes', idea: 'Quien acaba puede hacer la ficha del nivel superior, el reto final o ayudar a un compañero.' },
+  { problema: 'Un equipo termina antes', idea: 'Quien acaba puede hacer la ficha del nivel superior, el reto final o ayudar a un compañero. Deja en la bandeja fichas de más de Brote y Árbol.' },
   { problema: 'Me interrumpen en el Sabiómetro', idea: 'Acordad que primero se mira la tarjeta de la estación, después se pregunta al equipo y solo al final al docente.' },
   { problema: 'Estoy solo o sola en el aula', idea: 'Aprovecha los desdobles o apoyos e invita cada semana a un familiar para que acompañe a los equipos.' },
   { problema: 'No da tiempo a recoger', idea: 'Practicad la recogida como un juego y poned una foto de cómo debe quedar la bandeja.' },
