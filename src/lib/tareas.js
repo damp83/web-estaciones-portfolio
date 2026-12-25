@@ -1,6 +1,7 @@
 // Tareas reales del aula, una por estación. Cada una tiene su página en /tareas/<slug>.
 // «estacion» debe coincidir con lib/estaciones.js. Los textos salen de la guía docente de cada PDF.
 // Para añadir una: ponla aquí, añade su slug en vercel.json y ejecuta «node docs/guia/muestras.js».
+// Las instrucciones con pictogramas están en lib/pictogramas.js.
 const DIR = '/guia/ejemplos/';
 
 export const TAREAS = [
@@ -65,5 +66,6 @@ export const TAREAS = [
 ];
 
 export const rutaTarea = (t) => `/tareas/${t.slug}`;
+export const rutaPictos = (t) => `/tareas/${t.slug}/pictogramas`;
 export const imagenMuestra = (t, i) => `${DIR}muestras/${t.slug}-${i + 1}.webp`;
 export const imagenCompartir = (t) => `/compartir/${t.slug}.jpg`;

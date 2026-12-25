@@ -1,4 +1,4 @@
-import { TAREAS, rutaTarea, imagenCompartir } from './tareas.js';
+import { TAREAS, rutaTarea, rutaPictos, imagenCompartir } from './tareas.js';
 
 // Datos generales de la web. Los usan las páginas, los PDF (docs/guia/generar.js) y la compilación (vite.config.js).
 // Si cambia la dirección de la web, cámbiala aquí y vuelve a generar los PDF.
@@ -21,4 +21,5 @@ export const PAGINAS = {
   '/familias': { titulo: 'Las estaciones en casa: actividades en familia', descripcion: 'Cinco actividades sencillas para jugar en familia con cosas que ya tenéis en casa.' },
   '/privacidad': { titulo: 'Privacidad · Estaciones de aprendizaje', descripcion: 'Qué datos trata esta web y cómo contactar con nosotros.' },
   ...Object.fromEntries(TAREAS.map(t => [rutaTarea(t), { titulo: `${t.tarea}: fichas de ${t.estacion}`, descripcion: t.resumen, imagen: imagenCompartir(t) }])),
+  ...Object.fromEntries(TAREAS.map(t => [rutaPictos(t), { titulo: `${t.tarea}: instrucciones con pictogramas`, descripcion: 'Los pasos de la tarea en dibujos y con sonido, para quien aún no lee.', imagen: imagenCompartir(t) }])),
 };
