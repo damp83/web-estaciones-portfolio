@@ -40,7 +40,7 @@ export default function Metodologia() {
     <div className="space-y-10 animate-in fade-in duration-500">
       <Reveal>
         <div className="max-w-3xl">
-          <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white mb-4">El Motor de Nuestra Aula</h1>
+          <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white mb-4">Cómo trabajamos por estaciones</h1>
           <p className="text-lg text-slate-600 dark:text-slate-400 leading-relaxed">Trabajar por estaciones no es solo organizar mesas diferentes; es una profunda transformación metodológica basada en la equidad y el respeto a la diversidad.</p>
         </div>
       </Reveal>
