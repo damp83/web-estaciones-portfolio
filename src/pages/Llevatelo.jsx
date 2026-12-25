@@ -57,7 +57,7 @@ export default function Llevatelo() {
       <Reveal>
         <section>
           <h2 className="text-2xl font-extrabold text-slate-900 dark:text-white mb-2">Tres niveles: Semilla, Brote y Árbol</h2>
-          <p className="text-slate-600 dark:text-slate-400 mb-6 text-left max-w-3xl">Todos hacen la misma tarea, cada uno en el nivel que necesita. Cada alumno coge la ficha con tantos círculos como gomets tiene en la tarjeta de su equipo. El nivel no es fijo: cambia según la estación y el momento del curso.</p>
+          <p className="text-slate-600 dark:text-slate-400 mb-6 text-left max-w-3xl">Todos hacen la misma tarea, cada uno en el nivel que necesita. Cada alumno coge la ficha con tantos círculos como gomets tiene en la tarjeta de su equipo. Si le sobra tiempo, puede hacer la del nivel superior. El nivel no es fijo: cambia según la estación y el momento del curso.</p>
           <dl className="grid grid-cols-1 sm:grid-cols-3 gap-5">
             {EXPLICACION_NIVELES.map(n => (
               <div key={n.nivel} className={`${panel} p-6`}>

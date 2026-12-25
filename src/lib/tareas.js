@@ -59,6 +59,7 @@ export const TAREAS = [
     consejos: ['Imprime las cartas a doble cara, por el borde largo: cada mazo lleva el reverso del color de su casilla.', 'Plastifica y recorta las cartas para que duren.'],
     archivos: [['Guía, cartas y hoja del cuento', DIR + 'juego-camino-de-los-cuentos-guia-y-cartas.pdf'], ['Tablero (A3)', DIR + 'juego-camino-de-los-cuentos-tablero-a3.pdf']],
     muestras: [[1, 1, 'Tablero'], [0, 3, 'Tarjeta de la estación'], [0, 6, 'Cartas de personaje'], [0, 18, 'Cartas de ayuda'], [0, 5, 'Hoja del cuento']],
+    nota: 'Es una tarea de Lecto-escritura en forma de juego: puedes usarla en esa estación o en la de Juegos de mesa.',
     credito: 'Inspirado en la «Gramática de la fantasía» de Gianni Rodari.',
   },
 ];

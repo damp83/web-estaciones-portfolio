@@ -19,6 +19,8 @@ export default function Tarea() {
   if (!t) return <Navigate to="/llevatelo" replace />;
   const { icono: Icono, fondo, texto } = getEstacion(t.estacion);
 
+  const conFichas = t.niveles.some(([nivel]) => nivel === 'Árbol');
+
   return (
     <div className="space-y-8">
       <Link to="/llevatelo" className={enlace}><ArrowLeft className="w-4 h-4" /> Llévatelo a tu aula</Link>
@@ -27,6 +29,7 @@ export default function Tarea() {
         <p className="flex items-center gap-2 font-bold text-left text-slate-600 dark:text-slate-300"><span className={`p-2 rounded-xl border ${fondo}`}><Icono aria-hidden="true" className={`w-5 h-5 ${texto}`} /></span>{t.estacion}</p>
         <h1 className="mt-3 text-3xl sm:text-5xl font-black text-slate-900 dark:text-white">{t.tarea}</h1>
         <p className="mt-4 text-lg text-left text-slate-600 dark:text-slate-400 max-w-3xl">{t.resumen}</p>
+        {t.nota && <p className="mt-3 text-left font-bold text-slate-700 dark:text-slate-300 max-w-3xl">{t.nota}</p>}
         <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2 font-bold text-slate-700 dark:text-slate-300">
           <li className="flex items-center gap-2"><GraduationCap aria-hidden="true" className="w-5 h-5 text-indigo-500" /> 2.º de Primaria</li>
           <li className="flex items-center gap-2"><Clock aria-hidden="true" className="w-5 h-5 text-indigo-500" /> 10 minutos</li>
@@ -79,6 +82,7 @@ export default function Tarea() {
               </div>
             ))}
           </dl>
+          {conFichas && <p className="mt-4 text-left text-slate-600 dark:text-slate-400">Cada alumno coge la ficha de su nivel. Si le sobra tiempo, puede hacer la del nivel superior.</p>}
         </section>
 
         <section className={panel}>
