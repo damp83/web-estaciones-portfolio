@@ -3,6 +3,7 @@ import { Reveal } from '../components/Reveal';
 import { Link } from 'react-router-dom';
 import { BookOpen, Heart, Lightbulb, Puzzle, Sparkles, ExternalLink, Sprout, Users, Hand, CheckCheck } from 'lucide-react';
 import { ESTACIONES } from '../lib/estaciones';
+import Plegable from '../components/ui/Plegable';
 import EnlaceLlevatelo from '../components/ui/EnlaceLlevatelo';
 
 // Relación entre la práctica del aula y las medidas del programa Centros de Promoción del Talento
@@ -57,7 +58,7 @@ export default function Metodologia() {
             <p className="text-slate-600 dark:text-slate-400 leading-relaxed mb-4">El aula se organiza en 5 estaciones simultáneas, con tareas en varios niveles diseñadas según el DUA:</p>
             <ul className="space-y-3 mb-6">
               {ESTACIONES.map(est => (
-                <li key={est.nombre} className="flex items-start gap-2"><div className={`w-2 h-2 rounded-full ${est.punto} mt-1.5 shrink-0`}></div><span className="text-slate-700 dark:text-slate-300 text-sm"><Link to={`/materiales?estacion=${encodeURIComponent(est.nombre)}`} className={`${est.texto} block sm:inline font-bold underline underline-offset-2`}>{est.nombre}</Link>{': '}{est.resumen}</span></li>
+                <li key={est.nombre} className="flex items-start gap-2"><div className={`w-2 h-2 rounded-full ${est.punto} mt-1.5 shrink-0`}></div><span className="text-slate-700 dark:text-slate-300 text-sm"><Link to={`/materiales?estacion=${encodeURIComponent(est.nombre)}`} className={`${est.texto} font-bold underline underline-offset-2`}>{est.nombre}</Link>{': '}{est.resumen}</span></li>
               ))}
             </ul>
           </div>
@@ -113,14 +114,9 @@ export default function Metodologia() {
       </Reveal>
 
       <Reveal delay={0.35}>
-        <section className="bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm p-6 sm:p-10 rounded-3xl shadow-sm border border-violet-200 dark:border-violet-900/50 mt-8">
-          <div className="flex items-start gap-4 mb-6">
-            <div className="bg-violet-100 dark:bg-violet-900/40 p-3 rounded-2xl shrink-0"><Sparkles className="w-7 h-7 text-violet-600 dark:text-violet-400" /></div>
-            <div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Centro de Promoción del Talento</h2>
-              <p className="text-xs sm:text-sm font-bold uppercase tracking-wide sm:tracking-widest text-left text-violet-600 dark:text-violet-400 mt-1">Programa de la Consejería de Educación de la Región de Murcia</p>
-            </div>
-          </div>
+        <Plegable titulo="Centro de Promoción del Talento" resumen="Qué es el programa y cómo se relaciona con las estaciones"
+          icono={<span className="bg-violet-100 dark:bg-violet-900/40 p-3 rounded-2xl shrink-0"><Sparkles aria-hidden="true" className="w-7 h-7 text-violet-600 dark:text-violet-400" /></span>}
+          className="bg-white/80 dark:bg-slate-900/80 border border-violet-200 dark:border-violet-900/50 text-slate-600 dark:text-slate-400" claseTitulo="text-slate-900 dark:text-white">
           <div className="space-y-4 text-slate-600 dark:text-slate-400 leading-relaxed max-w-4xl">
             <p>El CEIP La Arboleda participa en el programa <strong className="text-slate-800 dark:text-slate-200">Centros de Promoción del Talento</strong> de la Dirección General de Atención a la Diversidad, que desde el curso 2024-2025 incorpora centros de Educación Infantil y Primaria. Su finalidad es «crear una red de centros que impliquen mejoras en la calidad atencional del alumnado que presenta altas capacidades y alto rendimiento, tanto en la identificación como en la respuesta educativa», y entre sus objetivos está «favorecer el desarrollo de los potenciales en edades tempranas».</p>
             <p>El trabajo por estaciones es la forma en que nuestras aulas de Infantil y primer ciclo llevan a la práctica, para todo el alumnado, varias de las actuaciones que el programa recomienda incorporar al plan de actuación del centro:</p>
@@ -138,40 +134,38 @@ export default function Metodologia() {
             Fuente: Resolución de 3 de junio de 2024 de la Dirección General de Atención a la Diversidad, por la que se establece la convocatoria para la incorporación de nuevos centros docentes al programa Centros de Promoción del Talento para el curso escolar 2024-2025 (apartado tercero y anexo IV). Las medidas entre comillas son citas literales.{' '}
             <a href={URL_RESOLUCION_TALENTO} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-bold text-violet-600 dark:text-violet-400 hover:underline">Ver resolución <ExternalLink className="w-3 h-3" /></a>
           </p>
-        </section>
+        </Plegable>
       </Reveal>
 
       <Reveal delay={0.4}>
-        <div className="bg-slate-900 text-white p-8 sm:p-12 rounded-3xl shadow-md relative overflow-hidden mt-8">
-            <div className="absolute top-0 right-0 p-8 opacity-10"><BookOpen className="w-64 h-64" /></div>
-            <div className="relative z-10 max-w-4xl">
-              <h2 className="text-3xl font-extrabold text-amber-400 mb-8">Fundamentación Pedagógica y Curricular</h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-                <div>
-                  <h3 className="text-xl font-bold text-indigo-300 mb-4 border-b border-indigo-800/50 pb-2">Marco Pedagógico</h3>
-                  <ul className="space-y-4 text-slate-300 text-base leading-relaxed">
-                    <li><strong className="text-white block mb-1">Constructivismo y Vygotsky</strong> El aprendizaje es social. El trabajo cooperativo activa la <em>Zona de Desarrollo Próximo</em> mediante andamiaje y tutoría entre iguales.</li>
-                    <li><strong className="text-white block mb-1">Diseño Universal para el Aprendizaje (DUA)</strong> Garantiza la inclusión desde la planificación, ofreciendo múltiples formas de representación, expresión e implicación.</li>
-                    <li><strong className="text-white block mb-1">Neuroeducación</strong> El enfoque lúdico favorece la emoción y la memoria. La estación "Mentalandia" entrena directamente las funciones ejecutivas.</li>
-                  </ul>
-                </div>
-                <div>
-                  <h3 className="text-xl font-bold text-emerald-300 mb-4 border-b border-emerald-800/50 pb-2">Marco Curricular (LOMLOE)</h3>
-                  <ul className="space-y-4 text-slate-300 text-base leading-relaxed">
-                    <li><strong className="text-white block mb-1">Enfoque Competencial</strong> Las estaciones plantean retos que movilizan <em>saberes básicos</em> en situaciones reales. En Infantil se vinculan a sus tres áreas (Crecimiento en Armonía; Descubrimiento y Exploración del Entorno; Comunicación y Representación de la Realidad) y al desarrollo inicial de las competencias clave; en Primaria contribuyen al Perfil de Salida.</li>
-                    <li>
-                      <strong className="text-white block mb-1">Normativa de Referencia</strong>
-                      <span className="block"><em>Educación Infantil:</em> Real Decreto 95/2022, de 1 de febrero (BOE 2/2/2022), y Decreto n.º 196/2022, de 3 de noviembre, por el que se establece el currículo de la etapa en la Región de Murcia (BORM 4/11/2022).</span>
-                      <span className="block mt-1"><em>Educación Primaria:</em> Real Decreto 157/2022, de 1 de marzo (BOE 2/3/2022), y Decreto n.º 209/2022, de 17 de noviembre, por el que se establecen la ordenación y el currículo de la etapa en la Región de Murcia (BORM 18/11/2022).</span>
-                    </li>
-                    <li><strong className="text-white block mb-1">Inclusión y Equidad (Art. 4)</strong> Medida ordinaria de atención a la diversidad que evita la segregación y enriquece el entorno del aula.</li>
-                    <li><strong className="text-white block mb-1">Evaluación Formativa</strong> La estación "Sabiómetro" permite una evaluación continua, observacional y reguladora del proceso.</li>
-                  </ul>
-                </div>
-              </div>
+        <Plegable titulo="Fundamentación Pedagógica y Curricular" resumen="Autores, currículo y normativa, para tu programación"
+          icono={<span className="bg-slate-800 p-3 rounded-2xl shrink-0"><BookOpen aria-hidden="true" className="w-7 h-7 text-amber-400" /></span>}
+          className="bg-slate-900 text-slate-300 border border-slate-800" claseTitulo="text-amber-400">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+            <div>
+              <h3 className="text-xl font-bold text-indigo-300 mb-4 border-b border-indigo-800/50 pb-2">Marco Pedagógico</h3>
+              <ul className="space-y-4 text-slate-300 text-base leading-relaxed">
+                <li><strong className="text-white block mb-1">Constructivismo y Vygotsky</strong> El aprendizaje es social. El trabajo cooperativo activa la <em>Zona de Desarrollo Próximo</em> mediante andamiaje y tutoría entre iguales.</li>
+                <li><strong className="text-white block mb-1">Diseño Universal para el Aprendizaje (DUA)</strong> Garantiza la inclusión desde la planificación, ofreciendo múltiples formas de representación, expresión e implicación.</li>
+                <li><strong className="text-white block mb-1">Neuroeducación</strong> El enfoque lúdico favorece la emoción y la memoria. La estación "Mentalandia" entrena directamente las funciones ejecutivas.</li>
+              </ul>
+            </div>
+            <div>
+              <h3 className="text-xl font-bold text-emerald-300 mb-4 border-b border-emerald-800/50 pb-2">Marco Curricular (LOMLOE)</h3>
+              <ul className="space-y-4 text-slate-300 text-base leading-relaxed">
+                <li><strong className="text-white block mb-1">Enfoque Competencial</strong> Las estaciones plantean retos que movilizan <em>saberes básicos</em> en situaciones reales. En Infantil se vinculan a sus tres áreas (Crecimiento en Armonía; Descubrimiento y Exploración del Entorno; Comunicación y Representación de la Realidad) y al desarrollo inicial de las competencias clave; en Primaria contribuyen al Perfil de Salida.</li>
+                <li>
+                  <strong className="text-white block mb-1">Normativa de Referencia</strong>
+                  <span className="block"><em>Educación Infantil:</em> Real Decreto 95/2022, de 1 de febrero (BOE 2/2/2022), y Decreto n.º 196/2022, de 3 de noviembre, por el que se establece el currículo de la etapa en la Región de Murcia (BORM 4/11/2022).</span>
+                  <span className="block mt-1"><em>Educación Primaria:</em> Real Decreto 157/2022, de 1 de marzo (BOE 2/3/2022), y Decreto n.º 209/2022, de 17 de noviembre, por el que se establecen la ordenación y el currículo de la etapa en la Región de Murcia (BORM 18/11/2022).</span>
+                </li>
+                <li><strong className="text-white block mb-1">Inclusión y Equidad (Art. 4)</strong> Medida ordinaria de atención a la diversidad que evita la segregación y enriquece el entorno del aula.</li>
+                <li><strong className="text-white block mb-1">Evaluación Formativa</strong> La estación "Sabiómetro" permite una evaluación continua, observacional y reguladora del proceso.</li>
+              </ul>
             </div>
           </div>
-        </Reveal>
+        </Plegable>
+      </Reveal>
     </div>
   );
 }

@@ -20,7 +20,7 @@ export const ToastProvider = ({ children }) => {
       {/* TOASTS RENDERING */}
       <div className="fixed bottom-4 right-4 z-[100] flex flex-col gap-2 pointer-events-none">
         {toasts.map(t => (
-          <div key={t.id} className={`p-4 rounded-xl shadow-lg text-white font-medium animate-in slide-in-from-bottom-5 pointer-events-auto flex items-center gap-2 max-w-sm ${t.type === 'error' ? 'bg-red-500' : 'bg-slate-900 dark:bg-indigo-600'}`}>
+          <div key={t.id} className={`p-4 rounded-xl shadow-lg text-white font-medium animate-in slide-in-from-bottom-5 pointer-events-auto flex items-center gap-2 max-w-sm ${t.type === 'error' ? 'bg-red-700' : 'bg-slate-900 dark:bg-indigo-600'}`}>
             <span className="leading-snug">{t.message}</span>
           </div>
         ))}
