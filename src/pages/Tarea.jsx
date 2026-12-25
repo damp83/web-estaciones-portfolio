@@ -1,13 +1,13 @@
 import React from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, Backpack, Clock, Download, GraduationCap, Lightbulb, Package, Target, Timer, Users } from 'lucide-react';
+import { ArrowLeft, Backpack, Clock, Download, GraduationCap, Lightbulb, Package, Target, Timer, Users, Volume2 } from 'lucide-react';
 import NoEncontrada from './NoEncontrada';
 import BotonesCompartir from '../components/ui/BotonesCompartir';
 import TarjetasTareas from '../components/ui/TarjetasTareas';
 import { getEstacion } from '../lib/estaciones';
 import { AUTORIA } from '../lib/guiaAula';
 import { URL_LICENCIA } from '../lib/sitio';
-import { TAREAS, imagenMuestra, rutaTarea } from '../lib/tareas';
+import { TAREAS, imagenMuestra, rutaPictos, rutaTarea } from '../lib/tareas';
 
 const panel = 'bg-white dark:bg-slate-900 rounded-3xl shadow-sm border border-slate-200 dark:border-slate-800 p-6 sm:p-8';
 const titulo = 'text-2xl font-extrabold text-slate-900 dark:text-white mb-5 flex items-center gap-3';
@@ -43,6 +43,14 @@ export default function Tarea() {
           <BotonesCompartir ruta={rutaTarea(t)} mensaje={`«${t.tarea}», una tarea de ${t.estacion} con fichas gratis para imprimir.`} />
         </div>
       </section>
+
+      <Link to={rutaPictos(t)} className="group flex items-center gap-5 p-6 sm:p-8 rounded-3xl bg-indigo-900 text-white hover:bg-indigo-800 transition-colors">
+        <Volume2 aria-hidden="true" className="w-10 h-10 shrink-0 text-amber-300" />
+        <span className="flex-1">
+          <span className="block text-xl sm:text-2xl font-extrabold font-heading">Instrucciones con pictogramas y sonido</span>
+          <span className="block mt-1 text-indigo-100">Para quien aún no lee: en una tableta, en la pizarra o impresas.</span>
+        </span>
+      </Link>
 
       <section aria-labelledby="titulo-muestras">
         <h2 id="titulo-muestras" className="text-2xl font-extrabold text-slate-900 dark:text-white mb-1">Así son las fichas</h2>

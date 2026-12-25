@@ -9,6 +9,10 @@
       "destination": "/tareas/:tarea/index.html"
     },
     {
+      "source": "/tareas/:tarea(describo-objetos|litros-medios-y-cuartos|leo-carteles|combina-las-lineas|el-camino-de-los-cuentos)/pictogramas",
+      "destination": "/tareas/:tarea/pictogramas/index.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
