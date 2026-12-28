@@ -1,23 +1,24 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Reveal } from '../components/Reveal';
 import { useSearchParams } from 'react-router-dom';
 import { Search, Shapes, FileText, ChevronRight, HardDrive, FolderOpen, Loader2, GraduationCap } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useData } from '../context/DataContext';
 import { COL_MATERIALES } from '../lib/appwrite';
+import { useMateriales } from '../hooks/useMateriales';
 import { useColeccion } from '../hooks/useColeccion';
 import { FormularioAdmin, Campo, CampoArchivo, BotonNuevo, BotonesAdmin, inputClass } from '../components/admin/Admin';
 import { SkeletonMaterial } from '../components/ui/Skeletons';
 import EstadoVacio from '../components/ui/EstadoVacio';
 import { NOMBRES_ESTACIONES as CATEGORIAS, getEstacion, nombreActual } from '../lib/estaciones';
-import { CURSOS, conCurso, unirCurso } from '../lib/cursos';
-import { cargarMaterialesDrive, materialesDriveGuardados, DRIVE_MATERIALES_URL } from '../lib/materialesDrive';
+import { CURSOS, unirCurso } from '../lib/cursos';
 
 const claseFiltro = (activo) => `flex items-center gap-1.5 px-3 py-1.5 rounded-lg whitespace-nowrap text-sm font-semibold transition-all ${activo ? 'bg-indigo-100 text-indigo-700 dark:bg-indigo-900/50 dark:text-indigo-300 ring-1 ring-inset ring-indigo-300 dark:ring-indigo-700' : 'bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700'}`;
 
 export default function Materiales() {
   const { isAdmin } = useAuth();
-  const { materiales, setMateriales, isLoading } = useData();
+  const { setMateriales } = useData();
+  const { todos, isLoading, cargandoDrive, errorDrive } = useMateriales();
   const col = useColeccion({
     coleccion: COL_MATERIALES,
     setItems: setMateriales,
@@ -50,21 +51,6 @@ export default function Materiales() {
   const setFiltroCarpeta = (carpeta) => cambiarFiltros({ carpeta });
   const setFiltroCurso = (curso) => cambiarFiltros({ curso });
   const [visibleMateriales, setVisibleMateriales] = useState(6);
-
-  // Materiales de la carpeta de Drive (si está configurada), junto a los subidos a la web
-  // Se muestra al instante la última lista guardada y se sustituye cuando llega la actual
-  const [materialesDrive, setMaterialesDrive] = useState(materialesDriveGuardados);
-  const [cargandoDrive, setCargandoDrive] = useState(!!DRIVE_MATERIALES_URL);
-  const [errorDrive, setErrorDrive] = useState(false);
-  useEffect(() => {
-    let activo = true;
-    cargarMaterialesDrive()
-      .then(lista => { if (activo) setMaterialesDrive(lista); })
-      .catch(e => { console.warn('No se pudieron cargar los materiales de Drive:', e); if (activo) setErrorDrive(true); })
-      .finally(() => { if (activo) setCargandoDrive(false); });
-    return () => { activo = false; };
-  }, []);
-  const todos = [...materiales.map(m => ({ ...m, categoria: nombreActual(m.categoria) })), ...materialesDrive].map(conCurso).sort((a, b) => (b.$createdAt || '').localeCompare(a.$createdAt || ''));
 
   const getCategoryIcon = (cat) => {
     const est = getEstacion(cat);
@@ -175,7 +161,7 @@ export default function Materiales() {
       {cargandoDrive && !isLoading && (
         <p role="status" className="flex items-center gap-2 text-sm font-medium text-slate-500 dark:text-slate-400">
           <Loader2 className="w-4 h-4 animate-spin" />
-          {materialesDrive.length ? 'Actualizando los materiales de Drive…' : 'Cargando los materiales de Drive…'}
+          {todos.some(m => m.origen === 'drive') ? 'Actualizando los materiales de Drive…' : 'Cargando los materiales de Drive…'}
         </p>
       )}
 
@@ -183,7 +169,7 @@ export default function Materiales() {
         <p className="text-left text-sm text-slate-600 dark:text-slate-400">{sinCurso === 1 ? 'Hay 1 material sin curso, que' : `Hay ${sinCurso} materiales sin curso, que`} no {sinCurso === 1 ? 'aparece' : 'aparecen'} al filtrar por curso. En los subidos a la web, edítalos y márcalo. En los de Drive, escribe «Curso: 2.º de Primaria» al final de la descripción del archivo. Este aviso solo lo ven los docentes.</p>
       )}
 
-      {isAdmin && errorDrive && DRIVE_MATERIALES_URL && (
+      {isAdmin && errorDrive && (
         <p role="status" className="text-left text-sm font-medium text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-900/30 border border-amber-200 dark:border-amber-800 rounded-xl px-4 py-3">No se han podido cargar los materiales de la carpeta de Drive. Se muestran solo los subidos a la web.</p>
       )}
 

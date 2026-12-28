@@ -51,7 +51,7 @@ export const TAREAS = [
     credito: 'Idea original: actividad «Line Combination» de @smartycapy.',
   },
   {
-    slug: 'el-camino-de-los-cuentos', estacion: 'Juegos de mesa', tarea: 'El camino de los cuentos', mini: DIR + 'mini-juego.webp',
+    slug: 'el-camino-de-los-cuentos', estacion: 'Juegos de mesa', tambienEn: 'Lecto-escritura', tarea: 'El camino de los cuentos', mini: DIR + 'mini-juego.webp',
     resumen: 'Juego cooperativo: una sola ficha recorre el inicio, el nudo y el final mientras el equipo inventa un cuento entre todos.',
     trabaja: ['Inventar y contar un cuento con inicio, nudo y final.', 'Usar palabras de enlace para unir las ideas.', 'Escuchar a los demás y ponerse de acuerdo.'],
     material: 'Tablero en A3, 54 cartas, 8 cartas de ayuda, un dado, una ficha y la hoja del cuento.',
