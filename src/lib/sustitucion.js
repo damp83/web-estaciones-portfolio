@@ -27,7 +27,7 @@ export const ANTES = [
 ];
 
 export const SI_ALGO_FALLA = [
-  ['Un equipo no sabe qué hacer', 'Que mire la tarjeta de la estación. Los pasos también están en dibujos y con sonido en la web.'],
+  ['Un equipo no sabe qué hacer', 'Que mire la tarjeta de la estación. Si la tarea tiene código QR, ábrelo con el móvil.'],
   ['Alguien termina antes', 'Puede hacer la ficha del nivel superior o ayudar a un compañero.'],
   ['Hay mucho ruido', 'Pausa el temporizador, pide silencio y sigue cuando estén listos.'],
   ['No da tiempo', 'Quita el último turno. Otro día se hace el que falta.'],

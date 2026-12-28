@@ -1,11 +1,16 @@
 import React from 'react';
 import { ANTES, SI_ALGO_FALLA, crearHorario, estacionDeEquipo } from '../../lib/sustitucion';
 import { URL_WEB } from '../../lib/sitio';
+import { rutaPictos } from '../../lib/tareas';
+import CodigoQR from '../ui/CodigoQR';
 
 const WEB = URL_WEB.replace('https://', '');
 const Apartado = ({ titulo, children }) => <section className="mt-4 break-inside-avoid"><h2 className="text-[13pt] font-extrabold text-indigo-800 mb-1.5">{titulo}</h2>{children}</section>;
 const celda = 'border border-slate-400 px-2 py-1 text-left align-top';
 const Lineas = ({ n }) => Array.from({ length: n }, (_, i) => <span key={i} className="block h-6 border-b border-slate-400" />);
+
+const Enlace = ({ url, texto }) => <a href={url} className="block w-[19mm] shrink-0 text-center text-[6.5pt] leading-tight"><CodigoQR url={url} className="w-[19mm] h-[19mm]" />{texto}</a>;
+const recortar = (t, max) => (t.length > max ? `${t.slice(0, max - 1).trimEnd()}…` : t);
 
 // Las dos hojas que se imprimen. Solo se ven al imprimir (clase «solo-imprimir», en index.css)
 export default function HojaPlan({ plan, estaciones, equipos, desde, hasta }) {
@@ -53,22 +58,23 @@ export default function HojaPlan({ plan, estaciones, equipos, desde, hasta }) {
 
       <div className="break-before-page">
         <h2 className="text-[18pt] font-black leading-none mb-3">Las tareas de hoy</h2>
-        {estaciones.map(({ nombre, tarea, que, material }) => (
-          <article key={nombre} className="mb-2 p-2.5 border border-slate-400 rounded-lg break-inside-avoid text-[9.5pt]">
-            <h3 className="font-extrabold text-[11pt]">{nombre}{tarea && `: ${tarea.tarea}`}</h3>
-            {tarea ? (
-              <>
-                <p className="text-left">{tarea.resumen}</p>
-                <p className="mt-0.5 text-left"><strong>Material:</strong> {tarea.material}</p>
-              </>
-            ) : (
-              <>
-                {que ? <p className="text-left whitespace-pre-line">{que}</p> : <Lineas n={2} />}
-                <p className="mt-0.5 text-left"><strong>Material:</strong> {material || <span className="inline-block w-3/4 border-b border-slate-400" />}</p>
-              </>
-            )}
-          </article>
-        ))}
+        {estaciones.map(({ nombre, tarea, documentos, que, material }) => {
+          const titulo = tarea?.tarea || documentos[0]?.titulo;
+          const queHacen = tarea?.resumen || que.trim() || recortar(documentos[0]?.descripcion || '', 280);
+          const conEnlace = documentos.filter(d => d.archivoUrl);
+          return (
+            <article key={nombre} className="mb-2 p-2.5 border border-slate-400 rounded-lg break-inside-avoid text-[9.5pt] flex gap-3">
+              <div className="flex-1 min-w-0">
+                <h3 className="font-extrabold text-[11pt]">{nombre}{titulo && `: ${recortar(titulo, 80)}`}</h3>
+                {queHacen ? <p className="text-left whitespace-pre-line">{queHacen}</p> : <Lineas n={2} />}
+                {documentos.length > 1 && <p className="mt-0.5 text-left"><strong>También:</strong> {documentos.slice(1).map((d, i) => `(${i + 2}) ${recortar(d.titulo, 60)}`).join(' · ')}</p>}
+                {(tarea || material.trim() || !documentos.length) && <p className="mt-0.5 text-left"><strong>Material:</strong> {tarea?.material || material || <span className="inline-block w-3/4 border-b border-slate-400" />}</p>}
+              </div>
+              {tarea && <Enlace url={URL_WEB + rutaPictos(tarea)} texto="Pasos en dibujos" />}
+              {conEnlace.map(d => <Enlace key={d.$id} url={d.archivoUrl} texto={documentos.length > 1 ? `Documento ${documentos.indexOf(d) + 1}` : 'Abrir el documento'} />)}
+            </article>
+          );
+        })}
 
         <Apartado titulo="Si algo no va bien">
           <ul className="space-y-0.5">{SI_ALGO_FALLA.map(([p, s]) => <li key={p}><strong>{p}:</strong> {s}</li>)}</ul>
