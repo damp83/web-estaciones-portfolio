@@ -122,9 +122,15 @@
 }
 .animate-grow-x { transform-origin: left; animation: grow-x 0.8s ease-out 0.5s both; }
 
+/* Hojas que solo se ven al imprimir. Con «imprimir-aparte» en el body, el resto de la página no se imprime */
+.solo-imprimir { display: none; }
 @media print {
   .reveal { opacity: 1; transform: none; transition: none; }
+  .imprimir-aparte { background: #fff; }
+  .imprimir-aparte > #root { display: none; }
+  .solo-imprimir { display: block; }
 }
+@page { size: A4; margin: 12mm; }
 
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }

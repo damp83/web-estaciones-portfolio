@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Play, Minus, Plus, Timer, Trash2, Volume2, VolumeX } from 'lucide-react';
+import { Play, Timer, Trash2, Volume2, VolumeX } from 'lucide-react';
 import { NOMBRES_ESTACIONES, getEstacion } from '../lib/estaciones';
 import { crearSesion, crearTiempoSuelto, duracionTotal, formatoTiempo } from '../lib/rotaciones';
 import { callar, prepararSonido, sonar } from '../lib/sonidos';
 import { useTemporizador } from '../hooks/useTemporizador';
+import Minutos from '../components/ui/Minutos';
 import PantallaClase from '../components/temporizador/PantallaClase';
 
 const CLAVE = 'temporizador:v1';
@@ -30,20 +31,6 @@ const campo = 'w-full px-3 py-2.5 rounded-xl border border-slate-300 dark:border
 const botonPrincipal = 'inline-flex items-center justify-center gap-3 w-full sm:w-auto px-8 py-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-lg font-bold shadow-lg transition-colors focus:outline-none focus-visible:ring-4 focus-visible:ring-indigo-300';
 
 const botonSonido = 'inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-sm bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors';
-
-const Minutos = ({ etiqueta, valor, min, max, onChange }) => {
-  const boton = 'p-3 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 disabled:opacity-40 transition-colors';
-  return (
-    <div role="group" aria-label={etiqueta}>
-      <p className="text-left text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">{etiqueta}</p>
-      <div className="flex items-center gap-3">
-        <button type="button" aria-label="Quitar un minuto" disabled={valor <= min} onClick={() => onChange(valor - 1)} className={boton}><Minus className="w-5 h-5" /></button>
-        <output className="w-24 text-center text-2xl font-black font-heading tabular-nums text-slate-900 dark:text-white">{valor} min</output>
-        <button type="button" aria-label="Añadir un minuto" disabled={valor >= max} onClick={() => onChange(valor + 1)} className={boton}><Plus className="w-5 h-5" /></button>
-      </div>
-    </div>
-  );
-};
 
 export default function Temporizador() {
   const [ajustes, setAjustes] = useState(leerAjustes);
