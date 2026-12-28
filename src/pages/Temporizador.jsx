@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { Play, Timer, Trash2, Volume2, VolumeX } from 'lucide-react';
 import { NOMBRES_ESTACIONES, getEstacion } from '../lib/estaciones';
 import { crearSesion, crearTiempoSuelto, duracionTotal, formatoTiempo } from '../lib/rotaciones';
 import { callar, prepararSonido, sonar } from '../lib/sonidos';
+import { leerEnlaceTemporizador } from '../lib/enlaceTemporizador';
 import { useTemporizador } from '../hooks/useTemporizador';
 import Minutos from '../components/ui/Minutos';
 import PantallaClase from '../components/temporizador/PantallaClase';
@@ -32,15 +34,26 @@ const botonPrincipal = 'inline-flex items-center justify-center gap-3 w-full sm:
 
 const botonSonido = 'inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-sm bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors';
 
+// Con un enlace preparado (el del plan para un sustituto) se abre con esos ajustes. Al cambiar de enlace se empieza de nuevo
 export default function Temporizador() {
-  const [ajustes, setAjustes] = useState(leerAjustes);
+  const { hash } = useLocation();
+  return <Ajustes key={hash} enlace={leerEnlaceTemporizador(hash)} enlaceRoto={/^#\d/.test(hash) && !leerEnlaceTemporizador(hash)} />;
+}
+
+function Ajustes({ enlace, enlaceRoto }) {
+  const [ajustes, setAjustes] = useState(() => {
+    if (!enlace) return leerAjustes();
+    const { estaciones, minutos, recogida, equipos } = enlace;
+    return { ...leerAjustes(), estaciones, minutos, recogida, equipos };
+  });
   const { estaciones, minutos, recogida, equipos, suelto, sonido } = ajustes;
   const cambiar = (cambios) => setAjustes(prev => ({ ...prev, ...cambios }));
-  useEffect(() => { try { localStorage.setItem(CLAVE, JSON.stringify(ajustes)); } catch { /* modo privado */ } }, [ajustes]);
+  // Los ajustes de un enlace no sustituyen a los que ya tuviera guardados este dispositivo
+  useEffect(() => { if (!enlace) try { localStorage.setItem(CLAVE, JSON.stringify(ajustes)); } catch { /* modo privado */ } }, [ajustes]);
 
   const total = estaciones.length;
   // Turnos de hoy: permite repartir la sesión en dos días
-  const [rango, setRango] = useState([1, NOMBRES_ESTACIONES.length]);
+  const [rango, setRango] = useState(enlace ? [enlace.desde, enlace.hasta] : [1, NOMBRES_ESTACIONES.length]);
   const hasta = Math.min(rango[1], total), desde = Math.min(rango[0], hasta);
   const alternarEstacion = (nombre) => {
     const nuevas = NOMBRES_ESTACIONES.filter(n => (n === nombre ? !estaciones.includes(n) : estaciones.includes(n)));
@@ -63,6 +76,17 @@ export default function Temporizador() {
         <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white flex items-center gap-3"><Timer aria-hidden="true" className="w-8 h-8 text-indigo-600 dark:text-indigo-400" /> Temporizador</h1>
         <p className="text-slate-600 dark:text-slate-400 mt-2 text-left max-w-3xl">Proyéctalo en la pizarra: marca los turnos, avisa para recoger y muestra a qué estación va cada equipo.</p>
       </div>
+
+      {enlace && reloj.estado !== 'pausado' && (
+        <div className="flex flex-col sm:flex-row sm:items-center gap-4 p-5 rounded-2xl bg-emerald-50 dark:bg-emerald-950 border border-emerald-300 dark:border-emerald-800">
+          <div className="flex-1 text-left text-emerald-900 dark:text-emerald-100">
+            <p className="text-left font-bold text-lg">El temporizador ya está preparado</p>
+            <p className="text-left">{total} estaciones, {minutos} min en cada una, {desde === hasta ? `turno ${desde}` : `turnos del ${desde} al ${hasta}`}. Prueba antes el sonido, al final de la página. <Link to="/temporizador" className="underline font-bold">Usar otros ajustes</Link></p>
+          </div>
+          <button type="button" onClick={() => empezar(fases)} className={botonPrincipal}><Play className="w-6 h-6" /> Empezar la sesión</button>
+        </div>
+      )}
+      {enlaceRoto && <p className="p-5 rounded-2xl text-left font-bold bg-amber-50 dark:bg-amber-900/30 border border-amber-300 dark:border-amber-800 text-amber-900 dark:text-amber-200">La dirección no está completa. Revísala o elige los ajustes a mano.</p>}
 
       {reloj.estado === 'pausado' && !abierta && (
         <div className="flex flex-col sm:flex-row sm:items-center gap-4 p-5 rounded-2xl bg-amber-50 dark:bg-amber-900/30 border border-amber-300 dark:border-amber-800">
@@ -112,7 +136,7 @@ export default function Temporizador() {
               <input key={i} type="text" maxLength={20} aria-label={`Nombre del equipo ${i + 1}`} value={equipos[i]} placeholder={`Equipo ${i + 1}`} onChange={e => cambiar({ equipos: equipos.map((x, j) => (j === i ? e.target.value : x)) })} className={campo} />
             ))}
           </div>
-          <p className="mt-2 text-left text-xs text-slate-600 dark:text-slate-400">Se guardan solo en este dispositivo.</p>
+          <p className="mt-2 text-left text-xs text-slate-600 dark:text-slate-400">{enlace ? 'Vienen del enlace. No cambian los que tuvieras guardados.' : 'Se guardan solo en este dispositivo.'}</p>
         </fieldset>
 
         <div className="flex flex-col sm:flex-row sm:items-center gap-4">

@@ -20,7 +20,8 @@ export default function Privacidad() {
       <Seccion titulo="Qué datos usamos">
         <p><strong>Visitas.</strong> Contamos las visitas y la velocidad de carga con las herramientas de Vercel, que no usan cookies. No sirven para saber quién eres.</p>
         <p><strong>Correo.</strong> Si nos escribes, usamos tu dirección y tu mensaje solo para responderte.</p>
-        <p><strong>Tu navegador.</strong> Guarda tus preferencias, como el modo oscuro o el tamaño del texto, y la lista de materiales, para que la web cargue antes. Esa información no sale de tu dispositivo.</p>
+        <p><strong>Tu navegador.</strong> Guarda tus preferencias, como el modo oscuro o el tamaño del texto, lo que escribes en el temporizador y en el plan para un sustituto, y la lista de materiales, para que la web cargue antes. Esa información no sale de tu dispositivo.</p>
+        <p><strong>Planes para un sustituto.</strong> Si envías un plan, lo que has escrito va dentro del propio enlace. No guardamos ninguna copia, pero lo verá cualquiera que tenga el enlace.</p>
         <p><strong>Acceso de docentes.</strong> Quien inicia sesión para publicar contenidos usa una cuenta, y su navegador guarda la sesión abierta. Para leer y descargar no hace falta registrarse.</p>
       </Seccion>
       <Seccion titulo="Servicios que utilizamos">

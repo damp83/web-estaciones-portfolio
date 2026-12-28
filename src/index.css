@@ -130,6 +130,9 @@
   .imprimir-aparte > #root { display: none; }
   .solo-imprimir { display: block; }
 }
+/* Vista previa de las hojas en pantalla, a tamaño A4 (el componente VistaPrevia la reduce) */
+.vista-previa .hoja { width: 210mm; min-height: 297mm; padding: 12mm; background: #fff; box-shadow: 0 1px 6px rgb(15 23 42 / 0.3); }
+.vista-previa .hoja + .hoja { margin-top: 20px; }
 @page { size: A4; margin: 12mm; }
 
 @media (prefers-reduced-motion: reduce) {
