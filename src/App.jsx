@@ -88,7 +88,7 @@ const AnimatedRoutes = () => {
 function AppContent() {
 
   return (
-    <div className="min-h-screen font-sans transition-colors duration-500 antialiased selection:bg-indigo-500/30 overflow-x-hidden relative flex flex-col bg-mesh-light">
+    <div className="min-h-screen font-sans transition-colors duration-500 antialiased selection:bg-indigo-500/30 overflow-x-hidden supports-[overflow:clip]:overflow-x-clip relative flex flex-col bg-mesh-light">
       <a href="#contenido" className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[300] focus:px-4 focus:py-2 focus:rounded-xl focus:bg-indigo-600 focus:text-white focus:font-bold focus:shadow-lg">Saltar al contenido</a>
       <Navbar />
       

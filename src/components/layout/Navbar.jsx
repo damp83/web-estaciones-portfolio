@@ -92,7 +92,7 @@ export default function Navbar() {
           </header>
 
           {/* Modern Floating Pill Navigation (Desktop) */}
-          <div className="hidden lg:flex justify-center sticky top-6 z-[60] px-4 transition-all duration-500 pointer-events-none mb-4">
+          <div className="hidden lg:flex justify-center relative z-[60] px-4 transition-all duration-500 pointer-events-none mb-4">
             <nav className={`pointer-events-auto flex items-center gap-1.5 p-1.5 rounded-2xl transition-all duration-300 ${scrolled ? 'glass-pill scale-95 origin-top' : 'bg-white/40 dark:bg-slate-900/40 backdrop-blur-md shadow-sm border border-slate-200/50 dark:border-slate-800/50'}`}>
                {enlaces.map(e => <NavItem key={e.to} {...e} />)}
             </nav>
