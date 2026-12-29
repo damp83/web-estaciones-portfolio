@@ -4,6 +4,7 @@ import { Pencil, Printer, Timer } from 'lucide-react';
 import { useHojaPlan } from '../../hooks/useHojaPlan';
 import { rutaTemporizador } from '../../lib/enlaceTemporizador';
 import VistaPrevia from './VistaPrevia';
+import HojaPlan from './HojaPlan';
 
 const secundario = 'inline-flex items-center justify-center gap-3 px-6 py-4 rounded-2xl font-bold border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors';
 
@@ -28,7 +29,7 @@ export default function PlanRecibido({ plan, onCopiar }) {
         <button type="button" onClick={copiar} className={secundario}><Pencil aria-hidden="true" className="w-5 h-5" /> Hacer una copia y cambiarla</button>
       </div>
       <p role="status" className="empty:hidden text-left font-bold text-amber-800 dark:text-amber-300">{aviso}</p>
-      <VistaPrevia hoja={hoja} />
+      <VistaPrevia><HojaPlan {...hoja} /></VistaPrevia>
     </div>
   );
 }

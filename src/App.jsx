@@ -29,6 +29,7 @@ const Galeria = lazy(() => import('./pages/Galeria'));
 const Llevatelo = lazy(() => import('./pages/Llevatelo'));
 const Tarea = lazy(() => import('./pages/Tarea'));
 const TareaPictogramas = lazy(() => import('./pages/TareaPictogramas'));
+const Planificador = lazy(() => import('./pages/Planificador'));
 const Sustitucion = lazy(() => import('./pages/Sustitucion'));
 const Temporizador = lazy(() => import('./pages/Temporizador'));
 const Privacidad = lazy(() => import('./pages/Privacidad'));
@@ -75,6 +76,7 @@ const AnimatedRoutes = () => {
           <Route path="/llevatelo" element={<Llevatelo />} />
           <Route path="/tareas/:slug" element={<Tarea />} />
           <Route path="/tareas/:slug/pictogramas" element={<TareaPictogramas />} />
+          <Route path="/planificador" element={<Planificador />} />
           <Route path="/sustitucion" element={<Sustitucion />} />
           <Route path="/temporizador" element={<Temporizador />} />
           <Route path="/privacidad" element={<Privacidad />} />

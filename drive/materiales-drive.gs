@@ -46,9 +46,34 @@ const TIPOS = {
   'application/vnd.ms-powerpoint': 'presentación',
 };
 
-function doGet() {
-  const json = CacheService.getScriptCache().get(CLAVE_CACHE) || generarLista_(MINUTOS_CACHE);
+// Sin parámetros devuelve la lista; con ?archivo=ID, el contenido de ese archivo (para el planificador semanal)
+function doGet(e) {
+  const id = e && e.parameter && e.parameter.archivo;
+  const json = id ? JSON.stringify(leerArchivo_(id)) : lista_();
   return ContentService.createTextOutput(json).setMimeType(ContentService.MimeType.JSON);
+}
+
+function lista_() {
+  return CacheService.getScriptCache().get(CLAVE_CACHE) || generarLista_(MINUTOS_CACHE);
+}
+
+const MAX_MB_DESCARGA = 20;
+
+// Solo entrega archivos que están en la lista publicada y que siguen compartidos con cualquiera que tenga el enlace.
+// Los documentos de Google se convierten a PDF
+function leerArchivo_(id) {
+  try {
+    if (!JSON.parse(lista_()).materiales.some(function (m) { return m.id === id; })) return { error: 'no-publicado' };
+    const archivo = DriveApp.getFileById(id);
+    const acceso = archivo.getSharingAccess();
+    if (archivo.isTrashed() || (acceso !== DriveApp.Access.ANYONE && acceso !== DriveApp.Access.ANYONE_WITH_LINK)) return { error: 'no-publicado' };
+    const tipo = archivo.getMimeType();
+    if (tipo.indexOf('video/') === 0 || archivo.getSize() > MAX_MB_DESCARGA * 1024 * 1024) return { error: 'grande' };
+    const blob = tipo.indexOf('application/vnd.google-apps.') === 0 ? archivo.getAs('application/pdf') : archivo.getBlob();
+    return { id: id, nombre: archivo.getName(), tipo: blob.getContentType(), datos: Utilities.base64Encode(blob.getBytes()) };
+  } catch (err) {
+    return { error: 'fallo' };
+  }
 }
 
 // Recorre Drive y guarda la lista en la caché durante los minutos indicados

@@ -1,20 +1,17 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ArrowLeft, FileText, Plus, Printer, RotateCcw, Timer, Trash2, X } from 'lucide-react';
+import { ArrowLeft, Printer, RotateCcw, Timer, Trash2 } from 'lucide-react';
 import Minutos from '../components/ui/Minutos';
 import Plegable from '../components/ui/Plegable';
 import BotonesCompartir from '../components/ui/BotonesCompartir';
 import VistaPrevia from '../components/sustitucion/VistaPrevia';
+import HojaPlan from '../components/sustitucion/HojaPlan';
 import PlanRecibido from '../components/sustitucion/PlanRecibido';
-import BuscadorDocumentos from '../components/sustitucion/BuscadorDocumentos';
-import { NOMBRES_ESTACIONES, getEstacion } from '../lib/estaciones';
+import ElegirTareas from '../components/sustitucion/ElegirTareas';
 import { TEXTOS } from '../lib/sustitucion';
-import { DOC, MAX_DOCS, MAX_TEXTO, NO_HOY, OTRA, enlaceAPlan, esEnlacePlan, planAEnlace, planInicial, tareasDe, validarPlan } from '../lib/planSustitucion';
+import { CLAVE_PLAN as CLAVE, MAX_TEXTO, enlaceAPlan, esEnlacePlan, planAEnlace, planInicial, validarPlan } from '../lib/planSustitucion';
 import { rutaTemporizador } from '../lib/enlaceTemporizador';
 import { useHojaPlan } from '../hooks/useHojaPlan';
-
-const CLAVE = 'sustitucion:v1';
-const BUSCAR = 'buscar';
 
 // Si ya se han escrito los nombres de los equipos en el temporizador, se aprovechan
 const inicial = () => {
@@ -62,13 +59,6 @@ function Formulario() {
   useEffect(() => guardar(plan), [plan]);
   const { hoja, materiales, buscarDoc, cargando, aviso } = useHojaPlan(plan);
   const { estaciones: deHoy, equipos, desde, hasta } = hoja;
-  const total = deHoy.length;
-
-  // Documentos de una estación: el primero va en «eleccion» y los demás en «mas»
-  const [buscador, setBuscador] = useState(null);
-  const [curso, setCurso] = useState('');
-  const docsDe = (n) => (plan.estaciones[n].eleccion.startsWith(DOC) ? [plan.estaciones[n].eleccion, ...plan.estaciones[n].mas] : []);
-  const ponerDocs = (n, [primero, ...mas]) => cambiarEstacion(n, { eleccion: primero || OTRA, mas });
 
   const entrada = (clave, etiqueta, extra) => (
     <label><span className={rotulo}>{etiqueta}</span><input type="text" maxLength={60} value={plan[clave]} onChange={e => cambiar({ [clave]: e.target.value })} className={campo} {...extra} /></label>
@@ -108,47 +98,7 @@ function Formulario() {
         <h2 className={`${tituloPanel} !mb-2`}>Las tareas</h2>
         <p className="mb-6 text-left text-slate-600 dark:text-slate-400">Elige una tarea de la web, busca un documento de los que habéis subido a Materiales o escribe otra. Los documentos salen en el plan con su título y un código QR para abrirlos.</p>
         <p role="status" className="empty:hidden mb-5 text-left font-bold text-amber-800 dark:text-amber-300">{aviso}</p>
-        <div className="space-y-5">
-          {NOMBRES_ESTACIONES.map(n => {
-            const { icono: Icono, texto } = getEstacion(n);
-            const e = plan.estaciones[n];
-            const docs = docsDe(n), esDoc = docs.length > 0;
-            const elegir = (valor) => (valor === BUSCAR ? setBuscador(n) : cambiarEstacion(n, { eleccion: valor, mas: [] }));
-            return (
-              <div key={n} className="grid grid-cols-1 md:grid-cols-[12rem_1fr] gap-x-5 gap-y-2 md:items-center">
-                <label htmlFor={`tarea-${n}`} className="flex items-center gap-2 font-bold text-slate-800 dark:text-white"><Icono aria-hidden="true" className={`w-5 h-5 ${texto}`} /> {n}</label>
-                <select id={`tarea-${n}`} value={esDoc ? 'doc' : e.eleccion} onChange={x => elegir(x.target.value)} className={campo}>
-                  <optgroup label="Tareas de la web">{tareasDe(n).map(t => <option key={t.slug} value={t.slug}>{t.tarea}</option>)}</optgroup>
-                  {esDoc && <option value="doc">{docs.length === 1 ? 'Documento subido' : `${docs.length} documentos subidos`}</option>}
-                  {!esDoc && <option value={BUSCAR}>Buscar un documento subido…</option>}
-                  <option value={OTRA}>Otra tarea (la escribo yo)</option>
-                  <option value={NO_HOY} disabled={e.eleccion !== NO_HOY && total <= 2}>Hoy no se hace</option>
-                </select>
-                {(e.eleccion === OTRA || esDoc) && (
-                  <div className="md:col-start-2 min-w-0 grid grid-cols-1 gap-3">
-                    {esDoc && (
-                      <ul className="space-y-2">
-                        {docs.map(id => {
-                          const d = buscarDoc(id), nombre = d?.titulo || (cargando ? 'Cargando…' : 'Este documento ya no está');
-                          return (
-                            <li key={id} className="flex items-center gap-2 pl-3 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-slate-900 dark:text-white">
-                              <FileText aria-hidden="true" className="w-5 h-5 shrink-0 text-indigo-600 dark:text-indigo-400" />
-                              <span className="flex-1 min-w-0 py-2 text-left font-bold [overflow-wrap:anywhere]">{d?.archivoUrl ? <a href={d.archivoUrl} target="_blank" rel="noopener noreferrer" className="hover:underline">{nombre}</a> : nombre}</span>
-                              <button type="button" aria-label={`Quitar «${nombre}» de ${n}`} onClick={() => ponerDocs(n, docs.filter(x => x !== id))} className="p-3 rounded-xl hover:bg-indigo-100 dark:hover:bg-indigo-900"><X className="w-5 h-5" /></button>
-                            </li>
-                          );
-                        })}
-                        {docs.length < MAX_DOCS && <li className="text-left"><button type="button" aria-label={`Añadir otro documento a ${n}`} onClick={() => setBuscador(n)} className="inline-flex items-center gap-2 py-2 font-bold text-indigo-600 dark:text-indigo-400 hover:underline"><Plus aria-hidden="true" className="w-5 h-5" /> Añadir otro documento</button></li>}
-                      </ul>
-                    )}
-                    <textarea aria-label={`Qué hacen en ${n}`} rows={2} maxLength={280} value={e.que} placeholder={(esDoc && buscarDoc(e.eleccion)?.descripcion?.slice(0, 280)) || 'Qué hacen, en dos o tres frases'} onChange={x => cambiarEstacion(n, { que: x.target.value })} className={campo} />
-                    <input aria-label={`Material de ${n}`} type="text" maxLength={110} value={e.material} placeholder="Material" onChange={x => cambiarEstacion(n, { material: x.target.value })} className={campo} />
-                  </div>
-                )}
-              </div>
-            );
-          })}
-        </div>
+        <ElegirTareas plan={plan} cambiarEstacion={cambiarEstacion} materiales={materiales} buscarDoc={buscarDoc} cargando={cargando} />
         <p className="mt-6 text-left text-sm text-slate-600 dark:text-slate-400">Deja los documentos impresos en su bandeja: el código QR es por si falta alguno.</p>
       </section>
 
@@ -198,7 +148,7 @@ function Formulario() {
 
       <div className="xl:sticky xl:top-6 xl:h-[calc(100vh-3rem)] flex flex-col gap-5">
         <button type="button" onClick={() => window.print()} className="inline-flex items-center justify-center gap-3 px-6 py-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-lg font-bold shadow-lg transition-colors"><Printer aria-hidden="true" className="w-6 h-6" /> Imprimir o guardar en PDF</button>
-        <VistaPrevia hoja={hoja} className="flex-1" />
+        <VistaPrevia className="flex-1"><HojaPlan {...hoja} /></VistaPrevia>
       </div>
       </div>
 
@@ -216,9 +166,6 @@ function Formulario() {
         <button type="button" onClick={borrar} className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl font-bold text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors"><Trash2 aria-hidden="true" className="w-5 h-5" /> Borrar todo</button>
         <p className="text-left text-sm text-slate-600 dark:text-slate-400">Se guarda solo en este dispositivo.</p>
       </div>
-
-      {buscador && <BuscadorDocumentos materiales={materiales} estacion={buscador} elegidos={docsDe(buscador).map(id => id.slice(DOC.length))} curso={curso} setCurso={setCurso} cargando={cargando}
-        onElegir={id => ponerDocs(buscador, [...docsDe(buscador), DOC + id])} onCerrar={() => setBuscador(null)} />}
     </div>
   );
 }

@@ -3,6 +3,7 @@ import { TAREAS } from './tareas';
 import { TEXTOS } from './sustitucion';
 
 // Datos del plan para un sustituto: valores iniciales, comprobación y paso a enlace
+export const CLAVE_PLAN = 'sustitucion:v1'; // donde se guarda en el navegador
 export const NO_HOY = 'no', OTRA = 'otra';
 export const DOC = 'doc:'; // un documento subido se guarda como «doc:<id>»
 export const MAX_DOCS = 3; // por ejemplo, una ficha por nivel
