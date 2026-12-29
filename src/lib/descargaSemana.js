@@ -14,6 +14,7 @@ export const MOTIVOS = {
   fallo: 'no se ha podido descargar',
   formato: 'está en su carpeta, pero no se puede unir al PDF',
   aparte: 'está en su carpeta: imprímelo aparte, en A3',
+  paginas: 'no tiene alguna de las páginas indicadas',
 };
 const fallo = (motivo) => Object.assign(new Error(motivo), { motivo });
 
@@ -107,7 +108,8 @@ export async function prepararDescarga({ titulo, sesiones, turnos, lista, repeti
     if (tipo !== 'application/pdf') throw fallo('formato');
     if (!origenes.has(p.url)) origenes.set(p.url, await PDFDocument.load(a.bytes));
     const origen = origenes.get(p.url);
-    return doc.copyPages(origen, (p.paginas ? p.paginas.map(n => n - 1) : origen.getPageIndices()).filter(i => i < origen.getPageCount()));
+    if (p.paginas?.some(n => n > origen.getPageCount())) throw fallo('paginas');
+    return doc.copyPages(origen, p.paginas ? p.paginas.map(n => n - 1) : origen.getPageIndices());
   };
 
   const avisos = [];
@@ -124,7 +126,7 @@ export async function prepararDescarga({ titulo, sesiones, turnos, lista, repeti
       if (!archivos.has(p.url)) { avisar(motivos.get(p.url)); continue; }
       if (p.aparte) { avisar('aparte'); continue; }
       let paginas;
-      try { paginas = await paginasDe(p); } catch { avisar('formato'); continue; } // Word, PDF con contraseña…
+      try { paginas = await paginasDe(p); } catch (err) { avisar(err.motivo || 'formato'); continue; } // Word, PDF con contraseña…
       for (let c = 0; c < (repetir ? p.copias : 1); c++) {
         for (const pag of paginas) {
           if (c === 0) { doc.addPage(pag); continue; }
@@ -146,7 +148,7 @@ export async function prepararDescarga({ titulo, sesiones, turnos, lista, repeti
       if (!a || vistos.has(p.url)) continue;
       vistos.add(p.url);
       const extension = EXTENSIONES[tipoReal(a)] || (a.nombre?.match(/\.([a-z0-9]{2,5})$/i)?.[1] || 'bin').toLowerCase();
-      const base = `${i + 1} ${limpio(e.nombre)}/${limpio(p.drive || !p.url.startsWith('/') ? p.titulo : `${e.tarea} - ${p.titulo}`)}`;
+      const base = `${i + 1} ${limpio(e.nombre)}/${limpio(!p.url.startsWith('/') ? p.original : `${e.tarea} - ${p.titulo}`)}`;
       let ruta = `${base}.${extension}`;
       for (let n = 2; contenido[ruta]; n++) ruta = `${base} (${n}).${extension}`;
       contenido[ruta] = a.bytes;

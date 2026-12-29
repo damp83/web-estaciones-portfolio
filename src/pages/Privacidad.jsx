@@ -25,7 +25,7 @@ export default function Privacidad() {
         <p><strong>Acceso de docentes.</strong> Quien inicia sesión para publicar contenidos usa una cuenta, y su navegador guarda la sesión abierta. Para leer y descargar no hace falta registrarse.</p>
       </Seccion>
       <Seccion titulo="Servicios que utilizamos">
-        <p>La web está alojada en Vercel. Los contenidos se guardan en Appwrite y algunos materiales, en Google Drive. Estos proveedores reciben datos técnicos, como la dirección IP, para poder enviarte las páginas. Si abres un archivo de Drive o envías un enlace por WhatsApp, se aplican las condiciones de esos servicios.</p>
+        <p>La web está alojada en Vercel. Los contenidos se guardan en Appwrite y algunos materiales, en Google Drive, que también envía las miniaturas y la vista previa de esos documentos. Estos proveedores reciben datos técnicos, como la dirección IP, para poder enviarte las páginas. Si abres un archivo de Drive o envías un enlace por WhatsApp, se aplican las condiciones de esos servicios.</p>
       </Seccion>
       <Seccion titulo="Imágenes del alumnado">
         <p>Si apareces tú, o tu hijo o hija, en una imagen y quieres que la retiremos, escríbenos a {correo} y la quitaremos.</p>

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { FileText, Plus, X } from 'lucide-react';
 import { NOMBRES_ESTACIONES, getEstacion } from '../../lib/estaciones';
 import { DOC, MAX_DOCS, NO_HOY, OTRA, tareasDe } from '../../lib/planSustitucion';
+import { usosDeDocumentos } from '../../lib/semanas';
 import BuscadorDocumentos from './BuscadorDocumentos';
 
 const BUSCAR = 'buscar';
@@ -9,11 +10,12 @@ const campo = 'w-full px-3 py-2.5 rounded-xl border border-slate-300 dark:border
 
 // Tarea de cada estación: una de la web, documentos subidos, otra escrita a mano o ninguna.
 // Lo usan el plan para un sustituto y el planificador semanal
-export default function ElegirTareas({ plan, cambiarEstacion, materiales, buscarDoc, cargando }) {
+export default function ElegirTareas({ plan, cambiarEstacion, materiales, buscarDoc, cargando, semanaId }) {
   const total = NOMBRES_ESTACIONES.filter(n => plan.estaciones[n].eleccion !== NO_HOY).length;
 
   // Documentos de una estación: el primero va en «eleccion» y los demás en «mas»
-  const [buscador, setBuscador] = useState(null);
+  const [buscador, abrirBuscador] = useState(null); // { estacion, usos }
+  const setBuscador = (estacion) => abrirBuscador(estacion && { estacion, usos: usosDeDocumentos(semanaId) });
   const [curso, setCurso] = useState('');
   const docsDe = (n) => (plan.estaciones[n].eleccion.startsWith(DOC) ? [plan.estaciones[n].eleccion, ...plan.estaciones[n].mas] : []);
   const ponerDocs = (n, [primero, ...mas]) => cambiarEstacion(n, { eleccion: primero || OTRA, mas });
@@ -61,8 +63,8 @@ export default function ElegirTareas({ plan, cambiarEstacion, materiales, buscar
         );
       })}
     </div>
-      {buscador && <BuscadorDocumentos materiales={materiales} estacion={buscador} elegidos={docsDe(buscador).map(id => id.slice(DOC.length))} curso={curso} setCurso={setCurso} cargando={cargando}
-        onElegir={id => ponerDocs(buscador, [...docsDe(buscador), DOC + id])} onCerrar={() => setBuscador(null)} />}
+      {buscador && <BuscadorDocumentos materiales={materiales} estacion={buscador.estacion} usos={buscador.usos} elegidos={docsDe(buscador.estacion).map(id => id.slice(DOC.length))} curso={curso} setCurso={setCurso} cargando={cargando}
+        onElegir={id => ponerDocs(buscador.estacion, [...docsDe(buscador.estacion), DOC + id])} onCerrar={() => setBuscador(null)} />}
     </>
   );
 }

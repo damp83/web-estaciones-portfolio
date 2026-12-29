@@ -76,7 +76,7 @@ El script solo devuelve la lista de archivos ya compartidos con «Cualquier pers
 Para que nadie tenga que esperar a que el script recorra Drive al abrir la web:
 
 1. En el editor del script, elige la función **instalarActualizacionAutomatica** y pulsa **Ejecutar** (solo una vez). Si pide un permiso nuevo («ejecutar cuando no estés presente»), acéptalo.
-2. Desde ese momento, Google renueva la lista cada 5 minutos en segundo plano.
+2. Desde ese momento, Google renueva la lista en segundo plano: cada 5 minutos si hay pocos archivos y más despacio si hay muchos, para no pasar del tiempo diario que Google permite. Al ejecutar **probar**, el registro dice cada cuánto.
 
 Para desactivarlo, ejecuta **quitarActualizacionAutomatica**. Si en el paso 2.5 restringiste los permisos con `oauthScopes`, asegúrate de que incluye también `https://www.googleapis.com/auth/script.scriptapp`; sin él, el activador no se puede crear.
 
@@ -84,7 +84,7 @@ Además, cada navegador guarda la última lista recibida: a partir de la segunda
 
 ## Uso diario
 
-- **Añadir un material:** arrástralo a la subcarpeta de su estación. Aparece en la web en unos **5 minutos** (la lista se guarda en caché ese tiempo).
+- **Añadir un material:** arrástralo a la subcarpeta de su estación. Aparece en la web en unos **5 minutos** (algo más si la carpeta tiene cientos de archivos). Para verlo al momento, ejecuta **vaciarCache** en el script. Caben hasta 2000 archivos.
 - **Subcarpetas:** dentro de cada estación se pueden crear subcarpetas (hasta 3 niveles), por ejemplo `Lecto-escritura / Fichas de trazo / Vocales`. En la web, cada tarjeta muestra su carpeta y, al elegir una estación, aparece una segunda fila de botones para ver solo una subcarpeta. Se puede enlazar directamente: `/materiales?estacion=Lecto-escritura&carpeta=Fichas de trazo`.
 - **Título:** es el nombre del archivo, sin la extensión. Ponle un nombre claro, por ejemplo `Regletas – sumas hasta 10.pdf`.
 - **Descripción (opcional):** en Drive, selecciona el archivo, abre **Información del archivo → Detalles** y escribe la descripción.
@@ -102,16 +102,18 @@ También funciona con una **unidad compartida** de Google Workspace (el ID se co
 - **Configuración de la unidad compartida** (clic derecho en la unidad → *Configuración de la unidad compartida*): debe estar permitido compartir con personas que no son miembros y con personas ajenas a la organización.
 - **Política de la organización:** el administrador del dominio puede tener bloqueado compartir fuera del centro. Si en «Acceso general» no aparece la opción **Cualquier persona con el enlace**, solo el administrador lo puede cambiar. En ese caso, crea la carpeta en una cuenta de Google que sí lo permita.
 
-## Descargar los materiales desde el planificador semanal
+## Actualizar el script a la versión actual
 
-El planificador (`/planificador`) puede bajar los archivos de Drive en un ZIP. Para eso el script necesita la función `leerArchivo_`. Si lo instalaste antes de que existiera, actualízalo **sin tocar tu `CARPETA_ID`**:
+La versión actual permite descargar los archivos desde el planificador semanal (`/planificador`) y admite hasta 2000 archivos; las anteriores, 500. Para actualizar:
 
-1. En el editor del script, borra la función antigua, desde `function doGet() {` hasta la llave `}` que la cierra.
-2. En su lugar, pega el bloque de [`drive/materiales-drive.gs`](../drive/materiales-drive.gs) que va desde `// Sin parámetros devuelve la lista` hasta justo antes de `// Recorre Drive y guarda la lista`.
-3. Guarda y publica una **versión nueva** (ver «Si cambias el script más adelante»).
-4. Comprueba: abre la URL que termina en `/exec` añadiendo al final `?archivo=prueba`. Debe mostrar `{"error":"no-publicado"}`. Si sale la lista de materiales, la web sigue usando la versión antigua.
+1. Abre el script y **copia tu `CARPETA_ID`** en un sitio aparte.
+2. Borra todo el código, pega el de [`drive/materiales-drive.gs`](../drive/materiales-drive.gs) y vuelve a poner tu `CARPETA_ID` entre las comillas. Guarda.
+3. Ejecuta **probar**: debe decir cuántos archivos se publican.
+4. Publica una **versión nueva** (ver «Si cambias el script más adelante»).
+5. Ejecuta **instalarActualizacionAutomatica**.
+6. Comprueba: abre la URL que termina en `/exec` añadiendo al final `?archivo=prueba`. Debe mostrar `{"error":"no-publicado"}`. Si sale la lista de materiales, la web sigue usando la versión antigua.
 
-Solo entrega archivos que ya están publicados en la web. Los vídeos y los archivos de más de 20 MB no se descargan.
+La descarga solo entrega archivos que ya están publicados en la web. Los vídeos y los archivos de más de 20 MB no se descargan.
 
 ## Si algo no funciona
 
