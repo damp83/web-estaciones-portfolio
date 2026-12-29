@@ -102,6 +102,17 @@ También funciona con una **unidad compartida** de Google Workspace (el ID se co
 - **Configuración de la unidad compartida** (clic derecho en la unidad → *Configuración de la unidad compartida*): debe estar permitido compartir con personas que no son miembros y con personas ajenas a la organización.
 - **Política de la organización:** el administrador del dominio puede tener bloqueado compartir fuera del centro. Si en «Acceso general» no aparece la opción **Cualquier persona con el enlace**, solo el administrador lo puede cambiar. En ese caso, crea la carpeta en una cuenta de Google que sí lo permita.
 
+## Descargar los materiales desde el planificador semanal
+
+El planificador (`/planificador`) puede bajar los archivos de Drive en un ZIP. Para eso el script necesita la función `leerArchivo_`. Si lo instalaste antes de que existiera, actualízalo **sin tocar tu `CARPETA_ID`**:
+
+1. En el editor del script, borra la función antigua, desde `function doGet() {` hasta la llave `}` que la cierra.
+2. En su lugar, pega el bloque de [`drive/materiales-drive.gs`](../drive/materiales-drive.gs) que va desde `// Sin parámetros devuelve la lista` hasta justo antes de `// Recorre Drive y guarda la lista`.
+3. Guarda y publica una **versión nueva** (ver «Si cambias el script más adelante»).
+4. Comprueba: abre la URL que termina en `/exec` añadiendo al final `?archivo=prueba`. Debe mostrar `{"error":"no-publicado"}`. Si sale la lista de materiales, la web sigue usando la versión antigua.
+
+Solo entrega archivos que ya están publicados en la web. Los vídeos y los archivos de más de 20 MB no se descargan.
+
 ## Si algo no funciona
 
 - **No aparece un archivo:** ejecuta **probar** en el editor del script. El registro indica, archivo por archivo, si se publica, si no (y con qué acceso está compartido) o si da error. Después ejecuta **vaciarCache** para que la web lo vea al momento.

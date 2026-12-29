@@ -16,6 +16,7 @@ export const PAGINAS = {
   '/materiales': { titulo: 'Materiales por estaciones · CEIP La Arboleda', descripcion: 'Recursos para lecto-escritura, lógico-matemática, Mentalandia, Sabiómetro y juegos de mesa.' },
   '/temporizador': { titulo: 'Temporizador de rotaciones para el aula', descripcion: 'Temporizador para proyectar en la pizarra: encadena los turnos, avisa para recoger y muestra a qué estación va cada equipo.' },
   '/sustitucion': { titulo: 'Plan para un sustituto: hoy hay estaciones', descripcion: 'Rellena e imprime dos hojas para que otra persona pueda dar la sesión de estaciones: horario, equipos, tareas y consejos.' },
+  '/planificador': { titulo: 'Planificador semanal de estaciones', descripcion: 'Elige la tarea de cada estación, calcula las copias y descarga los materiales de la semana listos para imprimir.' },
   '/evaluacion': { titulo: 'Evaluación en las estaciones · CEIP La Arboleda', descripcion: 'Rúbricas y registros para seguir el progreso de cada alumno.' },
   '/galeria': { titulo: 'Galería · CEIP La Arboleda', descripcion: 'El trabajo por estaciones en imágenes.', indexar: false },
   '/trayectoria': { titulo: 'Quiénes somos · Estaciones de aprendizaje', descripcion: 'Los docentes que hacen posible el proyecto de estaciones del CEIP La Arboleda (Murcia).' },
