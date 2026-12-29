@@ -68,15 +68,17 @@ export const usosDeDocumentos = (exceptoId) => {
   return usos;
 };
 
-// --- Páginas de cada nivel ---
-// Cada documento suele llevar dentro la guía y las fichas de los tres niveles. Se apunta una vez qué páginas son
-// de cada nivel y vale para todas las semanas.
-export const NIVELES = ['Semilla', 'Brote', 'Árbol'];
+// --- Copias de unas páginas ---
+// Un documento suele llevar dentro la guía y varias fichas. Se puede apuntar cuántas copias hacen falta de unas páginas:
+// { idDocumento: [{ paginas: '4', copias: 10 }] }. Se recuerda para la próxima vez que se use ese documento.
+export const MAX_LINEAS = 10;
 const CLAVE_PAGINAS = 'paginas:v1';
 export const leerPaginas = () => {
   try {
     const g = JSON.parse(localStorage.getItem(CLAVE_PAGINAS));
-    return Object.fromEntries(Object.entries(g || {}).map(([id, p]) => [id, Object.fromEntries(NIVELES.map(n => [n, typeof p?.[n] === 'string' ? p[n].slice(0, 30) : '']))]));
+    return Object.fromEntries(Object.entries(g || {}).filter(([, l]) => Array.isArray(l)).map(([id, l]) => [id, l
+      .filter(x => typeof x?.paginas === 'string' && Number.isInteger(x.copias) && x.copias >= 0 && x.copias <= MAX_COPIAS)
+      .slice(0, MAX_LINEAS).map(x => ({ paginas: x.paginas.slice(0, 30), copias: x.copias }))]));
   } catch { return {}; }
 };
 export const guardarPaginas = (paginas) => { try { localStorage.setItem(CLAVE_PAGINAS, JSON.stringify(paginas)); } catch { /* modo privado */ } };
@@ -103,7 +105,8 @@ export const sesionesDe = (s, total) => {
 };
 
 // Lo que hay que imprimir en cada estación. «copias» es una propuesta que se puede cambiar.
-// Las fichas se reparten entre los niveles; los modelos, entre los alumnos de cada nivel.
+// En las tareas de la web, las fichas se reparten entre los niveles; de los documentos subidos sale una copia completa
+// y las de las páginas que se hayan apuntado.
 export const listaImpresion = (s, estaciones, paginas) => estaciones.map(({ nombre, tarea, documentos }) => {
   const repartir = (partes) => Math.ceil(s.alumnos / partes);
   let papeles;
@@ -118,10 +121,11 @@ export const listaImpresion = (s, estaciones, paginas) => estaciones.map(({ nomb
     const conArchivo = documentos.filter(d => d.archivoUrl);
     papeles = conArchivo.flatMap(d => {
       const archivo = { original: d.titulo, url: d.archivoUrl, drive: d.origen === 'drive' ? d.$id.slice('drive-'.length) : null, nombre: d.archivoNombre };
-      const niveles = tienePaginas(d) ? NIVELES.map(n => [n, numerosDePagina(paginas[d.$id]?.[n])]).filter(([, p]) => p?.length) : [];
+      const lineas = tienePaginas(d) ? (paginas[d.$id] || []) : [];
       return [
         { ...archivo, id: d.$id, titulo: d.titulo, documento: d, copias: d.archivoNombre === 'vídeo' ? 0 : 1 },
-        ...niveles.map(([n, p]) => ({ ...archivo, id: `${d.$id}:${n}`, titulo: `${d.titulo}, ficha ${n}`, paginas: p, juego: true, copias: repartir(niveles.length) })),
+        ...lineas.map((l, i) => ({ l, i, p: numerosDePagina(l.paginas) })).filter(({ p }) => p?.length)
+          .map(({ l, i, p }) => ({ ...archivo, id: `${d.$id}:${i}`, titulo: `${d.titulo}, ${p.length === 1 ? 'página' : 'páginas'} ${l.paginas.trim()}`, paginas: p, linea: true, copias: l.copias })),
       ];
     });
   }
