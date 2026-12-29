@@ -9,7 +9,7 @@ import DescargarSemana from '../components/planificador/DescargarSemana';
 import { useHojaPlan } from '../hooks/useHojaPlan';
 import { CLAVE_PLAN } from '../lib/planSustitucion';
 import { rutaTemporizador } from '../lib/enlaceTemporizador';
-import { MAX_COPIAS, guardarSemanas, leerSemanas, listaImpresion, nombreSemana, semanaInicial, semanaSiguiente, sesionesDe } from '../lib/semanas';
+import { MAX_COPIAS, guardarSemanas, leerSemanas, listaImpresion, nombreSemana, semanaInicial, semanaSiguiente, sesionesDe, NIVELES, guardarPaginas, leerPaginas, numerosDePagina, tienePaginas } from '../lib/semanas';
 
 const panel = 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-sm p-6 sm:p-8';
 const campo = 'w-full px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-indigo-500 outline-none';
@@ -24,6 +24,8 @@ export default function Planificador() {
   const [semanas, setSemanas] = useState(leerSemanas);
   const [actual, setActual] = useState(semanas[0].id);
   useEffect(() => guardarSemanas(semanas), [semanas]);
+  const [paginas, setPaginas] = useState(leerPaginas);
+  const cambiarPaginas = (id, nivel, valor) => setPaginas(prev => { const nuevas = { ...prev, [id]: { ...prev[id], [nivel]: valor } }; guardarPaginas(nuevas); return nuevas; });
 
   const semana = semanas.find(s => s.id === actual) || semanas[0];
   const { plan } = semana;
@@ -37,7 +39,7 @@ export default function Planificador() {
   const total = estaciones.length;
   const sesiones = sesionesDe(semana, total);
   const enDos = sesiones.length > 1;
-  const lista = listaImpresion(semana, estaciones);
+  const lista = listaImpresion(semana, estaciones, paginas);
 
   const anadir = (nueva) => { setSemanas(prev => [nueva, ...prev]); setActual(nueva.id); window.scrollTo({ top: 0 }); };
   const borrar = () => {
@@ -115,12 +117,12 @@ export default function Planificador() {
             <h2 className={tituloPanel}>Las tareas</h2>
             <p className={`${texto} mb-6`}>Una de la web, hasta tres documentos de los que habéis subido a Materiales u otra que escribas tú.</p>
             <p role="status" className="empty:hidden mb-5 text-left font-bold text-amber-800 dark:text-amber-300">{aviso}</p>
-            <ElegirTareas key={semana.id} plan={plan} cambiarEstacion={cambiarEstacion} materiales={materiales} buscarDoc={buscarDoc} cargando={cargando} />
+            <ElegirTareas key={semana.id} semanaId={semana.id} plan={plan} cambiarEstacion={cambiarEstacion} materiales={materiales} buscarDoc={buscarDoc} cargando={cargando} />
           </section>
 
           <section className={panel}>
             <h2 className={tituloPanel}>Las copias</h2>
-            <p className={`${texto} mb-6`}>Es una propuesta: las fichas se reparten a partes iguales entre los niveles. Cámbiala según tu clase y pon 0 en lo que ya tengas impreso.</p>
+            <p className={`${texto} mb-6`}>De cada documento sale una copia completa. Escribe en qué páginas está la ficha de cada nivel y se añadirán las copias para los alumnos, a partes iguales. Cámbialas según tu clase y pon 0 en lo que ya tengas impreso.</p>
             <div className="space-y-5">
               {lista.map(e => (
                 <div key={e.nombre}>
@@ -128,10 +130,23 @@ export default function Planificador() {
                   {e.papeles.length === 0 && <p className={`${texto} text-sm`}>Sin documentos para imprimir.</p>}
                   <ul className="space-y-2">
                     {e.papeles.map(p => (
-                      <li key={p.id}><label className="flex items-center gap-3 text-left text-slate-700 dark:text-slate-300">
+                      <li key={p.id} className={p.juego ? 'pl-6' : ''}><label className="flex items-center gap-3 text-left text-slate-700 dark:text-slate-300">
                         <input type="number" inputMode="numeric" min={0} max={MAX_COPIAS} onFocus={x => x.target.select()} aria-label={`Copias de ${p.titulo}, ${e.nombre}`} value={p.copias} onChange={x => cambiar({ copias: { ...semana.copias, [p.id]: entero(x.target.value, 0, MAX_COPIAS) } })} className={`${campo} !w-20 shrink-0`} />
-                        <span className="min-w-0 [overflow-wrap:anywhere]">{p.titulo}{p.paginas?.length > 1 && ' (copias de cada uno)'}</span>
-                      </label></li>
+                        <span className="min-w-0 [overflow-wrap:anywhere]">{p.titulo}{p.juego ? ` (${p.paginas.length === 1 ? 'página' : 'páginas'} ${p.paginas.join(', ')})` : p.paginas?.length > 1 && ' (copias de cada uno)'}</span>
+                      </label>
+                        {p.documento && tienePaginas(p.documento) && (
+                          <fieldset className="mt-2 ml-6 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+                            <legend className="sr-only">Páginas de cada nivel en {p.titulo}</legend>
+                            <p className="mb-2 text-left text-sm text-slate-600 dark:text-slate-300">¿En qué páginas está cada ficha? <a href={p.url} target="_blank" rel="noopener noreferrer" className="font-bold text-indigo-700 dark:text-indigo-300 underline">Abrir el documento</a></p>
+                            <div className="grid grid-cols-3 gap-3">
+                              {NIVELES.map(n => {
+                                const valor = paginas[p.id]?.[n] || '', mal = numerosDePagina(valor) === null;
+                                return <label key={n} className="text-left text-sm font-bold text-slate-700 dark:text-slate-300">{n}<input type="text" maxLength={30} value={valor} placeholder={{ Semilla: '4', Brote: '5', Árbol: '6-7' }[n]} aria-invalid={mal} onChange={x => cambiarPaginas(p.id, n, x.target.value)} className={`${campo} mt-1 !py-2 ${mal ? '!border-red-600 !ring-red-600' : ''}`} />{mal && <span className="block mt-1 text-xs text-red-700 dark:text-red-300">Escribe, por ejemplo, 4 o 6-7</span>}</label>;
+                              })}
+                            </div>
+                          </fieldset>
+                        )}
+                      </li>
                     ))}
                   </ul>
                 </div>

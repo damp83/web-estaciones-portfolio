@@ -1,5 +1,5 @@
 import { NOMBRES_ESTACIONES } from './estaciones';
-import { planInicial, validarPlan } from './planSustitucion';
+import { DOC, planInicial, validarPlan } from './planSustitucion';
 
 // Semanas del planificador. Cada una guarda un «plan» igual que el del sustituto (tareas, equipos y tiempos)
 // y lo propio de la semana: alumnos, copias y, si la sesión se parte en dos, el segundo día.
@@ -24,11 +24,16 @@ const validarSemana = (g) => {
   };
 };
 
-export const leerSemanas = () => {
+const guardadas = () => {
   try {
     const g = JSON.parse(localStorage.getItem(CLAVE));
-    if (Array.isArray(g) && g.length) return g.slice(0, MAX_SEMANAS).map(validarSemana);
-  } catch { /* nada guardado */ }
+    return Array.isArray(g) ? g.slice(0, MAX_SEMANAS).map(validarSemana) : [];
+  } catch { return []; }
+};
+
+export const leerSemanas = () => {
+  const lista = guardadas();
+  if (lista.length) return lista;
   let equipos = null;
   try { equipos = JSON.parse(localStorage.getItem('temporizador:v1'))?.equipos; } catch { /* sin ajustes */ }
   return [semanaInicial(equipos)];
@@ -51,6 +56,44 @@ export const semanaSiguiente = (s, conTareas) => ({
 export const fechaLarga = (f) => (f ? new Date(`${f}T12:00`).toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' }) : '');
 export const nombreSemana = (s) => [s.plan.fecha ? new Date(`${s.plan.fecha}T12:00`).toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' }) : 'Sin fecha', s.plan.grupo.trim()].filter(Boolean).join(' · ');
 
+// En qué otra semana se puso cada documento: { id: 'Puesto el 13 ene 2027 · 2.º A' }. Si hay varias, la más reciente
+export const usosDeDocumentos = (exceptoId) => {
+  const usos = {};
+  for (const s of guardadas().filter(x => x.id !== exceptoId).sort((a, b) => a.plan.fecha.localeCompare(b.plan.fecha))) {
+    for (const e of Object.values(s.plan.estaciones)) {
+      if (!e.eleccion.startsWith(DOC)) continue;
+      for (const d of [e.eleccion, ...e.mas]) usos[d.slice(DOC.length)] = s.plan.fecha ? `Puesto el ${nombreSemana(s)}` : `Puesto en otra semana${s.plan.grupo.trim() && ` · ${s.plan.grupo.trim()}`}`;
+    }
+  }
+  return usos;
+};
+
+// --- Páginas de cada nivel ---
+// Cada documento suele llevar dentro la guía y las fichas de los tres niveles. Se apunta una vez qué páginas son
+// de cada nivel y vale para todas las semanas.
+export const NIVELES = ['Semilla', 'Brote', 'Árbol'];
+const CLAVE_PAGINAS = 'paginas:v1';
+export const leerPaginas = () => {
+  try {
+    const g = JSON.parse(localStorage.getItem(CLAVE_PAGINAS));
+    return Object.fromEntries(Object.entries(g || {}).map(([id, p]) => [id, Object.fromEntries(NIVELES.map(n => [n, typeof p?.[n] === 'string' ? p[n].slice(0, 30) : '']))]));
+  } catch { return {}; }
+};
+export const guardarPaginas = (paginas) => { try { localStorage.setItem(CLAVE_PAGINAS, JSON.stringify(paginas)); } catch { /* modo privado */ } };
+// «4, 6-8» → [4, 6, 7, 8]. null si no se entiende
+export const numerosDePagina = (texto) => {
+  const salida = new Set();
+  for (const trozo of (texto || '').replace(/\s*[-–]\s*/g, '-').split(/[\s,;y]+/).filter(Boolean)) {
+    const m = trozo.match(/^(\d{1,3})(?:-(\d{1,3}))?$/);
+    const a = Number(m?.[1]), b = Number(m?.[2] || m?.[1]);
+    if (!m || a < 1 || b < a || b - a > 60) return null;
+    for (let i = a; i <= b; i++) salida.add(i);
+  }
+  return [...salida].sort((x, y) => x - y);
+};
+// Un vídeo no se imprime y una imagen no tiene páginas
+export const tienePaginas = (d) => d.archivoNombre !== 'vídeo' && d.archivoNombre !== 'imagen' && !/\.(jpe?g|png|webp|gif|mp4|docx?|pptx?)$/i.test(d.archivoNombre || '');
+
 // Días de trabajo de la semana, con los turnos de cada uno
 export const sesionesDe = (s, total) => {
   const corte = Math.min(s.corte, total - 1);
@@ -61,7 +104,7 @@ export const sesionesDe = (s, total) => {
 
 // Lo que hay que imprimir en cada estación. «copias» es una propuesta que se puede cambiar.
 // Las fichas se reparten entre los niveles; los modelos, entre los alumnos de cada nivel.
-export const listaImpresion = (s, estaciones) => estaciones.map(({ nombre, tarea, documentos }) => {
+export const listaImpresion = (s, estaciones, paginas) => estaciones.map(({ nombre, tarea, documentos }) => {
   const repartir = (partes) => Math.ceil(s.alumnos / partes);
   let papeles;
   if (tarea) {
@@ -73,7 +116,14 @@ export const listaImpresion = (s, estaciones) => estaciones.map(({ nombre, tarea
     ];
   } else {
     const conArchivo = documentos.filter(d => d.archivoUrl);
-    papeles = conArchivo.map(d => ({ id: d.$id, titulo: d.titulo, url: d.archivoUrl, drive: d.origen === 'drive' ? d.$id.slice('drive-'.length) : null, nombre: d.archivoNombre, copias: d.archivoNombre === 'vídeo' ? 0 : repartir(conArchivo.filter(x => x.archivoNombre !== 'vídeo').length) }));
+    papeles = conArchivo.flatMap(d => {
+      const archivo = { original: d.titulo, url: d.archivoUrl, drive: d.origen === 'drive' ? d.$id.slice('drive-'.length) : null, nombre: d.archivoNombre };
+      const niveles = tienePaginas(d) ? NIVELES.map(n => [n, numerosDePagina(paginas[d.$id]?.[n])]).filter(([, p]) => p?.length) : [];
+      return [
+        { ...archivo, id: d.$id, titulo: d.titulo, documento: d, copias: d.archivoNombre === 'vídeo' ? 0 : 1 },
+        ...niveles.map(([n, p]) => ({ ...archivo, id: `${d.$id}:${n}`, titulo: `${d.titulo}, ficha ${n}`, paginas: p, juego: true, copias: repartir(niveles.length) })),
+      ];
+    });
   }
   return { nombre, tarea: tarea?.tarea || documentos[0]?.titulo || '', papeles: papeles.map(p => ({ ...p, copias: s.copias[p.id] ?? p.copias })) };
 });
