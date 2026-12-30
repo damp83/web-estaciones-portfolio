@@ -9,6 +9,8 @@ const ENLACES = [
   { to: '/metodologia', label: 'Método' },
   { to: '/llevatelo', label: 'Llévatelo a tu aula' },
   { to: '/materiales', label: 'Materiales' },
+  { to: '/herramientas', label: 'Herramientas' },
+  { to: '/planificador', label: 'Planificador semanal' },
   { to: '/temporizador', label: 'Temporizador' },
   { to: '/galeria', label: 'Galería' },
   { to: '/trayectoria', label: 'Quiénes somos' },

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Reveal } from '../components/Reveal';
-import { useSearchParams } from 'react-router-dom';
-import { Search, Shapes, FileText, ChevronRight, HardDrive, FolderOpen, Loader2, GraduationCap } from 'lucide-react';
+import { Link, useSearchParams } from 'react-router-dom';
+import { Search, Shapes, FileText, ChevronRight, HardDrive, FolderOpen, Loader2, GraduationCap, CalendarDays } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useData } from '../context/DataContext';
 import { COL_MATERIALES } from '../lib/appwrite';
@@ -86,6 +86,7 @@ export default function Materiales() {
           <div>
             <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white">Banco de Materiales</h1>
             <p className="text-slate-600 dark:text-slate-400 mt-2">Recursos organizados por estaciones, creados por los docentes del equipo. Cada material pertenece a su autor o autora.</p>
+            {todos.length > 0 && !col.showForm && <p className="mt-4 text-left"><Link to="/planificador" className="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-bold text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-900/40 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition-colors"><CalendarDays aria-hidden="true" className="w-5 h-5 shrink-0" /> Preparar mi semana con estos materiales</Link></p>}
           </div>
           {isAdmin && <BotonNuevo onClick={col.abrirNuevo}>Subir Recurso</BotonNuevo>}
         </div>

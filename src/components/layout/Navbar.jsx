@@ -2,10 +2,11 @@ import React, { useState, useEffect } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
 import { 
   Home, BookOpen, Shapes, LineChart, Camera, Users,
-  Sun, Moon, Lock, Unlock, Menu, X, Timer, Type, Backpack
+  Sun, Moon, Lock, Unlock, Menu, X, Wrench, Type, Backpack
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
+import { HERRAMIENTAS } from '../../lib/herramientas';
 import { useEnlaces } from '../../hooks/useEnlaces';
 
 const ENLACES = [
@@ -13,23 +14,28 @@ const ENLACES = [
   { to: '/metodologia', label: 'Método', icon: BookOpen },
   { to: '/llevatelo', label: 'Llévatelo a tu aula', icon: Backpack },
   { to: '/materiales', label: 'Materiales', icon: Shapes },
-  { to: '/temporizador', label: 'Temporizador', icon: Timer },
+  { to: '/herramientas', label: 'Herramientas', icon: Wrench, dentro: HERRAMIENTAS.map(h => h.to) },
   { to: '/evaluacion', label: 'Evaluación', icon: LineChart },
   { to: '/galeria', label: 'Galería', icon: Camera },
   { to: '/trayectoria', label: 'Quiénes somos', icon: Users },
 ];
 
-const NavItem = ({ to, label, icon: Icon, onClick }) => (
+// «dentro»: páginas a las que se llega desde este apartado; al abrirlas, el botón del menú también queda marcado
+const NavItem = ({ to, label, icon: Icon, onClick, dentro = [] }) => {
+  const { pathname } = useLocation();
+  const enSuApartado = dentro.includes(pathname.replace(/(.)\/$/, '$1'));
+  return (
   <NavLink
     to={to}
     onClick={onClick}
     className={({ isActive }) => `flex items-center gap-2 px-3 lg:px-2 xl:px-3 lg:gap-1.5 xl:gap-2 py-2 whitespace-nowrap rounded-xl transition-all duration-300 font-bold group
-      ${isActive ? 'bg-indigo-600 text-white shadow-md shadow-indigo-500/20' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100/50 dark:hover:bg-slate-800/50 hover:text-indigo-600 dark:hover:text-indigo-400'}`}
+      ${isActive || enSuApartado ? 'bg-indigo-600 text-white shadow-md shadow-indigo-500/20' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100/50 dark:hover:bg-slate-800/50 hover:text-indigo-600 dark:hover:text-indigo-400'}`}
   >
     <Icon className="w-4 h-4 transition-transform group-hover:scale-110" />
     <span className="text-sm">{label}</span>
   </NavLink>
-);
+  );
+};
 
 export default function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
