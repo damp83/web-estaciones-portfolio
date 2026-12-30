@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Backpack, House, Timer } from 'lucide-react';
+import { Backpack, House, Wrench } from 'lucide-react';
 import TarjetasTareas from '../components/ui/TarjetasTareas';
 
 const boton = 'inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl font-bold transition-colors';
@@ -24,7 +24,7 @@ export default function NoEncontrada() {
         <div className="mt-8 flex flex-col sm:flex-row sm:flex-wrap justify-center gap-3">
           <Link to="/" className={`${boton} bg-indigo-600 text-white hover:bg-indigo-700`}><House aria-hidden="true" className="w-5 h-5" /> Ir al inicio</Link>
           <Link to="/llevatelo" className={secundario}><Backpack aria-hidden="true" className="w-5 h-5" /> Llévatelo a tu aula</Link>
-          <Link to="/temporizador" className={secundario}><Timer aria-hidden="true" className="w-5 h-5" /> Temporizador</Link>
+          <Link to="/herramientas" className={secundario}><Wrench aria-hidden="true" className="w-5 h-5" /> Herramientas</Link>
         </div>
       </section>
       <section aria-labelledby="titulo-tareas">

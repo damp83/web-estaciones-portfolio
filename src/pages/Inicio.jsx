@@ -1,10 +1,11 @@
 import React from 'react';
 import { Reveal } from '../components/Reveal';
-import { Users, Heart, Puzzle, Camera, Backpack, ArrowRight, Download, Printer, Timer } from 'lucide-react';
+import { Users, Heart, Puzzle, Camera, Backpack, ArrowRight, Download, Printer } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useData } from '../context/DataContext';
 import { Link } from 'react-router-dom';
 import TarjetasTareas from '../components/ui/TarjetasTareas';
+import TarjetasHerramientas from '../components/ui/TarjetasHerramientas';
 import { PDF_GUIA, PDF_PLANTILLAS } from '../lib/guiaAula';
 import { getOptimizedUrl } from '../lib/appwrite';
 
@@ -14,7 +15,7 @@ const IDEAS = [
   { icono: Heart, color: 'text-emerald-500', titulo: 'Con autonomía', texto: 'Los equipos leen la tarjeta, reparten los papeles, se corrigen y recogen.' },
   { icono: Puzzle, color: 'text-amber-500', titulo: 'Tocando', texto: 'Primero el material; después, el papel y los números.' },
 ];
-const descarga = 'inline-flex items-center gap-2 font-bold text-indigo-600 dark:text-indigo-400 hover:underline';
+const descarga = 'inline-flex items-center gap-2 px-6 py-3 rounded-2xl font-bold bg-white text-indigo-800 hover:bg-indigo-50 transition-colors';
 
 export default function Inicio() {
   const { isAdmin, user } = useAuth();
@@ -85,21 +86,26 @@ export default function Inicio() {
       </Reveal>
 
       <Reveal>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <section className="bg-indigo-900 text-white p-7 sm:p-10 rounded-3xl flex flex-col items-start">
-            <h2 className="text-2xl sm:text-3xl font-black flex items-center gap-3"><Timer aria-hidden="true" className="w-8 h-8 text-amber-300" /> Temporizador para la pizarra</h2>
-            <p className="mt-3 mb-6 text-lg text-left text-indigo-100">Marca los turnos, avisa para recoger y dice a qué estación va cada equipo.</p>
-            <Link to="/temporizador" className="mt-auto inline-flex items-center gap-2 px-6 py-3 rounded-2xl font-bold bg-white text-indigo-800 hover:bg-indigo-50 transition-colors">Abrir el temporizador <ArrowRight className="w-5 h-5" /></Link>
-          </section>
-          <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm p-7 sm:p-10 rounded-3xl flex flex-col items-start">
-            <h2 className="text-2xl sm:text-3xl font-black text-slate-800 dark:text-white flex items-center gap-3"><Printer aria-hidden="true" className="w-8 h-8 text-emerald-500" /> Guía y plantillas</h2>
-            <p className="mt-3 mb-6 text-lg text-left text-slate-600 dark:text-slate-400">Seis pasos para empezar, carteles de cada estación, cuadro de rotaciones y hoja de observación.</p>
-            <div className="mt-auto flex flex-wrap gap-x-6 gap-y-3">
-              <a href={PDF_GUIA} download className={descarga}><Download className="w-5 h-5" /> Guía (PDF)</a>
-              <a href={PDF_PLANTILLAS} download className={descarga}><Download className="w-5 h-5" /> Plantillas (PDF)</a>
-            </div>
-          </section>
-        </div>
+        <section aria-labelledby="titulo-semana">
+          <div className="text-center mb-8">
+            <h2 id="titulo-semana" className="text-3xl font-black text-slate-800 dark:text-white mb-3">Prepara tu semana</h2>
+            <p className="text-center text-slate-600 dark:text-slate-400 text-lg font-medium mx-auto max-w-2xl">Tres herramientas gratis y sin registro para organizar las estaciones.</p>
+          </div>
+          <TarjetasHerramientas />
+        </section>
+      </Reveal>
+
+      <Reveal>
+        <section className="bg-indigo-900 text-white p-7 sm:p-10 rounded-3xl flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+          <div>
+            <h2 className="text-2xl sm:text-3xl font-black flex items-center gap-3"><Printer aria-hidden="true" className="w-8 h-8 shrink-0 text-amber-300" /> Guía y plantillas</h2>
+            <p className="mt-3 text-lg text-left text-indigo-100">Seis pasos para empezar, carteles de cada estación, cuadro de rotaciones y hoja de observación.</p>
+          </div>
+          <div className="flex flex-wrap gap-3 shrink-0">
+            <a href={PDF_GUIA} download className={descarga}><Download className="w-5 h-5" /> Guía (PDF)</a>
+            <a href={PDF_PLANTILLAS} download className={descarga}><Download className="w-5 h-5" /> Plantillas (PDF)</a>
+          </div>
+        </section>
       </Reveal>
 
       {/* Novedades: solo aparece si hay fotos */}

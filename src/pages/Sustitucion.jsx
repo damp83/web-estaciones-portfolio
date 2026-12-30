@@ -73,7 +73,7 @@ function Formulario() {
   return (
     <div className="space-y-8">
       <div>
-        <Link to="/llevatelo" className="inline-flex items-center gap-2 font-bold text-indigo-600 dark:text-indigo-400 hover:underline"><ArrowLeft className="w-4 h-4" /> Llévatelo a tu aula</Link>
+        <Link to="/herramientas" className="inline-flex items-center gap-2 font-bold text-indigo-600 dark:text-indigo-400 hover:underline"><ArrowLeft className="w-4 h-4" /> Herramientas</Link>
         <h1 className="mt-6 text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">Plan para un sustituto</h1>
         <p className="text-lg text-slate-600 dark:text-slate-400 mt-3 text-left max-w-3xl">Dos hojas para que otra persona pueda dar la sesión sin conocer el método: horario, equipos, tareas y qué hacer si algo falla. Lo que dejes vacío sale con una línea para escribir a mano.</p>
       </div>
