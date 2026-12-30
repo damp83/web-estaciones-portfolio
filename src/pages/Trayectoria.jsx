@@ -3,7 +3,7 @@ import { Reveal } from '../components/Reveal';
 import { Briefcase, GraduationCap, Award, Users, Star } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useData } from '../context/DataContext';
-import { EQUIPO } from '../lib/equipo';
+import { EQUIPO, INICIADORES } from '../lib/equipo';
 import { COL_TRAYECTORIA } from '../lib/appwrite';
 import { useColeccion } from '../hooks/useColeccion';
 import { FormularioAdmin, Campo, BotonNuevo, BotonesAdmin, inputClass } from '../components/admin/Admin';
@@ -32,7 +32,7 @@ export default function Trayectoria() {
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
         <div>
           <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white">Quiénes somos</h1>
-          <p className="text-slate-600 dark:text-slate-400 mt-2">El proyecto nació de la mano de Diego y Mayte en el CEIP La Arboleda. Este es el equipo que lo hace posible.</p>
+          <p className="text-slate-600 dark:text-slate-400 mt-2">El proyecto nació de la mano de {INICIADORES} en el CEIP La Arboleda. Este es el equipo que lo hace posible.</p>
         </div>
         {isAdmin && <BotonNuevo onClick={col.abrirNuevo}>Añadir Hito / Miembro</BotonNuevo>}
       </div>
